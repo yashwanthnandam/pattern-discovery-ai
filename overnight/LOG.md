@@ -187,3 +187,17 @@ Refutation blamed the *concept* for ignorance of *ordinary physics*.
 **Fix:** a rival is refuted only if it mispredicts while another rival predicts correctly. Then the difference must come from the hidden-variable story.
 If all rivals miss, nobody is refuted.
 Rerunning scientist4 on 200–207 (the same seeds as the bug) and then on fresh 300–307 against random and typeseek, as the Director required.
+
+### Round 8 result (finished overnight; reported at 05:09)
+**Fresh seeds 300–307, after the refutation fix:**
+| at 2000 moves | exact | door acc | **decisive** | tests/trips |
+|---|---|---|---|---|
+| random | 7/8 | 0.956 | 0.928 | 0 |
+| **scientist4 (fixed)** | 8/8 | 0.970 | **0.989** | 5.9 |
+| typeseek | 8/8 | 0.969 | **0.988** | 79 |
+**Rerun on seeds 200–207** (where the bug showed): decisive 0.60, 1.00, 0.99, 0.84, 0.99, 1.00, 0.94, 0.99 (mean 0.92; Round 7 was 0.87).
+Seed 200 improved (0.21 → 0.60) but is still not right, so a second, smaller problem remains there.
+**Reading:** with the bug fixed, curiosity **ties** the best no-knowledge explorer on fresh worlds (0.989 vs 0.988), using **~13× fewer directed trips**
+(6 vs 79), and beats random (+0.06). It does not beat typeseek, so it doesn't pass the "≥ +0.10" bar. In this world, broad object-visiting
+and targeted experiments end up at the same place. Curiosity just gets there far more cheaply.
+**Process note:** the loop stalled between about 23:40 and 05:09. No rounds ran in that window (cause not confirmed; probably the session or Mac was suspended).
