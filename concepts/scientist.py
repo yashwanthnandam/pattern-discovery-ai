@@ -18,7 +18,7 @@ import concept as C
 from curious_concepts import Mind, sparse_world, CHECKPOINTS
 
 
-def rivals(data, top=5):
+def rivals(data, top=5, diverse=False):
     """Candidate hidden concepts with their laws for the failing outputs, and weights."""
     X, Y, event, first = C.featurize(data)
     laws = C.fit_laws(X, Y)
@@ -39,6 +39,12 @@ def rivals(data, top=5):
             if gain > 0:
                 screened.append((gain, inc, dec, h))
     screened.sort(key=lambda c: c[0], reverse=True)
+    if diverse:                                   # at most one rival per triggering event
+        seen_inc, uniq = set(), []
+        for c in screened:
+            if c[1] not in seen_inc:
+                seen_inc.add(c[1]); uniq.append(c)
+        screened = uniq
     cands = [dict(inc=None, dec=None, laws={j: laws[j] for j in failing},
                   bits=C.dl_bits([laws[j] for j in failing], n, D))]          # "no hidden concept"
     for gain, inc, dec, h in screened[:top]:
@@ -84,6 +90,8 @@ def disagreement(cands, g, hs, a):
 
 
 def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1):
+    if max_nodes is None:
+        max_nodes = 600
     """Search imagination for the nearest action the rivals disagree about."""
     queue, seen, nodes = deque([(g, tuple(hs), [])]), {(g.tobytes(), tuple(hs))}, 0
     while queue and nodes < max_nodes:
@@ -118,21 +126,26 @@ def refit_points(total):
 def run(args):
     policy, seed = args
     rng = np.random.default_rng(seed)
+    world_rng = np.random.default_rng(seed + 10_000)   # same worlds for every arm
     test = C.collect(np.random.default_rng(999), 6000, episode=80)
     door_mask = np.array([d["g"][tuple(np.add(C.find_agent(d["g"]), C.DIRS[d["a"]]))] == C.DOOR for d in test])
     carry_mask = door_mask & np.array([d["has_key"] == 1 for d in test])
-    data, g, hk, t, ep = [], sparse_world(rng), 0, 0, 0
+    data, g, hk, t, ep = [], sparse_world(world_rng), 0, 0, 0
     mind, cands, hs, plan, rows, evidence, tests_run = None, [], [], [], [], 0, 0
+    plan_fail, stale, prev_w = 0, 0, None
+    sci = policy in ("scientist", "scientist2")
     refits = refit_points(CHECKPOINTS[-1])
     for n in range(1, CHECKPOINTS[-1] + 1):
         if t == 100:
-            g, hk, t, ep, plan = sparse_world(rng), 0, 0, ep + 1, []
+            g, hk, t, ep, plan = sparse_world(world_rng), 0, 0, ep + 1, []
             hs = [0] * len(cands)
         a = None
-        if policy == "scientist" and cands and len(cands) > 1 and rng.random() > 0.3:
+        if sci and cands and len(cands) > 1 and rng.random() > 0.3:
             if not plan:
-                plan = plan_test(mind, cands, g, hs, rng) or []
+                plan = plan_test(mind, cands, g, hs, rng,
+                                 max_nodes=3000 if policy == "scientist2" else None) or []
                 tests_run += bool(plan)
+                plan_fail += not plan
             if plan:
                 a = plan.pop(0)
         if a is None:
@@ -152,6 +165,21 @@ def run(args):
                 cands = rivals(data)
                 if cands and max(c["w"] for c in cands) > 0.95:
                     cands = []                  # question settled: stop experimenting
+            elif policy == "scientist2":
+                # keep testing until tests stop teaching: 3 refits in a row with the same leader
+                # and no weight moving by more than 0.05
+                cands = rivals(data, diverse=True)
+                if cands:
+                    w = {c["inc"]: c["w"] for c in cands}
+                    lead = max(w, key=w.get)
+                    if prev_w is not None and lead == prev_w[0] and all(
+                            abs(w.get(k, 0) - prev_w[1].get(k, 0)) <= 0.05 for k in set(w) | set(prev_w[1])):
+                        stale += 1
+                    else:
+                        stale = 0
+                    prev_w = (lead, w)
+                    if stale >= 3:
+                        cands = []
                 hs = [0] * len(cands)           # replay this episode for every rival
                 for d in data[len(data) - t:]:
                     xx = C.encode(d["g"], d["a"])
@@ -164,24 +192,31 @@ def run(args):
             right = bool(c and c["inc"] == C.KEY * C.T + C.AGENT and c["dec"] == C.DOOR * C.T + C.AGENT)
             rows.append(dict(policy=policy, seed=seed, n=n, concept_right=right, concept=mind.lr.concept_text(),
                              door=float(ok[door_mask].mean()), door_carrying=float(ok[carry_mask].mean()),
-                             evidence=evidence, tests=tests_run))
+                             evidence=evidence, tests=tests_run, plan_fail=plan_fail))
             print(json.dumps(rows[-1]), flush=True)
     return rows
 
 
 def main():
     seeds = range(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
-    jobs = [(p, s) for s in seeds for p in ("random", "scientist")]
-    with Pool(min(7, len(jobs))) as pool:
+    arms = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("random", "scientist", "scientist2")
+    jobs = [(p, s) for s in seeds for p in arms]
+    with Pool(min(int(sys.argv[3]) if len(sys.argv) > 3 else 10, len(jobs))) as pool:
         rows = [r for rs in pool.map(run, jobs) for r in rs]
-    json.dump(rows, open("scientist_results.json", "w"), indent=1)
-    print(f"\n{'moves':>6} {'agent':>10} {'concept right':>14} {'door acc':>9} {'door, carrying':>15} {'evidence*':>10}")
+    json.dump(rows, open(sys.argv[4] if len(sys.argv) > 4 else "scientist2_results.json", "w"), indent=1)
+    print(f"\n{'moves':>6} {'agent':>10} {'concept right':>14} {'door acc':>9} {'door, carrying':>15} {'evidence*':>10} {'tests':>6} {'no-plan':>8}")
     for n in CHECKPOINTS:
-        for p in ("random", "scientist"):
+        for p in arms:
             rs = [r for r in rows if r["n"] == n and r["policy"] == p]
             print(f"{n:>6} {p:>10} {sum(r['concept_right'] for r in rs):>11}/{len(rs)} "
                   f"{np.mean([r['door'] for r in rs]):>9.3f} {np.mean([r['door_carrying'] for r in rs]):>15.3f} "
-                  f"{np.mean([r['evidence'] for r in rs]):>10.1f}")
+                  f"{np.mean([r['evidence'] for r in rs]):>10.1f} {np.mean([r['tests'] for r in rs]):>6.1f} "
+                  f"{np.mean([r['plan_fail'] for r in rs]):>8.1f}")
+    print("Per seed at 1000 / 2000 moves (concept right):")
+    for s in seeds:
+        print(f"  seed {s}: " + "  ".join(
+            p + "=" + "".join("Y" if r["concept_right"] else "." for r in rows if r["policy"] == p and r["seed"] == s and r["n"] >= 1000)
+            for p in arms))
     print("* evidence = door attempts while actually carrying a key (the decisive experiment)")
 
 
