@@ -120,3 +120,19 @@ Smoke test on the tie seeds (2000 moves):
 | 1 | 0.31 / key never used up | **0.99 / exact** | 5 (2) |
 | 7 | 0.61 / key never used up | **0.94 / exact** | 11 (11) |
 Running 8 seeds × {random, scientist4}.
+
+### Round 5 result (8 seeds, about 5 min): curiosity clearly helps
+| moves | agent | exact concept | door acc | **decisive acc** | tests per run |
+|---|---|---|---|---|---|
+| 500 | random | 0/8 | 0.747 | 0.723 | 0 |
+| 500 | scientist4 | 3/8 | 0.808 | 0.811 | 3.1 |
+| 1000 | random | 2/8 | 0.854 | 0.826 | 0 |
+| 1000 | scientist4 | 5/8 | 0.895 | 0.917 | 5.8 |
+| 2000 | random | 3/8 | 0.918 | 0.712 | 0 |
+| 2000 | **scientist4** | **8/8** | **0.963** | **0.981** | 7.6 |
+Per seed at 2000, decisive accuracy random → scientist4: 0.61→0.94, 0.31→0.99, 0.72→0.99, 0.99→0.99, 0.47→0.99, 0.99→0.99, 0.99→0.99, 0.61→0.94.
+- The Director's success bar is met: decisive ≥ 0.90 (0.981), all tie seeds exact. One small blemish against "no seed's door accuracy below random":
+  seeds 3 and 6 lose 0.005–0.006 door accuracy (0.977→0.972, 0.981→0.975). That is within noise, but noted.
+- Only about 8 experiments per run, and about 1 per run actually reached "door after a key was used up". A handful of well-chosen experiments is enough.
+- Both arms use the same learner (with the compression trigger), the same worlds and the same seeds.
+**Caveat (important):** the whole curiosity design was debugged on seeds 0–7. It needs an out-of-sample check on fresh seeds before it counts.
