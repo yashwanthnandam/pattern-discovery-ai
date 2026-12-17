@@ -108,3 +108,15 @@ Same random-play data for 8 seeds (2000 moves). Held-out dense test: 1199 door s
 **Key insight from the new metric:** the "honest ties" of Round 3 are *not harmless*. The "key never used up" variants score 0.31–0.61 on
 decisive cases, against 0.99 for the exact concept. The data couldn't tell them apart, but the world can. That is exactly what curiosity should resolve:
 the open question for the scientist is now "is the key used up?", and testing it takes a long plan (key → door → another door).
+
+## 22:45 Round 5: can curiosity resolve "is the key used up?" (scientist4)
+Director's diagnosis from the code: scientist3 couldn't even ask this, because (a) exact ties have no exceptions, so no rivals, and (b) only one rival per trigger event.
+**scientist4:** the rivals are the learner's own concept plus every variant with the same trigger and a different (or no) reset event,
+kept within 20 bits and with equal evidence. Imagination uses the leading rival's hidden value, so it *can* imagine walking through a door.
+Immediate refutation is kept. The main score is now decisive accuracy (doors after a key was used up).
+Smoke test on the tie seeds (2000 moves):
+| seed | random: decisive / concept | scientist4: decisive / concept | tests (refuted) |
+|---|---|---|---|
+| 1 | 0.31 / key never used up | **0.99 / exact** | 5 (2) |
+| 7 | 0.61 / key never used up | **0.94 / exact** | 11 (11) |
+Running 8 seeds × {random, scientist4}.

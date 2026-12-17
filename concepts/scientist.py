@@ -64,6 +64,36 @@ def rivals(data, top=5, diverse=False, forced=False, banned=frozenset()):
     return cands
 
 
+def variant_rivals(data, learner, banned=frozenset(), window=20.0):
+    """Rivals that share the learner's trigger event but differ in what resets h (incl. never).
+    First entry = the variant equal to the learner's own concept (if it survives)."""
+    c = learner.concept
+    if not c:
+        return []
+    X, Y, event, first = C.featurize(data)
+    n, D = len(X), X.shape[1]
+    seen = sorted(set(event.tolist()))
+    outs = [j for j, (S, _, _) in learner.laws.items() if any(k >= D for k in S)] or list(learner.laws)
+    cands = []
+    for dec in [None] + seen:
+        if dec == c["inc"] or (c["inc"], dec) in banned:
+            continue
+        h = C.run_hidden(event, first, c["inc"], dec, 2)
+        Xh = np.concatenate([X, C.hidden_cols(h)], 1)
+        cl = {j: occam_forced(Xh, Y[:, j], (D, D + 1)) for j in outs}
+        bits = C.dl_bits(cl.values(), n, D + 2) + 2 * math.log2(len(seen) + 1) + 1
+        cands.append(dict(inc=c["inc"], dec=dec, laws=cl, bits=bits, errs=sum(l[1] for l in cl.values())))
+    if not cands:
+        return []
+    e0 = min(x["errs"] for x in cands)
+    b0 = min(x["bits"] for x in cands if x["errs"] == e0)
+    cands = [x for x in cands if x["errs"] == e0 and x["bits"] <= b0 + window]
+    cands.sort(key=lambda x: (x["dec"] != c["dec"], x["bits"]))
+    for x in cands:
+        x["w"] = 1.0 / len(cands)
+    return cands
+
+
 def occam_forced(Xh, y, forced, K=3):
     """Like C.occam, but the law must use one of the `forced` columns: a rival hypothesis
     'the hidden variable matters' must actually use the hidden variable."""
@@ -128,7 +158,7 @@ def disagreement(cands, g, hs, a):
     return 1.0 - max(votes.values()) / sum(votes.values())
 
 
-def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1):
+def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1, imagine_rival=None):
     if max_nodes is None:
         max_nodes = 600
     """Search imagination for the nearest action the rivals disagree about."""
@@ -140,7 +170,7 @@ def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1):
             if disagreement(cands, s, hv, int(a)) > threshold:
                 return path + [int(a)]
         for a in rng.permutation(4):
-            nxt = mind.imagine(s, 0, int(a))
+            nxt = mind.imagine(s, 0 if imagine_rival is None else hv[imagine_rival], int(a))
             if nxt is None:
                 continue
             s2 = nxt[0]
@@ -166,22 +196,24 @@ def run(args):
     policy, seed = args
     rng = np.random.default_rng(seed)
     world_rng = np.random.default_rng(seed + 10_000)   # same worlds for every arm
-    test = C.collect(np.random.default_rng(999), 6000, episode=80)
-    door_mask = np.array([d["g"][tuple(np.add(C.find_agent(d["g"]), C.DIRS[d["a"]]))] == C.DOOR for d in test])
+    import why_wrong as W
+    test, decisive_mask, door_mask = W.decisive_test()
     carry_mask = door_mask & np.array([d["has_key"] == 1 for d in test])
     data, g, hk, t, ep = [], sparse_world(world_rng), 0, 0, 0
     mind, cands, hs, plan, rows, evidence, tests_run = None, [], [], [], [], 0, 0
     plan_fail, stale, prev_w = 0, 0, None
-    sci = policy in ("scientist", "scientist2", "scientist3")
+    sci = policy in ("scientist", "scientist2", "scientist3", "scientist4")
     cooldown = 0
     banned, final_preds = set(), None
-    ends = dict(A_decisive=0, B_undecisive=0, C_refit=0, D_episode=0)
+    ends = dict(A_decisive=0, B_undecisive=0, C_refit=0, D_episode=0, E_used_up=0)
+    used_up = False
     refits = refit_points(CHECKPOINTS[-1])
     for n in range(1, CHECKPOINTS[-1] + 1):
         if t == 100:
             if plan:
                 ends["D_episode"] += 1
             g, hk, t, ep, plan = sparse_world(world_rng), 0, 0, ep + 1, []
+            used_up = False
             hs = [0] * len(cands)
         a = None
         cooldown -= 1
@@ -189,19 +221,21 @@ def run(args):
             if not plan:
                 plan = plan_test(mind, cands, g, hs, rng,
                                  max_nodes=3000 if policy != "scientist" else None,
-                                 threshold=1e-6 if policy == "scientist3" else 0.1) or []
+                                 threshold=1e-6 if policy in ("scientist3", "scientist4") else 0.1,
+                                 imagine_rival=0 if policy == "scientist4" else None) or []
                 tests_run += bool(plan)
                 plan_fail += not plan
-                if not plan and policy == "scientist3":
+                if not plan and policy in ("scientist3", "scientist4"):
                     cooldown = 20                 # no test reachable here: wander a while
             if plan:
                 a = plan.pop(0)
-                if not plan and policy == "scientist3" and not os.environ.get("NO_REFUTE"):
+                if not plan and policy in ("scientist3", "scientist4") and not os.environ.get("NO_REFUTE"):
                     final_preds = [((c["inc"], c["dec"]), sorted(c["laws"]), predict(c, g, h, a))
                                    for c, h in zip(cands, hs)]
                 if not plan:                     # test finished: was it the decisive one?
                     tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
                     ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
+                    ends["E_used_up"] += int(tgt0 == C.DOOR and used_up)
                     ends.setdefault("targets", {})
                     key = f"{C.NAMES[tgt0]}|key={hk}|rivals=" + "/".join(
                         (C.describe_event(c['inc']).split('->')[0] if c['inc'] is not None else 'none') for c in cands)
@@ -232,6 +266,7 @@ def run(args):
         x = C.encode(g, a)
         ev = x[C.AHEAD1] * C.T + np.rot90(C.window(g2, C.find_agent(g)), a).ravel()[C.AHEAD1]
         hs = [rival_step(c, h, ev) for c, h in zip(cands, hs)]
+        used_up = used_up or bool(tgt == C.DOOR and hk >= 1)   # a key has been used up this episode
         g, hk, t = g2, hk2, t + 1
         if n in refits:
             lr = C.Learner("inventor").fit(data)
@@ -240,6 +275,10 @@ def run(args):
                 cands = rivals(data)
                 if cands and max(c["w"] for c in cands) > 0.95:
                     cands = []                  # question settled: stop experimenting
+            elif policy == "scientist4":
+                cands = variant_rivals(data, lr, frozenset(banned))
+                if len(cands) < 2:
+                    cands = []
             elif policy == "scientist3":
                 # bold curiosity: test while the question is not decisively settled,
                 # i.e. while some rival is within 20 bits (1e6 : 1 odds) of the leader
@@ -294,6 +333,7 @@ def run(args):
             right = bool(c and c["inc"] == C.KEY * C.T + C.AGENT and c["dec"] == C.DOOR * C.T + C.AGENT)
             rows.append(dict(policy=policy, seed=seed, n=n, concept_right=right, concept=mind.lr.concept_text(),
                              door=float(ok[door_mask].mean()), door_carrying=float(ok[carry_mask].mean()),
+                             decisive=float(ok[decisive_mask].mean()),
                              evidence=evidence, tests=tests_run, plan_fail=plan_fail, refuted=len(banned), **ends))
             print(json.dumps(rows[-1]), flush=True)
     return rows
@@ -306,14 +346,14 @@ def main():
     with Pool(min(int(sys.argv[3]) if len(sys.argv) > 3 else 10, len(jobs))) as pool:
         rows = [r for rs in pool.map(run, jobs) for r in rs]
     json.dump(rows, open(sys.argv[4] if len(sys.argv) > 4 else "scientist2_results.json", "w"), indent=1)
-    print(f"\n{'moves':>6} {'agent':>10} {'concept right':>14} {'door acc':>9} {'door, carrying':>15} {'evidence*':>10} {'tests':>6} {'no-plan':>8}")
+    print(f"\n{'moves':>6} {'agent':>10} {'concept right':>14} {'door acc':>9} {'door, carrying':>15} {'evidence*':>10} {'tests':>6} {'no-plan':>8} {'decisive':>9}")
     for n in CHECKPOINTS:
         for p in arms:
             rs = [r for r in rows if r["n"] == n and r["policy"] == p]
             print(f"{n:>6} {p:>10} {sum(r['concept_right'] for r in rs):>11}/{len(rs)} "
                   f"{np.mean([r['door'] for r in rs]):>9.3f} {np.mean([r['door_carrying'] for r in rs]):>15.3f} "
                   f"{np.mean([r['evidence'] for r in rs]):>10.1f} {np.mean([r['tests'] for r in rs]):>6.1f} "
-                  f"{np.mean([r['plan_fail'] for r in rs]):>8.1f}")
+                  f"{np.mean([r['plan_fail'] for r in rs]):>8.1f} {np.mean([r['decisive'] for r in rs]):>9.3f}")
     print("Per seed at 1000 / 2000 moves (concept right):")
     for s in seeds:
         print(f"  seed {s}: " + "  ".join(
