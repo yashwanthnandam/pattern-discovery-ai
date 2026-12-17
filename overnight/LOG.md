@@ -76,3 +76,21 @@ Per seed: seed 2 needed 1 test, seed 4 needed 5 tests (6 rivals refuted). Seed 5
 "no concept" rival, which I exempt from refutation). Seeds 0, 1 and 7: no tests and concept wrong. Seeds 1 and 7 *did* see 5 decisive events, yet the
 learner still did not adopt the exact concept. That points to the learner (superstitious variants like "+key, −wall"), not to curiosity.
 **Director's pre-set criterion: evidence < 7, so pivot.** Curiosity is now efficient but not the bottleneck in these worlds; the learner's handling of thin evidence is.
+
+## 22:45 Round 3: why does the learner pick the wrong concept? (diagnostic only, `concepts/why_wrong.py`, 13 s)
+On the random-play data of the 5 seeds that ended "wrong" at 2000 moves. Scientist seeds 0, 1 and 7 ran 0 tests, so their data is identical.
+| seed | chosen | bits: none / chosen / TRUE | discriminating steps | "door after a key was used up" episodes | label |
+|---|---|---|---|---|---|
+| 0 | no concept | 538 / 538 / **403** | – | 0 | **B: search miss.** The true concept is 135 bits shorter, but invention only runs when laws have exceptions, and here they had 0 |
+| 1 | +key, never used up | 472 / 472 / 472 | 0 | 0 | **A: data can't tell** (exact tie) |
+| 2 | +key, −box (counter) | 688 / 445 / 451 | 1 | 1 | A/C borderline: both 0 exceptions, 5 bits apart, 1 ambiguous step |
+| 4 | +key, −box | 614 / 421 / 421 | 0 | 0 | **A: tie** |
+| 7 | +key, never used up | 616 / 403 / 421 | 0 | 0 | **A: data can't tell** (no counter-evidence; the simpler variant wins) |
+
+**Meaning:**
+1. Most "failures" are not errors. The data never showed a key being used up and then another door, so "key, never used up" fits the
+   evidence exactly as well as the truth. Those learners are *right given what they saw*. My exact-text "concept right" metric overstated failure.
+2. A real gap (seed 0): invention is triggered only by *exceptions*. Here a concept would have made the laws 135 bits shorter with no exceptions at all,
+   but it was never considered. Invention should also be triggered by *compression*, not just by failure.
+3. The informative experiment for the remaining ambiguity is long: pick up a key, open a door, then face *another* door. That is exactly the
+   "used up?" test curiosity should plan for, but only once it treats tied rivals as unsettled.
