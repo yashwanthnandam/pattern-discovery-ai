@@ -14,8 +14,12 @@ The user asked for an agent that steers the research the way they did ("continue
 4. Commit and push to github.com/yashwanthnandam/pattern-discovery-ai (the repo is already public by the user's choice).
 
 ## Rules
-- Compute: send jobs to the M1 Max laptop (the user's preference). If it gives no result within ~20 min
-  (it may be waiting for approvals nobody is there to give), run the job on this Mac and note that in the log.
+- Compute routing (the researcher decides; the user added this rule at 21:50):
+  - Send each job to the M1 Max laptop only while it is proven responsive: it replied to the previous job.
+  - If it hasn't replied within ~10 min, run the job on this Mac (nobody is using it overnight) and mark the
+    laptop "unresponsive" in LOG.md. Send it no more jobs unless it later replies. If it does reply, use it
+    again and drop any duplicate run.
+  - Never wait on the laptop: a stuck laptop must never stall the loop.
 - No spending money (no Hetzner, no cloud), no new repos or accounts, no posting anywhere except this repo.
 - Never touch credentials. Never commit or push from the other laptop.
 - Stop at 08:00 IST. Then write MORNING.md: a plain-language summary meant to be listened to.
