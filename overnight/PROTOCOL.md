@@ -3,6 +3,13 @@
 The user asked for an agent that steers the research the way they did ("continue", "explain it",
 "is that fair?", "make it quicker") while they sleep.
 
+## Mission (set by the user at 05:15)
+The loop's goal is to find an actual working breakthrough: a model or intelligence, in any form, that learns by discovering
+patterns, laws and concepts from little data. It is not just to polish one experiment. The Director owns the whole roadmap and may choose any direction:
+combining the pieces (law discovery + concept invention + Occam judging + curiosity + model choice) into one learner, laws
+that generalise, richer concept forms the AI invents itself, harder or rare-situation worlds, or something new. Keep the bar honest:
+fair baselines (including simple strong heuristics like "visit everything"), fresh seeds for claims, and failures recorded.
+
 ## Each iteration
 1. **Director** (a fresh subagent, playing the user's role) reads LOG.md and the latest results and
    decides the next single step. Its stance:
