@@ -34,7 +34,7 @@ absolute terms (≤ 0.05), so it also could never notice a 0.003 → 0.3 shift s
 while the question is not *decisively* settled.
 Laptop status: replied, but on battery at 26%. No long jobs there until it is plugged in, so heavy jobs run on this Mac.
 
-## 22:20 Round 1b: fixing the scientist (scientist3)
+## 22:00 Round 1b: fixing the scientist (scientist3)
 Two more bugs, found by looking inside it:
 1. **The "key" rival didn't use the key.** When a rival's laws were re-derived, Occam picked a superstitious visible cell
    instead of the hidden variable, so the rival predicted exactly what "no concept" predicted. Fix: a rival hypothesis
@@ -59,7 +59,7 @@ It runs about 19 tests, yet decisive evidence barely rises (5.0 vs 4.8). So most
 Seeds 0, 1 and 7: no tests worth noting, probably because they never saw an anomaly to wonder about.
 Meaning: curiosity now helps a little and never hurts, but the bottleneck appears to be (a) never seeing the first anomaly, and (b) tests not hitting the decisive situation.
 
-## 22:40 Round 2: where do the scientist's tests go? (Director: diagnose, then fix)
+## 22:15 Round 2: where do the scientist's tests go? (Director: diagnose, then fix)
 - Test-ending log (seeds 2–4): almost all tests end at a door while NOT carrying a key ("undecisive" by my label). None were cut short by refits or episode ends.
 - The Director's suspected bug (rival memories not replayed after a refit in scientist3) was real but changed nothing measurable. Fixed anyway.
 - **Real cause:** those tests were *informative*. Each one refuted a wrong variant (for example "key, never used up" or "hole matters").
@@ -77,7 +77,7 @@ Per seed: seed 2 needed 1 test, seed 4 needed 5 tests (6 rivals refuted). Seed 5
 learner still did not adopt the exact concept. That points to the learner (superstitious variants like "+key, −wall"), not to curiosity.
 **Director's pre-set criterion: evidence < 7, so pivot.** Curiosity is now efficient but not the bottleneck in these worlds; the learner's handling of thin evidence is.
 
-## 22:45 Round 3: why does the learner pick the wrong concept? (diagnostic only, `concepts/why_wrong.py`, 13 s)
+## 22:28 Round 3: why does the learner pick the wrong concept? (diagnostic only, `concepts/why_wrong.py`, 13 s)
 On the random-play data of the 5 seeds that ended "wrong" at 2000 moves. Scientist seeds 0, 1 and 7 ran 0 tests, so their data is identical.
 | seed | chosen | bits: none / chosen / TRUE | discriminating steps | "door after a key was used up" episodes | label |
 |---|---|---|---|---|---|
