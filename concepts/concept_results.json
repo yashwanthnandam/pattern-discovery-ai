@@ -1,0 +1,542 @@
+[
+ {
+  "N": 200,
+  "seed": 0,
+  "learner": "observable",
+  "all": 0.8985,
+  "door": 0.810989010989011,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 0,
+  "learner": "memory",
+  "all": 0.8985,
+  "door": 0.810989010989011,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 0,
+  "learner": "inventor",
+  "all": 0.8985,
+  "door": 0.810989010989011,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 1,
+  "learner": "observable",
+  "all": 0.9846666666666667,
+  "door": 0.8945054945054945,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 1,
+  "learner": "memory",
+  "all": 0.9846666666666667,
+  "door": 0.8945054945054945,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 1,
+  "learner": "inventor",
+  "all": 0.9846666666666667,
+  "door": 0.8945054945054945,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 2,
+  "learner": "observable",
+  "all": 0.8515,
+  "door": 0.701098901098901,
+  "door_long_delay": 0.375,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 2,
+  "learner": "memory",
+  "all": 0.8515,
+  "door": 0.701098901098901,
+  "door_long_delay": 0.375,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 2,
+  "learner": "inventor",
+  "all": 0.8515,
+  "door": 0.701098901098901,
+  "door_long_delay": 0.375,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.8268333333333333,
+  "door": 0.8637362637362638,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.8268333333333333,
+  "door": 0.8637362637362638,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.8268333333333333,
+  "door": 0.8637362637362638,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9001666666666667,
+  "door": 0.7758241758241758,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.8111666666666667,
+  "door": 0.8835164835164835,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 200,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9001666666666667,
+  "door": 0.7758241758241758,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 0,
+  "learner": "observable",
+  "all": 0.9181666666666667,
+  "door": 0.676923076923077,
+  "door_long_delay": 0.20833333333333334,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 0,
+  "learner": "memory",
+  "all": 0.8733333333333333,
+  "door": 0.734065934065934,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 0,
+  "learner": "inventor",
+  "all": 0.99,
+  "door": 0.989010989010989,
+  "door_long_delay": 0.9166666666666666,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 500,
+  "seed": 1,
+  "learner": "observable",
+  "all": 0.93,
+  "door": 0.8,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 1,
+  "learner": "memory",
+  "all": 0.93,
+  "door": 0.8,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 1,
+  "learner": "inventor",
+  "all": 0.93,
+  "door": 0.8,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 2,
+  "learner": "observable",
+  "all": 0.9403333333333334,
+  "door": 0.7692307692307693,
+  "door_long_delay": 0.125,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 2,
+  "learner": "memory",
+  "all": 0.79,
+  "door": 0.8835164835164835,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 2,
+  "learner": "inventor",
+  "all": 0.9825,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 500,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.9598333333333333,
+  "door": 0.8395604395604396,
+  "door_long_delay": 0.20833333333333334,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.781,
+  "door": 0.8879120879120879,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.972,
+  "door": 0.9494505494505494,
+  "door_long_delay": 0.5833333333333334,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 500,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9523333333333334,
+  "door": 0.8637362637362638,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.7836666666666666,
+  "door": 0.8967032967032967,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 500,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9783333333333334,
+  "door": 0.9934065934065934,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "observable",
+  "all": 0.9743333333333334,
+  "door": 0.8945054945054945,
+  "door_long_delay": 0.041666666666666664,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "memory",
+  "all": 0.8171666666666667,
+  "door": 0.8835164835164835,
+  "door_long_delay": 0.041666666666666664,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "inventor",
+  "all": 0.9955,
+  "door": 0.989010989010989,
+  "door_long_delay": 0.9166666666666666,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "observable",
+  "all": 0.9746666666666667,
+  "door": 0.8549450549450549,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "memory",
+  "all": 0.8356666666666667,
+  "door": 0.8945054945054945,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "inventor",
+  "all": 0.9951666666666666,
+  "door": 1.0,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "observable",
+  "all": 0.9663333333333334,
+  "door": 0.7736263736263737,
+  "door_long_delay": 0.125,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "memory",
+  "all": 0.8253333333333334,
+  "door": 0.8725274725274725,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "inventor",
+  "all": 0.9958333333333333,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 1000,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.975,
+  "door": 0.8769230769230769,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.8458333333333333,
+  "door": 0.8879120879120879,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.9928333333333333,
+  "door": 0.9956043956043956,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9643333333333334,
+  "door": 0.7472527472527473,
+  "door_long_delay": 0.20833333333333334,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.8306666666666667,
+  "door": 0.8901098901098901,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9936666666666667,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "observable",
+  "all": 0.9775,
+  "door": 0.8307692307692308,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "memory",
+  "all": 0.865,
+  "door": 0.8835164835164835,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "inventor",
+  "all": 0.9968333333333333,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "observable",
+  "all": 0.977,
+  "door": 0.8087912087912088,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "memory",
+  "all": 0.8896666666666667,
+  "door": 0.8791208791208791,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "inventor",
+  "all": 0.9958333333333333,
+  "door": 1.0,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "observable",
+  "all": 0.9586666666666667,
+  "door": 0.7296703296703296,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "memory",
+  "all": 0.8588333333333333,
+  "door": 0.8285714285714286,
+  "door_long_delay": 0.2916666666666667,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "inventor",
+  "all": 0.9973333333333333,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.9835,
+  "door": 0.8769230769230769,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.8826666666666667,
+  "door": 0.8901098901098901,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.9941666666666666,
+  "door": 0.9956043956043956,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9528333333333333,
+  "door": 0.6065934065934065,
+  "door_long_delay": 0.375,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.8671666666666666,
+  "door": 0.8527472527472527,
+  "door_long_delay": 0.2916666666666667,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9955,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; used by laws for ['self', 'ahead-1']"
+ }
+]

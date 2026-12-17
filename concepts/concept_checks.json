@@ -1,0 +1,362 @@
+[
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.8191666666666667,
+  "door": 0.4065934065934066,
+  "door_long": 0.08333333333333333,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9955,
+  "door": 0.989010989010989,
+  "door_long": 0.9166666666666666,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.8056666666666666,
+  "door": 0.5264900662251656,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 1000,
+  "seed": 0,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9976666666666667,
+  "door": 0.9917218543046358,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.8053333333333333,
+  "door": 0.42637362637362636,
+  "door_long": 0.2916666666666667,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9951666666666666,
+  "door": 1.0,
+  "door_long": 1.0,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.7264444444444444,
+  "door": 0.36423841059602646,
+  "door_long": 0.3333333333333333,
+  "n_long": 6
+ },
+ {
+  "N": 1000,
+  "seed": 1,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9971111111111111,
+  "door": 0.9983443708609272,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.8295,
+  "door": 0.4879120879120879,
+  "door_long": 0.041666666666666664,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9958333333333333,
+  "door": 0.9978021978021978,
+  "door_long": 1.0,
+  "n_long": 24
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.8157777777777778,
+  "door": 0.5115894039735099,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 1000,
+  "seed": 2,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9974444444444445,
+  "door": 0.9950331125827815,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9078333333333334,
+  "door": 0.7472527472527473,
+  "door_long": 0.0,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9968333333333333,
+  "door": 0.9978021978021978,
+  "door_long": 1.0,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.8726666666666667,
+  "door": 0.7268211920529801,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 0,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9981111111111111,
+  "door": 0.9966887417218543,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9031666666666667,
+  "door": 0.7076923076923077,
+  "door_long": 0.16666666666666666,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9958333333333333,
+  "door": 1.0,
+  "door_long": 1.0,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.8477777777777777,
+  "door": 0.6357615894039735,
+  "door_long": 0.16666666666666666,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 1,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9972222222222222,
+  "door": 0.9983443708609272,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.923,
+  "door": 0.6131868131868132,
+  "door_long": 0.0,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "inventor",
+  "test": "same-size worlds",
+  "all": 0.9973333333333333,
+  "door": 0.9978021978021978,
+  "door_long": 1.0,
+  "n_long": 24
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9163333333333333,
+  "door": 0.6937086092715232,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 2000,
+  "seed": 2,
+  "learner": "inventor",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.999,
+  "door": 0.9950331125827815,
+  "door_long": 0.8333333333333334,
+  "n_long": 6
+ },
+ {
+  "N": 10000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9848333333333333,
+  "door": 0.8747252747252747,
+  "door_long": 0.041666666666666664,
+  "n_long": 24
+ },
+ {
+  "N": 10000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9742222222222222,
+  "door": 0.8261589403973509,
+  "door_long": 0.3333333333333333,
+  "n_long": 6
+ },
+ {
+  "N": 10000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9886666666666667,
+  "door": 0.8945054945054945,
+  "door_long": 0.125,
+  "n_long": 24
+ },
+ {
+  "N": 10000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9923333333333333,
+  "door": 0.9387417218543046,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 10000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9891666666666666,
+  "door": 0.8791208791208791,
+  "door_long": 0.0,
+  "n_long": 24
+ },
+ {
+  "N": 10000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9925555555555555,
+  "door": 0.9337748344370861,
+  "door_long": 0.0,
+  "n_long": 6
+ },
+ {
+  "N": 50000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9986666666666667,
+  "door": 0.9824175824175824,
+  "door_long": 0.75,
+  "n_long": 24
+ },
+ {
+  "N": 50000,
+  "seed": 0,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9987777777777778,
+  "door": 0.9834437086092715,
+  "door_long": 0.5,
+  "n_long": 6
+ },
+ {
+  "N": 50000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9956666666666667,
+  "door": 0.9494505494505494,
+  "door_long": 0.5833333333333334,
+  "n_long": 24
+ },
+ {
+  "N": 50000,
+  "seed": 1,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9953333333333333,
+  "door": 0.9403973509933775,
+  "door_long": 0.16666666666666666,
+  "n_long": 6
+ },
+ {
+  "N": 50000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "same-size worlds",
+  "all": 0.9973333333333333,
+  "door": 0.967032967032967,
+  "door_long": 0.875,
+  "n_long": 24
+ },
+ {
+  "N": 50000,
+  "seed": 2,
+  "learner": "GRU",
+  "test": "15x15 worlds, 300-step episodes",
+  "all": 0.9978888888888889,
+  "door": 0.9685430463576159,
+  "door_long": 0.16666666666666666,
+  "n_long": 6
+ }
+]
