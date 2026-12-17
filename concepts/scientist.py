@@ -267,6 +267,15 @@ def run(args):
                 if not plan and policy in ("scientist3", "scientist4") and not os.environ.get("NO_REFUTE"):
                     final_preds = [((c["inc"], c["dec"]), sorted(c["laws"]), predict(c, g, h, a))
                                    for c, h in zip(cands, hs)]
+                    if os.environ.get("AUDIT"):        # replay each rival's h over this episode from scratch
+                        audit_ctx = []
+                        for c, h in zip(cands, hs):
+                            hr = 0
+                            for d in data[len(data) - t:]:
+                                xx = C.encode(d["g"], d["a"])
+                                e2 = xx[C.AHEAD1] * C.T + np.rot90(C.window(d["g2"], C.find_agent(d["g"])), d["a"]).ravel()[C.AHEAD1]
+                                hr = rival_step(c, hr, e2)
+                            audit_ctx.append((h, hr))
                 if not plan:                     # test finished: was it the decisive one?
                     tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
                     ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
@@ -280,9 +289,19 @@ def run(args):
         g2, hk2 = C.step(g, hk, a)
         if final_preds is not None:              # a test's outcome refutes rivals that got it wrong
             outw = np.rot90(C.window(g2, C.find_agent(g)), a).ravel()
-            for rid, js, p in final_preds:
-                if p is not None and tuple(int(outw[j]) for j in js) != p and rid != (None, None):
+            # A rival is refuted only if it got the outcome wrong while some other rival got it right:
+            # then the miss is due to its hidden-variable story. If every rival is wrong, the miss is
+            # ordinary ignorance of visible physics (thin law tables), which refutes nobody.
+            someone_right = any(p is not None and tuple(int(outw[j]) for j in js) == p for _, js, p in final_preds)
+            for i_r, (rid, js, p) in enumerate(final_preds):
+                if someone_right and p is not None and tuple(int(outw[j]) for j in js) != p and rid != (None, None):
                     banned.add(rid)
+                    if os.environ.get("AUDIT"):
+                        ends.setdefault("audit", []).append(dict(
+                            n=n, rival=[C.describe_event(rid[0]), C.describe_event(rid[1])],
+                            true_banned=bool(rid == (C.KEY * C.T + C.AGENT, C.DOOR * C.T + C.AGENT)),
+                            pred=list(p), observed=[int(outw[j]) for j in js],
+                            h_used=int(audit_ctx[i_r][0]), h_replay=int(audit_ctx[i_r][1]), true_has_key=int(hk)))
             final_preds = None
             # drop refuted rivals right away, not at the next refit
             keep = [i for i, c in enumerate(cands) if (c["inc"], c["dec"]) not in banned]

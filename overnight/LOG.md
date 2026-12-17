@@ -178,3 +178,12 @@ Refutations live only inside curiosity, and the learner re-chooses purely by bit
 Curiosity was economical (3.5 tests), but economy didn't buy accuracy. Two lessons:
 (1) beliefs must incorporate the results of experiments (the learner/curiosity split is a design flaw);
 (2) before claiming curiosity helps, beat simple "visit everything" baselines. Round 5's win over random alone overstated it.
+
+## 23:20 Round 8: was the correct concept ever wrongly refuted? (refutation audit, 3 min)
+Audit on seeds 200–207 (scientist4): **yes, it was a bug.** The true concept (+key, −door) was banned on seeds 200 and 202, both times very early (moves 156 and 306).
+Replay of h matched in every case (0 mismatches), so the hidden-variable bookkeeping is right. The cause: at that test, the rival's prediction was wrong for
+a reason unrelated to the hidden variable (h = 0, no key held). Its visible-physics table, learned from only ~150 moves, mispredicted the scene.
+Refutation blamed the *concept* for ignorance of *ordinary physics*.
+**Fix:** a rival is refuted only if it mispredicts while another rival predicts correctly. Then the difference must come from the hidden-variable story.
+If all rivals miss, nobody is refuted.
+Rerunning scientist4 on 200–207 (the same seeds as the bug) and then on fresh 300–307 against random and typeseek, as the Director required.
