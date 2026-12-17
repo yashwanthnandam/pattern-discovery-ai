@@ -1,0 +1,29 @@
+held-out test steps per seed: ~618
+    N learner  seen combos  UNSEEN combos
+  200  rules        0.973          0.938   (min unseen 0.793)
+  200  table        0.894          0.910   (min unseen 0.893)
+  200   tree        0.960          0.868   (min unseen 0.482)
+  200    mlp        0.914          0.473   (min unseen 0.087)
+  200    1nn        0.807          0.045   (min unseen 0.000)
+      rules per learner (3 outputs): 11.8
+  500  rules        0.990          0.964   (min unseen 0.833)
+  500  table        0.955          0.910   (min unseen 0.893)
+  500   tree        0.986          0.974   (min unseen 0.793)
+  500    mlp        0.970          0.411   (min unseen 0.076)
+  500    1nn        0.902          0.081   (min unseen 0.047)
+      rules per learner (3 outputs): 13.6
+ 1000  rules        0.996          0.972   (min unseen 0.878)
+ 1000  table        0.975          0.910   (min unseen 0.893)
+ 1000   tree        0.998          1.000   (min unseen 1.000)
+ 1000    mlp        0.993          0.560   (min unseen 0.326)
+ 1000    1nn        0.956          0.090   (min unseen 0.075)
+      rules per learner (3 outputs): 14.0
+ 2000  rules        1.000          1.000   (min unseen 1.000)
+ 2000  table        0.989          0.910   (min unseen 0.893)
+ 2000   tree        1.000          1.000   (min unseen 1.000)
+ 2000    mlp        0.998          0.632   (min unseen 0.381)
+ 2000    1nn        0.982          0.090   (min unseen 0.075)
+      rules per learner (3 outputs): 17.0
+  self: default unchanged; a1=empty -> const empty | a1=key -> const empty | a1=box & a2=empty -> const empty | a1=gem -> const empty | a1=door & h=1 -> const empty | a1=box & a2=hole -> const empty | a1=box & a2=gem -> const empty
+  ahead-1: default unchanged; a1=empty -> const agent | a1=key -> const agent | a1=box & a2=empty -> const agent | a1=gem -> const agent | a1=door & h=1 -> const agent | a1=box & a2=hole -> const agent | a1=box & a2=gem -> const agent
+  ahead-2: default unchanged; a1=box & a2=empty -> const box | a1=box & a2=hole -> const empty | a1=box & a2=gem -> const box

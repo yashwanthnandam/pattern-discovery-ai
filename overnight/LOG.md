@@ -201,3 +201,23 @@ Seed 200 improved (0.21 → 0.60) but is still not right, so a second, smaller p
 (6 vs 79), and beats random (+0.06). It does not beat typeseek, so it doesn't pass the "≥ +0.10" bar. In this world, broad object-visiting
 and targeted experiments end up at the same place. Curiosity just gets there far more cheaply.
 **Process note:** the loop stalled between about 23:40 and 05:09. No rounds ran in that window (cause not confirmed; probably the session or Mac was suspended).
+
+## 05:20 Mission widened by the user: find a working breakthrough. The Director's roadmap:
+1. laws that generalise to unseen combinations; 2. a rare-situation world where object-visiting can't win; 3. one learner where experiments bind beliefs;
+4. the AI invents the concept *form* itself (switch, counter, timer, parity, last-seen); 5. MORNING.md.
+
+## 05:30 Round 9: do laws generalise to combinations never seen? (`compose.py`, under 1 min)
+Training never contains door+box, door+gem, or box+key in front of the agent; the dense test is full of them. h is given. All learners use the same 4 inputs.
+Fresh seeds 400–407; accuracy on **unseen** combinations (seen combinations in brackets):
+| moves | Occam rules (new) | lookup table (old) | ID3 tree | MLP | 1-NN |
+|---|---|---|---|---|---|
+| 200 | **0.938** (0.973) | 0.910 | 0.868 | 0.473 | 0.045 |
+| 500 | 0.964 (0.990) | 0.910 | **0.974** | 0.411 | 0.081 |
+| 1000 | 0.972 (0.996) | 0.910 | **1.000** | 0.560 | 0.090 |
+| 2000 | **1.000** (1.000) | 0.910 | **1.000** | 0.632 | 0.090 |
+Learned rules (2000 moves) read as physics: *default: nothing changes. If ahead is empty, key or gem, I move in. If ahead is a box and behind it is empty, a hole or a gem, I push.
+If ahead is a door and h = 1, I walk through.* That is 17 rules in total for 3 cells. The unseen cases follow from "default unchanged" plus general conditions.
+**Pre-set verdict:** rules ≥ 0.95 on unseen ✅ (at ≥ 500 moves), but they do not beat the best baseline by 0.10 ❌. A decision tree generalises equally well from 500 moves on;
+the rules lead only at 200 moves (0.938 vs 0.868). **Neural nets and nearest neighbour fail badly on unseen combinations (0.05–0.63)** even when they fit seen data at 0.99.
+Reading: generalisation comes from *structured, symbolic hypotheses* (rules and trees), not from Occam's razor specifically. The old lookup-table law form was the
+weak point (0.91), and the rule form fixes it while staying readable. Adopt rule-lists as the law form going forward.
