@@ -35,3 +35,27 @@ Invented in 5 of 5 runs (2,000 moves), with no mention of keys or carrying:
   and re-derived; bolting the concept onto them makes it look too expensive.
 
 Run: `python concept.py` (~1 min) and `python concept_checks.py` (~2.5 min).
+
+## Counting (`counting.py`)
+**World:** keys stack (you can carry several), and each door uses one. The learner may invent a switch,
+a counter capped at 3 or 4 values, or an unbounded counter. Its laws may use the count h or the
+abstraction "h > 0".
+
+Two principled fixes were needed, both forms of Occam's razor:
+1. **Among equally small exact laws, prefer the most general one** (the shortest table). Without this,
+   the learner memorized "door opens when h = 1, 2, 3…" instead of "door opens when h > 0".
+2. **A cap costs information.** "Count, but stop at 3" says more than "count". Charging the cap's bits
+   lets the data choose an unbounded counter when nothing argues for a cap.
+
+| Key-rich 11×11 worlds, 150-step episodes (2,000 training moves) | Switch only | **Inventor** |
+|---|---:|---:|
+| All doors | 92% | **99.1%** |
+| Holding ≥2 keys | 89% | **98.6%** |
+| Holding more keys than ever seen in training | 90% | **100%** |
+
+Concepts invented, 3 of 3 runs per world, by the same learner:
+- **Keys don't stack:** h ∈ {0,1} (a switch). The evidence rules out counting.
+- **Keys stack:** an unbounded counter, +1 per key and −1 per door, with doors using **[h > 0]**.
+
+The data decides the concept: a yes/no memory where that is the truth, counting where counting is
+the truth. Because laws use the abstraction "holding any key", the learner handles counts it has never seen.

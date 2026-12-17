@@ -47,8 +47,11 @@ def find_agent(g):
     return int(r), int(c)
 
 
+STACK = False   # if True, keys stack: has_key counts keys carried; each door uses one
+
+
 def step(g, has_key, a):
-    """True physics. has_key is the hidden state."""
+    """True physics. has_key is the hidden state (a count if STACK)."""
     g = g.copy()
     r, c = find_agent(g)
     dr, dc = DIRS[a]
@@ -58,10 +61,10 @@ def step(g, has_key, a):
         g[r, c], g[r1, c1] = EMPTY, AGENT
     elif t == KEY:
         g[r, c], g[r1, c1] = EMPTY, AGENT
-        has_key = 1
+        has_key = has_key + 1 if STACK else 1
     elif t == DOOR and has_key:
         g[r, c], g[r1, c1] = EMPTY, AGENT
-        has_key = 0
+        has_key = has_key - 1 if STACK else 0
     elif t == BOX:
         r2, c2 = r1 + dr, c1 + dc
         b = g[r2, c2]
@@ -117,15 +120,21 @@ def law_errors(cols, y):
 
 
 def occam(Xf, y, K=3):
-    """Smallest set of inputs that explains y; returns (subset, errors, table)."""
+    """Smallest set of inputs that explains y; among equally small exact laws, the one with
+    the shortest table (fewest distinct cases), i.e. the most general law.
+    Returns (subset, errors, table)."""
     best = None
     for size in range(K + 1):
+        exact = []
         for S in itertools.combinations(range(Xf.shape[1]), size):
             err, table = law_errors(Xf[:, S], y)
             if best is None or err < best[1]:
                 best = (S, err, table)
             if err == 0:
-                return best
+                exact.append((len(table), S, table))
+        if exact:
+            _, S, table = min(exact, key=lambda e: e[0])
+            return (S, 0, table)
     return best
 
 
@@ -156,49 +165,56 @@ def run_hidden(event, first, inc, dec, m):
             cur = 0
         h[i] = cur
         if event[i] == inc:
-            cur = min(cur + 1, m - 1)
+            cur = cur + 1 if m is None else min(cur + 1, m - 1)
         elif dec is not None and event[i] == dec:
             cur = max(cur - 1, 0)
     return h
 
 
+SIZES = (2, 3)   # hidden-variable sizes to consider; None = unbounded counter
+
+
+def hidden_cols(h):
+    """Inputs a law may use: the hidden value itself, or the abstraction 'h > 0'."""
+    return np.stack([h, (h > 0).astype(np.int64)], 1)
+
+
 def invent(X, Y, event, first, laws, shortlist=8):
     """Search hidden-variable hypotheses; keep the one that shortens the description most.
-    Stage 1 (cheap screen): does adding h to the current laws remove exceptions?
-    Stage 2 (re-think): for the most promising hypotheses, re-derive the failing laws from
-    scratch with h available - old 'superstitious' laws must be allowed to go."""
-    n = len(X)
-    base_bits = dl_bits(laws.values(), n, X.shape[1])
+    Stage 1 (cheap screen): does adding h (or h>0) to the current laws remove exceptions?
+    Stage 2 (re-think): for the most promising hypotheses, re-derive the laws from scratch
+    with the new concept available - old 'superstitious' laws must be allowed to go."""
+    n, D = len(X), X.shape[1]
+    base_bits = dl_bits(laws.values(), n, D)
     failing = [j for j, (S, err, _) in laws.items() if err > 0]
     if not failing:
         return None, base_bits
     seen = sorted(set(event.tolist()))
     screened = []
-    for m in (2, 3):
+    for m in SIZES:
         for inc in seen:
             for dec in [None] + seen:
                 if dec == inc:
                     continue
                 h = run_hidden(event, first, inc, dec, m)
-                Xh = np.concatenate([X, h[:, None]], 1)
-                gain = sum(laws[j][1] - law_errors(Xh[:, list(laws[j][0]) + [X.shape[1]]], Y[:, j])[0]
-                           for j in failing)
+                Xh = np.concatenate([X, hidden_cols(h)], 1)
+                gain = sum(laws[j][1] - min(law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0]
+                                            for c in (D, D + 1)) for j in failing)
                 if gain > 0:
-                    screened.append((gain, -m, inc, dec, m, h))
-    screened.sort(key=lambda c: (c[0], c[1]), reverse=True)
-    concept_cost = 2 * math.log2(len(seen) + 1) + math.log2(3)
+                    screened.append((gain, inc, dec, m, h))
+    # prefer bigger gain; among equal gains try every size (do not pre-judge the size)
+    screened.sort(key=lambda c: c[0], reverse=True)
     best = (base_bits, None)
-    for gain, _, inc, dec, m, h in screened[:shortlist]:
-        Xh = np.concatenate([X, h[:, None]], 1)
-        new = dict(laws)
-        for j in failing:
-            new[j] = occam(Xh, Y[:, j])           # re-think the law with the new concept
-        for j in laws:                            # any law may now prefer a simpler form
-            if j not in failing:
-                cand = occam(Xh, Y[:, j])
-                if dl_bits([cand], n, X.shape[1] + 1) < dl_bits([laws[j]], n, X.shape[1]):
-                    new[j] = cand
-        bits = dl_bits(new.values(), n, X.shape[1] + 1) + concept_cost
+    for gain, inc, dec, m, h in screened[:shortlist * len(SIZES)]:
+        # concept cost: which two events, plus the cap if there is one ("stop at m-1"
+        # is extra information; an unbounded counter does not need it)
+        concept_cost = 2 * math.log2(len(seen) + 1) + (math.log2(m) if m is not None else 0.0)
+        Xh = np.concatenate([X, hidden_cols(h)], 1)
+        new = {}
+        for j in laws:                            # re-think every law with the new concept
+            cand = occam(Xh, Y[:, j])
+            new[j] = cand if dl_bits([cand], n, D + 2) < dl_bits([laws[j]], n, D) else laws[j]
+        bits = dl_bits(new.values(), n, D + 2) + concept_cost
         if bits < best[0] - 1e-9:
             best = (bits, dict(inc=inc, dec=dec, m=m, laws=new))
     return best[1], best[0]
@@ -257,7 +273,7 @@ class Learner:
             Xf = np.concatenate([X, self._history(event, first)], 1)
         elif self.concept:
             c = self.concept
-            Xf = np.concatenate([X, run_hidden(event, first, c["inc"], c["dec"], c["m"])[:, None]], 1)
+            Xf = np.concatenate([X, hidden_cols(run_hidden(event, first, c["inc"], c["dec"], c["m"]))], 1)
         else:
             Xf = X
         ok = np.ones(len(X), bool)
@@ -271,10 +287,16 @@ class Learner:
         if not self.concept:
             return "no hidden concept"
         c = self.concept
-        users = [n for j, n in ((CENTER, "self"), (AHEAD1, "ahead-1"), (AHEAD2, "ahead-2"))
-                 if X_DIM in self.laws[j][0]]
-        return (f"h in 0..{c['m'] - 1}: +1 on [{describe_event(c['inc'])}], "
-                f"-1 on [{describe_event(c['dec'])}]; used by laws for {users}")
+        uses = []
+        for j, n in ((CENTER, "self"), (AHEAD1, "ahead-1"), (AHEAD2, "ahead-2")):
+            S = self.laws[j][0]
+            if X_DIM in S:
+                uses.append(f"{n} uses h")
+            if X_DIM + 1 in S:
+                uses.append(f"{n} uses [h>0]")
+        size = "unbounded counter" if c["m"] is None else f"h in 0..{c['m'] - 1}"
+        return (f"{size}: +1 on [{describe_event(c['inc'])}], -1 on [{describe_event(c['dec'])}]; "
+                + ", ".join(uses))
 
 
 X_DIM = W * W
