@@ -172,6 +172,7 @@ def run_hidden(event, first, inc, dec, m):
 
 
 SIZES = (2, 3)   # hidden-variable sizes to consider; None = unbounded counter
+COMPRESS_TRIGGER = True   # also look for concepts when laws have no exceptions but could be shorter
 
 
 def hidden_cols(h):
@@ -187,7 +188,7 @@ def invent(X, Y, event, first, laws, shortlist=8):
     n, D = len(X), X.shape[1]
     base_bits = dl_bits(laws.values(), n, D)
     failing = [j for j, (S, err, _) in laws.items() if err > 0]
-    if not failing:
+    if not failing and not COMPRESS_TRIGGER:
         return None, base_bits
     seen = sorted(set(event.tolist()))
     screened = []
@@ -198,8 +199,22 @@ def invent(X, Y, event, first, laws, shortlist=8):
                     continue
                 h = run_hidden(event, first, inc, dec, m)
                 Xh = np.concatenate([X, hidden_cols(h)], 1)
-                gain = sum(laws[j][1] - min(law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0]
-                                            for c in (D, D + 1)) for j in failing)
+                if failing:
+                    gain = sum(laws[j][1] - min(law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0]
+                                                for c in (D, D + 1)) for j in failing)
+                else:
+                    # compression screen: bits saved when h replaces one input of an exact law
+                    gain = 0.0
+                    for j, (S, err, _) in laws.items():
+                        base = dl_bits([laws[j]], n, D)
+                        best_j = 0.0
+                        for drop in range(len(S)):
+                            for c in (D, D + 1):
+                                S2 = tuple(S[:drop] + S[drop + 1:]) + (c,)
+                                e2, t2 = law_errors(Xh[:, list(S2)], Y[:, j])
+                                if e2 == 0:
+                                    best_j = max(best_j, base - dl_bits([(S2, 0, t2)], n, D + 2))
+                        gain += best_j
                 if gain > 0:
                     screened.append((gain, inc, dec, m, h))
     # prefer bigger gain; among equal gains try every size (do not pre-judge the size)

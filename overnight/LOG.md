@@ -94,3 +94,17 @@ On the random-play data of the 5 seeds that ended "wrong" at 2000 moves. Scienti
    but it was never considered. Invention should also be triggered by *compression*, not just by failure.
 3. The informative experiment for the remaining ambiguity is long: pick up a key, open a door, then face *another* door. That is exactly the
    "used up?" test curiosity should plan for, but only once it treats tied rivals as unsettled.
+
+## 22:50 Round 4: invention triggered by compression, not only by exceptions (`concept.py` COMPRESS_TRIGGER, `round4.py`, 36 s)
+Same random-play data for 8 seeds (2000 moves). Held-out dense test: 1199 door steps, of which 169 are *decisive* (facing a door after a key was already used up this episode).
+| learner | exact concept | door accuracy | decisive accuracy |
+|---|---|---|---|
+| visible laws only | 0/8 | 0.728 | 0.690 |
+| old inventor (exceptions trigger) | 3/8 | 0.898 | 0.733 |
+| **new inventor** (exceptions OR compression) | 3/8 | **0.918** | 0.712 |
+- Seed 0 now invents a key concept (it was "no concept"), so the success criterion is met. It picked the tied "key, never used up" variant,
+  so its door accuracy rises but its decisive accuracy falls (0.78 → 0.61).
+- Control world (no keys or doors), 3 seeds: **no spurious concept**. No regressions: concept.py is still 5/5 exact; counting.py is still an unbounded counter, 3/3.
+**Key insight from the new metric:** the "honest ties" of Round 3 are *not harmless*. The "key never used up" variants score 0.31–0.61 on
+decisive cases, against 0.99 for the exact concept. The data couldn't tell them apart, but the world can. That is exactly what curiosity should resolve:
+the open question for the scientist is now "is the key used up?", and testing it takes a long plan (key → door → another door).

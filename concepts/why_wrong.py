@@ -79,3 +79,15 @@ if __name__ == "__main__":
               f"({r['chosen_errs']}) | TRUE {r['true_bits']:.1f} ({r['true_errs']})")
         print(f"   discriminating door steps (chosen vs true h differ): {r['discriminating']} | key pickups {r['key_pickups']}, "
               f"doors opened {r['doors_opened']}, episodes with 'door after a key was used up': {r['used_then_door_episodes']}")
+
+
+
+def decisive_test(n=20000):
+    """Dense held-out episodes plus a mask of 'decisive' steps: facing a door after a key was used up this episode."""
+    data = C.collect(np.random.default_rng(4242), n, episode=80)
+    X, Y, event, first = C.featurize(data)
+    used = np.zeros(len(data), bool)
+    for i in range(1, len(data)):
+        used[i] = (not first[i]) and (used[i - 1] or event[i - 1] == DOOR_EV)
+    door = X[:, C.AHEAD1] == C.DOOR
+    return data, used & door, door

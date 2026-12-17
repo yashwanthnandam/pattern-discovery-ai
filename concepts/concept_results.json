@@ -81,6 +81,60 @@
   "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
  },
  {
+  "N": 1000,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.975,
+  "door": 0.8769230769230769,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.8458333333333333,
+  "door": 0.8879120879120879,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.9928333333333333,
+  "door": 0.9956043956043956,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9643333333333334,
+  "door": 0.7472527472527473,
+  "door_long_delay": 0.20833333333333334,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.8306666666666667,
+  "door": 0.8901098901098901,
+  "door_long_delay": 0.0,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 1000,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9936666666666667,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
+ },
+ {
   "N": 2000,
   "seed": 0,
   "learner": "observable",
@@ -157,6 +211,60 @@
   "seed": 2,
   "learner": "inventor",
   "all": 0.9973333333333333,
+  "door": 0.9978021978021978,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "observable",
+  "all": 0.9835,
+  "door": 0.8769230769230769,
+  "door_long_delay": 0.16666666666666666,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "memory",
+  "all": 0.8826666666666667,
+  "door": 0.8901098901098901,
+  "door_long_delay": 0.08333333333333333,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 3,
+  "learner": "inventor",
+  "all": 0.9941666666666666,
+  "door": 0.9956043956043956,
+  "door_long_delay": 1.0,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "observable",
+  "all": 0.9528333333333333,
+  "door": 0.6065934065934065,
+  "door_long_delay": 0.375,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "memory",
+  "all": 0.8671666666666666,
+  "door": 0.8527472527472527,
+  "door_long_delay": 0.2916666666666667,
+  "concept": "no hidden concept"
+ },
+ {
+  "N": 2000,
+  "seed": 4,
+  "learner": "inventor",
+  "all": 0.9955,
   "door": 0.9978021978021978,
   "door_long_delay": 1.0,
   "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h"
