@@ -95,7 +95,7 @@ On the random-play data of the 5 seeds that ended "wrong" at 2000 moves. Scienti
 3. The informative experiment for the remaining ambiguity is long: pick up a key, open a door, then face *another* door. That is exactly the
    "used up?" test curiosity should plan for, but only once it treats tied rivals as unsettled.
 
-## 22:50 Round 4: invention triggered by compression, not only by exceptions (`concept.py` COMPRESS_TRIGGER, `round4.py`, 36 s)
+## 22:33 Round 4: invention triggered by compression, not only by exceptions (`concept.py` COMPRESS_TRIGGER, `round4.py`, 36 s)
 Same random-play data for 8 seeds (2000 moves). Held-out dense test: 1199 door steps, of which 169 are *decisive* (facing a door after a key was already used up this episode).
 | learner | exact concept | door accuracy | decisive accuracy |
 |---|---|---|---|
