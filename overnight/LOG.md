@@ -12,4 +12,4 @@ Changes (scientist.py, arm `scientist2`): it no longer quits when one explanatio
 the leader is unchanged and no weight moves by more than 0.05. It keeps one rival per triggering event (diverse rivals), and
 planning depth goes from 600 to 3000. Fairness fix: worlds now come from their own random generator, so every arm sees the same worlds.
 Success: at 1000 moves, at least 3 more of 8 seeds get the concept right than random, with at least twice the evidence.
-Status: sent to the M1 Max (commit 016eb41) at 21:47.
+Status: sent to the M1 Max (commit 016eb41) at about 21:33. No reply by 21:42, so the laptop is marked UNRESPONSIVE (it is probably waiting for an approval). Running on this Mac from 21:43.
