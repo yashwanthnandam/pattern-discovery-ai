@@ -10,13 +10,15 @@ judges them on the remaining 20% (no extra data, unlike the validation runs).
   oracle       - best fixed model for that world in hindsight (unachievable reference)
 """
 import json
+import os
 import sys
 from multiprocessing import Pool
 import numpy as np
 import torch
 from q1_validation import make_env, sample, optimal_loss, train
 
-LIBRARY = ["QHMM(2)", "QHMM(3)", "HMM(4)", "HMM(9)", "OOM-grad(4)", "GRU(3)"]
+LIBRARY = ["QHMM(2)", "HMM(4)", "HMM(9)", "OOM-grad(4)", "GRU(3)"] if os.environ.get("FAST") == "1" else \
+    ["QHMM(2)", "QHMM(3)", "HMM(4)", "HMM(9)", "OOM-grad(4)", "GRU(3)"]
 FAMILIES = ["qubit", "qutrit", "hmm", "rotor"]
 
 

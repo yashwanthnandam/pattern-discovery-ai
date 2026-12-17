@@ -17,6 +17,7 @@
 """
 import copy
 import json
+import os
 import sys
 import time
 import itertools
@@ -236,9 +237,19 @@ def n_params(m):
     return sum(p.numel() * (2 if p.is_complex() else 1) for p in m.parameters())
 
 
-def train(name, train_x, val_x, test_x, seed, screens=5, screen_iters=60, iters=800, batch=10):
+FAST = os.environ.get("FAST") == "1"
+
+
+def train(name, train_x, val_x, test_x, seed, screens=None, screen_iters=None, iters=None, batch=10):
     """Same search budget for every model: several short random-start screens, then the
-    best start is trained further. Minibatches of sequences keep cost independent of N."""
+    best start is trained further. Minibatches of sequences keep cost independent of N.
+    FAST=1: fewer/shorter screens, training on random 100-click windows, and early
+    stopping with patience (stop after 2 checks without validation improvement)."""
+    screens = screens or (3 if FAST else 5)
+    screen_iters = screen_iters or (40 if FAST else 60)
+    iters = iters or (300 if FAST else 800)
+    patience = int(os.environ.get("PATIENCE", 4)) if FAST else 10 ** 9
+    window = int(os.environ.get("WINDOW", 0)) or None if FAST else None
     torch.set_num_threads(1)
     tr = torch.tensor(train_x)
     gen = torch.Generator().manual_seed(seed)
@@ -246,7 +257,11 @@ def train(name, train_x, val_x, test_x, seed, screens=5, screen_iters=60, iters=
     def run(m, opt, n):
         for _ in range(n):
             idx = torch.randperm(len(tr), generator=gen)[:batch]
-            loss = m.nll(tr[idx])
+            xb = tr[idx]
+            if window and xb.shape[1] > window:      # sequences start at stationarity,
+                s0 = int(torch.randint(0, xb.shape[1] - window + 1, (1,), generator=gen))
+                xb = xb[:, s0:s0 + window]           # so any window is a valid sample
+            loss = m.nll(xb)
             if not torch.isfinite(loss):
                 return False
             opt.zero_grad()
@@ -271,13 +286,18 @@ def train(name, train_x, val_x, test_x, seed, screens=5, screen_iters=60, iters=
     va = torch.tensor(val_x)
     with torch.no_grad():
         best = (m.nll(va).item(), copy.deepcopy(m.state_dict()))
+    stale = 0
     for _ in range(iters // 50):          # early stopping on validation, for every model
         if not run(m, opt, 50):
             break
         with torch.no_grad():
             v = m.nll(va).item()
         if np.isfinite(v) and v < best[0]:
-            best = (v, copy.deepcopy(m.state_dict()))
+            best, stale = (v, copy.deepcopy(m.state_dict())), 0
+        else:
+            stale += 1
+            if stale >= patience:
+                break
     m.load_state_dict(best[1])
     with torch.no_grad():
         return m.nll(torch.tensor(test_x)).item(), n_params(m), m
