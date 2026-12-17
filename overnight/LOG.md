@@ -157,3 +157,8 @@ Against the pre-set criteria:
 **Honest reading:** curiosity is ~10× more economical (6.6 targeted tests vs 68 door trips) and never had to be told that doors matter.
 The control *was* told: "doors are interesting" is human knowledge built into it. In this world the decisive place is obvious, so a hand-written
 heuristic is a strong competitor. The fair next question is a world where the decisive experiment is NOT at an obvious, pre-known object.
+
+## 22:56 Round 7: a control with no built-in knowledge (typeseek)
+`typeseek` works like doorseek, but each trip goes to an object type chosen at random from those present (box, gem, hole, key, door). Nobody tells it that doors matter.
+Four arms on fresh seeds 200–207: random, scientist4, doorseek, typeseek. Success: scientist4 ≥ typeseek + 0.10 decisive and ≥ it on 6 of 8 seeds.
+Failure: within 0.05, which would mean general object-visiting explains the gain, so next we need a world where the decisive experiment is a rare *situation*, not an object visit.

@@ -184,14 +184,16 @@ def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1, imagine_riv
     return None
 
 
-def plan_door(mind, g, rng, max_nodes=3000):
-    """Control: shortest imagined path to facing a door (no hypotheses involved)."""
+def plan_door(mind, g, rng, max_nodes=3000, target=None):
+    """Control: shortest imagined path to facing an object of type `target` (default DOOR).
+    No hypotheses involved."""
+    target = C.DOOR if target is None else target
     queue, seen, nodes = deque([(g, [])]), {g.tobytes()}, 0
     while queue and nodes < max_nodes:
         s, path = queue.popleft()
         nodes += 1
         for a in rng.permutation(4):
-            if C.encode(s, int(a))[C.AHEAD1] == C.DOOR:
+            if C.encode(s, int(a))[C.AHEAD1] == target:
                 return path + [int(a)]
         for a in rng.permutation(4):
             nxt = mind.imagine(s, 0, int(a))
@@ -234,9 +236,13 @@ def run(args):
             hs = [0] * len(cands)
         a = None
         cooldown -= 1
-        if policy == "doorseek" and mind is not None and cooldown <= 0 and rng.random() > 0.3:
+        if policy in ("doorseek", "typeseek") and mind is not None and cooldown <= 0 and rng.random() > 0.3:
             if not plan:
-                plan = plan_door(mind, g, rng) or []
+                target = C.DOOR
+                if policy == "typeseek":          # no built-in knowledge: any object type present
+                    present = [o for o in (C.BOX, C.GEM, C.HOLE, C.KEY, C.DOOR) if (g == o).any()]
+                    target = int(rng.choice(present)) if present else None
+                plan = (plan_door(mind, g, rng, target=target) if target is not None else None) or []
                 tests_run += bool(plan)
                 plan_fail += not plan
                 cooldown = 20
