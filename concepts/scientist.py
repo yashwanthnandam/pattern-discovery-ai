@@ -10,6 +10,7 @@ Before any puzzle exists, and 30% of the time anyway, it moves randomly.
 """
 import json
 import math
+import os
 import sys
 from collections import deque
 from multiprocessing import Pool
@@ -18,7 +19,7 @@ import concept as C
 from curious_concepts import Mind, sparse_world, CHECKPOINTS
 
 
-def rivals(data, top=5, diverse=False, forced=False):
+def rivals(data, top=5, diverse=False, forced=False, banned=frozenset()):
     """Candidate hidden concepts with their laws for the failing outputs, and weights."""
     X, Y, event, first = C.featurize(data)
     laws = C.fit_laws(X, Y)
@@ -36,7 +37,7 @@ def rivals(data, top=5, diverse=False, forced=False):
             Xh = np.concatenate([X, C.hidden_cols(h)], 1)
             gain = sum(laws[j][1] - law_err for j in failing
                        for law_err in [min(C.law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0] for c in (D, D + 1))])
-            if gain > 0:
+            if gain > 0 and (inc, dec) not in banned:
                 screened.append((gain, inc, dec, h))
     screened.sort(key=lambda c: c[0], reverse=True)
     if diverse:                                   # at most one rival per triggering event
@@ -94,6 +95,19 @@ def rival_step(c, h, event):
     if c["dec"] is not None and event == c["dec"]:
         return 0
     return h
+
+
+def predict(c, g, h, a):
+    """A rival's predicted outcome (tuple over its laws) for action a, or None if it has no opinion."""
+    x = C.encode(g, a)
+    xf = np.concatenate([x, C.hidden_cols(np.array([h]))[0]]) if c["inc"] is not None else x
+    pred = []
+    for j, (S, _, table) in sorted(c["laws"].items()):
+        k = int(xf[list(S)] @ (128 ** np.arange(len(S)))) if S else 0
+        if k not in table:
+            return None
+        pred.append(table[k])
+    return tuple(pred)
 
 
 def disagreement(cands, g, hs, a):
@@ -160,9 +174,13 @@ def run(args):
     plan_fail, stale, prev_w = 0, 0, None
     sci = policy in ("scientist", "scientist2", "scientist3")
     cooldown = 0
+    banned, final_preds = set(), None
+    ends = dict(A_decisive=0, B_undecisive=0, C_refit=0, D_episode=0)
     refits = refit_points(CHECKPOINTS[-1])
     for n in range(1, CHECKPOINTS[-1] + 1):
         if t == 100:
+            if plan:
+                ends["D_episode"] += 1
             g, hk, t, ep, plan = sparse_world(world_rng), 0, 0, ep + 1, []
             hs = [0] * len(cands)
         a = None
@@ -178,9 +196,36 @@ def run(args):
                     cooldown = 20                 # no test reachable here: wander a while
             if plan:
                 a = plan.pop(0)
+                if not plan and policy == "scientist3" and not os.environ.get("NO_REFUTE"):
+                    final_preds = [((c["inc"], c["dec"]), sorted(c["laws"]), predict(c, g, h, a))
+                                   for c, h in zip(cands, hs)]
+                if not plan:                     # test finished: was it the decisive one?
+                    tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
+                    ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
+                    ends.setdefault("targets", {})
+                    key = f"{C.NAMES[tgt0]}|key={hk}|rivals=" + "/".join(
+                        (C.describe_event(c['inc']).split('->')[0] if c['inc'] is not None else 'none') for c in cands)
+                    ends["targets"][key] = ends["targets"].get(key, 0) + 1
         if a is None:
             a = int(rng.integers(4))
         g2, hk2 = C.step(g, hk, a)
+        if final_preds is not None:              # a test's outcome refutes rivals that got it wrong
+            outw = np.rot90(C.window(g2, C.find_agent(g)), a).ravel()
+            for rid, js, p in final_preds:
+                if p is not None and tuple(int(outw[j]) for j in js) != p and rid != (None, None):
+                    banned.add(rid)
+            final_preds = None
+            # drop refuted rivals right away, not at the next refit
+            keep = [i for i, c in enumerate(cands) if (c["inc"], c["dec"]) not in banned]
+            if len(keep) < len(cands):
+                cands, hs = [cands[i] for i in keep], [hs[i] for i in keep]
+                if len(cands) < 2:
+                    cands, hs = [], []
+                else:
+                    z = sum(c["w"] for c in cands) or 1.0
+                    for c in cands:
+                        c["w"] = c["w"] / z if z else 1.0 / len(cands)
+                plan = []
         tgt = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
         evidence += int(tgt == C.DOOR and hk == 1)
         data.append(dict(g=g, a=a, g2=g2, ep=ep, t=t, has_key=hk))
@@ -202,7 +247,7 @@ def run(args):
                 # not by the simplicity prior: a rare anomaly is worth checking even if the
                 # simpler story still wins on belief. Settled = the belief leader is also the
                 # evidence leader and wins by >= 20 bits.
-                cands = rivals(data, diverse=True, forced=True)
+                cands = rivals(data, diverse=True, forced=True, banned=frozenset(banned))
                 if len(cands) > 1:
                     bpe = math.log2(len(data))
                     belief = min(cands, key=lambda c: c["bits"])
@@ -234,11 +279,14 @@ def run(args):
                     prev_w = (lead, w)
                     if stale >= 3:
                         cands = []
+            if policy == "scientist2" or (sci and not os.environ.get("OLD_REPLAY")):
                 hs = [0] * len(cands)           # replay this episode for every rival
                 for d in data[len(data) - t:]:
                     xx = C.encode(d["g"], d["a"])
                     e2 = xx[C.AHEAD1] * C.T + np.rot90(C.window(d["g2"], C.find_agent(d["g"])), d["a"]).ravel()[C.AHEAD1]
                     hs = [rival_step(c, h, e2) for c, h in zip(cands, hs)]
+            if plan:
+                ends["C_refit"] += 1
             plan = []
         if n in CHECKPOINTS:
             ok = mind.lr.evaluate(test)
@@ -246,7 +294,7 @@ def run(args):
             right = bool(c and c["inc"] == C.KEY * C.T + C.AGENT and c["dec"] == C.DOOR * C.T + C.AGENT)
             rows.append(dict(policy=policy, seed=seed, n=n, concept_right=right, concept=mind.lr.concept_text(),
                              door=float(ok[door_mask].mean()), door_carrying=float(ok[carry_mask].mean()),
-                             evidence=evidence, tests=tests_run, plan_fail=plan_fail))
+                             evidence=evidence, tests=tests_run, plan_fail=plan_fail, refuted=len(banned), **ends))
             print(json.dumps(rows[-1]), flush=True)
     return rows
 

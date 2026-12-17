@@ -58,3 +58,14 @@ The scientist is never worse on any seed and wins 2 (seeds 2 and 4), but this is
 It runs about 19 tests, yet decisive evidence barely rises (5.0 vs 4.8). So most "tests" are not door-while-carrying-a-key, or they are cut short.
 Seeds 0, 1 and 7: no tests worth noting, probably because they never saw an anomaly to wonder about.
 Meaning: curiosity now helps a little and never hurts, but the bottleneck appears to be (a) never seeing the first anomaly, and (b) tests not hitting the decisive situation.
+
+## 22:40 Round 2: where do the scientist's tests go? (Director: diagnose, then fix)
+- Test-ending log (seeds 2–4): almost all tests end at a door while NOT carrying a key ("undecisive" by my label). None were cut short by refits or episode ends.
+- The Director's suspected bug (rival memories not replayed after a refit in scientist3) was real but changed nothing measurable. Fixed anyway.
+- **Real cause:** those tests were *informative*. Each one refuted a wrong variant (for example "key, never used up" or "hole matters").
+  But the rival list only refreshed at refits (every 200 moves), so the agent repeated the same already-answered test
+  dozens of times: seed 2 ran 57 tests, about 56 of them repeats.
+- Fix: a rival whose prediction fails a test is refuted at once: removed now and banned from future lists.
+- Result (seeds 2–4): seed 2 went from 57 tests to **1** (decisive); seed 4 from 46 to **5** (2 decisive). Correctness is unchanged (all right).
+**Lesson:** a scientist must update on each experiment's result before choosing the next one. Batch updating wastes experiments.
+Running all 8 seeds now.
