@@ -243,8 +243,10 @@ FAST = os.environ.get("FAST") == "1"
 def train(name, train_x, val_x, test_x, seed, screens=None, screen_iters=None, iters=None, batch=10):
     """Same search budget for every model: several short random-start screens, then the
     best start is trained further. Minibatches of sequences keep cost independent of N.
-    FAST=1: fewer/shorter screens, training on random 100-click windows, and early
-    stopping with patience (stop after 2 checks without validation improvement)."""
+    FAST=1: 3 screens x 40 steps, at most 300 further steps, early stopping with patience
+    (stop after PATIENCE=4 checks of 50 steps without validation improvement). Optional
+    WINDOW=n trains on random n-click windows; default 0 = off, because windows were found
+    to hurt the classical models in a check."""
     screens = screens or (3 if FAST else 5)
     screen_iters = screen_iters or (40 if FAST else 60)
     iters = iters or (300 if FAST else 800)
