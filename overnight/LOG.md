@@ -142,3 +142,18 @@ Fresh seeds 100–107, never used during debugging, so the worlds are new too. s
 New control `doorseek`: the same learner and the same 70% gate, but it just walks to the nearest door (no hypotheses), with a 20-move cooldown per trip.
 Success: scientist4 decisive ≥ 0.90 and ≥ random + 0.15, ≥ random on 7 of 8 seeds, ≥ doorseek + 0.10. Failure: < 0.85 means it overfit seeds 0–7; doorseek within 0.05 means it is just door-seeking.
 Running 24 jobs on this Mac.
+
+### Round 6 result (fresh seeds 100–107, about 8 min): it generalises, but a door-seeking control nearly matches it
+| at 2000 moves | exact | door acc | **decisive acc** | directed trips/tests |
+|---|---|---|---|---|
+| random | 5/8 | 0.902 | 0.786 | 0 |
+| **scientist4** | 7/8 | 0.940 | **0.954** | 6.6 |
+| doorseek (control) | 7/8 | 0.944 | 0.913 | 68 |
+Per seed, decisive (random / scientist4 / doorseek): 100: .99/.99/.54 · 101: .95/.94/.95 · 102: .94/**.83**/.95 · 103: .47/.99/.94 · 104: .94/.94/.99 · 105: .94/.94/.95 · 106: .31/.99/.99 · 107: .75/.99/.99
+Against the pre-set criteria:
+- ✅ Not overfit: 0.954 on fresh seeds (≥ 0.90; +0.168 over random). It rescues all three seeds where random fails (103, 106, 107).
+- ⚠️ ≥ random on 7/8 seeds: 6/8 strictly; seed 101 is −0.01 (noise) and seed 102 is a real loss (0.94 → 0.83; concept not exact).
+- ❌ **Beat doorseek by ≥ 0.10: no, only +0.04.** By the pre-set rule, most of the gain in this world can be had by just going to doors often.
+**Honest reading:** curiosity is ~10× more economical (6.6 targeted tests vs 68 door trips) and never had to be told that doors matter.
+The control *was* told: "doors are interesting" is human knowledge built into it. In this world the decisive place is obvious, so a hand-written
+heuristic is a strong competitor. The fair next question is a world where the decisive experiment is NOT at an obvious, pre-known object.
