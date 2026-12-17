@@ -69,3 +69,10 @@ Meaning: curiosity now helps a little and never hurts, but the bottleneck appear
 - Result (seeds 2–4): seed 2 went from 57 tests to **1** (decisive); seed 4 from 46 to **5** (2 decisive). Correctness is unchanged (all right).
 **Lesson:** a scientist must update on each experiment's result before choosing the next one. Batch updating wastes experiments.
 Running all 8 seeds now.
+
+### Round 2 result (8 seeds, about 13 min)
+scientist3 with immediate refutation: concept right 2/8 at 1000 and **5/8 at 2000** (random 2/8, 3/8). Evidence 5.0 (random 4.8). Tests: 8.5 per run (it was 18.8).
+Per seed: seed 2 needed 1 test, seed 4 needed 5 tests (6 rivals refuted). Seed 5 still ran 62 undecisive tests (one rival is never refuted; probably the
+"no concept" rival, which I exempt from refutation). Seeds 0, 1 and 7: no tests and concept wrong. Seeds 1 and 7 *did* see 5 decisive events, yet the
+learner still did not adopt the exact concept. That points to the learner (superstitious variants like "+key, −wall"), not to curiosity.
+**Director's pre-set criterion: evidence < 7, so pivot.** Curiosity is now efficient but not the bottleneck in these worlds; the learner's handling of thin evidence is.
