@@ -1,0 +1,96 @@
+{"method": "CRD (active)", "seed": 0, "budget": 25, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 441.3, "absolute": 522.6}, "in-dist 7x7": {"all": 0.946, "interaction": 0.9054290718038529}, "OOD 15x15 dense": {"all": 0.802, "interaction": 0.7253814147018031}}
+{"method": "CRD (active)", "seed": 0, "budget": 50, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 504.8, "absolute": 700.1}, "in-dist 7x7": {"all": 0.967, "interaction": 0.9422066549912435}, "OOD 15x15 dense": {"all": 0.83, "interaction": 0.7642163661581137}}
+{"method": "CRD (active)", "seed": 0, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 538.5, "absolute": 942.5}, "in-dist 7x7": {"all": 0.974, "interaction": 0.9544658493870403}, "OOD 15x15 dense": {"all": 0.902, "interaction": 0.8640776699029126}}
+{"method": "CRD (active)", "seed": 0, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 569.5, "absolute": 1539.2}, "in-dist 7x7": {"all": 0.988, "interaction": 0.978984238178634}, "OOD 15x15 dense": {"all": 0.936, "interaction": 0.9112343966712899}}
+{"method": "CRD (active)", "seed": 0, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 592.7, "absolute": 2388.0}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (active)", "seed": 0, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 600.5, "absolute": 3750.9}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (active)", "seed": 0, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6305.5}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (active) seed 0: 11.2s
+{"method": "CRD (random)", "seed": 0, "budget": 25, "R": 1, "frame": "action-aligned", "dl": {"action-aligned": 134.5, "absolute": 272.1}, "in-dist 7x7": {"all": 0.934, "interaction": 0.8844133099824869}, "OOD 15x15 dense": {"all": 0.861, "interaction": 0.8072122052704577}}
+{"method": "CRD (random)", "seed": 0, "budget": 50, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 469.7, "absolute": 633.8}, "in-dist 7x7": {"all": 0.946, "interaction": 0.9054290718038529}, "OOD 15x15 dense": {"all": 0.802, "interaction": 0.7253814147018031}}
+{"method": "CRD (random)", "seed": 0, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 561.7, "absolute": 1004.3}, "in-dist 7x7": {"all": 0.993, "interaction": 0.9877408056042032}, "OOD 15x15 dense": {"all": 0.906, "interaction": 0.869625520110957}}
+{"method": "CRD (random)", "seed": 0, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 592.7, "absolute": 1614.5}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 0, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 600.5, "absolute": 2485.1}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 0, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 3784.4}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 0, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6381.4}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (random) seed 0: 2.3s
+{"method": "CNN", "seed": 0, "budget": 25, "in-dist 7x7": {"all": 0.0, "interaction": 0.0}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 0, "budget": 50, "in-dist 7x7": {"all": 0.003, "interaction": 0.0017513134851138354}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 0, "budget": 100, "in-dist 7x7": {"all": 0.015, "interaction": 0.010507880910683012}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 0, "budget": 200, "in-dist 7x7": {"all": 0.35, "interaction": 0.20140105078809106}, "OOD 15x15 dense": {"all": 0.007, "interaction": 0.0013869625520110957}}
+{"method": "CNN", "seed": 0, "budget": 400, "in-dist 7x7": {"all": 0.626, "interaction": 0.4711033274956217}, "OOD 15x15 dense": {"all": 0.086, "interaction": 0.0638002773925104}}
+{"method": "CNN", "seed": 0, "budget": 800, "in-dist 7x7": {"all": 0.812, "interaction": 0.7162872154115587}, "OOD 15x15 dense": {"all": 0.282, "interaction": 0.24271844660194175}}
+{"method": "CNN", "seed": 0, "budget": 1600, "in-dist 7x7": {"all": 0.884, "interaction": 0.8178633975481612}, "OOD 15x15 dense": {"all": 0.533, "interaction": 0.4646324549237171}}
+# CNN seed 0: 324.0s
+{"method": "CNN + rot-augment", "seed": 0, "budget": 25, "in-dist 7x7": {"all": 0.159, "interaction": 0.07530647985989491}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 50, "in-dist 7x7": {"all": 0.354, "interaction": 0.22066549912434325}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 100, "in-dist 7x7": {"all": 0.545, "interaction": 0.4220665499124343}, "OOD 15x15 dense": {"all": 0.004, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 200, "in-dist 7x7": {"all": 0.785, "interaction": 0.6760070052539404}, "OOD 15x15 dense": {"all": 0.12, "interaction": 0.10957004160887657}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 400, "in-dist 7x7": {"all": 0.888, "interaction": 0.8178633975481612}, "OOD 15x15 dense": {"all": 0.458, "interaction": 0.4147018030513176}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 800, "in-dist 7x7": {"all": 0.931, "interaction": 0.8896672504378283}, "OOD 15x15 dense": {"all": 0.576, "interaction": 0.5339805825242718}}
+{"method": "CNN + rot-augment", "seed": 0, "budget": 1600, "in-dist 7x7": {"all": 0.958, "interaction": 0.9264448336252189}, "OOD 15x15 dense": {"all": 0.819, "interaction": 0.7628294036061026}}
+# CNN + rot-augment seed 0: 365.7s
+{"method": "CRD (active)", "seed": 1, "budget": 25, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 422.1, "absolute": 504.1}, "in-dist 7x7": {"all": 0.9, "interaction": 0.8248686514886164}, "OOD 15x15 dense": {"all": 0.832, "interaction": 0.7669902912621359}}
+{"method": "CRD (active)", "seed": 1, "budget": 50, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 486.8, "absolute": 615.7}, "in-dist 7x7": {"all": 0.918, "interaction": 0.8563922942206655}, "OOD 15x15 dense": {"all": 0.847, "interaction": 0.7877947295423023}}
+{"method": "CRD (active)", "seed": 1, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 556.5, "absolute": 853.8}, "in-dist 7x7": {"all": 0.978, "interaction": 0.9614711033274956}, "OOD 15x15 dense": {"all": 0.939, "interaction": 0.9153952843273232}}
+{"method": "CRD (active)", "seed": 1, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 577.2, "absolute": 1270.3}, "in-dist 7x7": {"all": 0.986, "interaction": 0.9754816112084063}, "OOD 15x15 dense": {"all": 0.966, "interaction": 0.9528432732316228}}
+{"method": "CRD (active)", "seed": 1, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 592.7, "absolute": 2148.7}, "in-dist 7x7": {"all": 0.993, "interaction": 0.9877408056042032}, "OOD 15x15 dense": {"all": 0.978, "interaction": 0.9694868238557559}}
+{"method": "CRD (active)", "seed": 1, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 3662.4}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (active)", "seed": 1, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6426.8}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (active) seed 1: 12.1s
+{"method": "CRD (random)", "seed": 1, "budget": 25, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 418.0, "absolute": 537.7}, "in-dist 7x7": {"all": 0.789, "interaction": 0.6672504378283712}, "OOD 15x15 dense": {"all": 0.632, "interaction": 0.5034674063800277}}
+{"method": "CRD (random)", "seed": 1, "budget": 50, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 451.6, "absolute": 702.7}, "in-dist 7x7": {"all": 0.95, "interaction": 0.9124343257443083}, "OOD 15x15 dense": {"all": 0.839, "interaction": 0.7766990291262136}}
+{"method": "CRD (random)", "seed": 1, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 499.7, "absolute": 879.8}, "in-dist 7x7": {"all": 0.982, "interaction": 0.968476357267951}, "OOD 15x15 dense": {"all": 0.922, "interaction": 0.8918169209431346}}
+{"method": "CRD (random)", "seed": 1, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 543.6, "absolute": 1267.4}, "in-dist 7x7": {"all": 0.977, "interaction": 0.9597197898423818}, "OOD 15x15 dense": {"all": 0.954, "interaction": 0.9361997226074896}}
+{"method": "CRD (random)", "seed": 1, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 569.5, "absolute": 2362.8}, "in-dist 7x7": {"all": 0.985, "interaction": 0.9737302977232924}, "OOD 15x15 dense": {"all": 0.981, "interaction": 0.9736477115117892}}
+{"method": "CRD (random)", "seed": 1, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 585.0, "absolute": 3682.0}, "in-dist 7x7": {"all": 0.985, "interaction": 0.9737302977232924}, "OOD 15x15 dense": {"all": 0.981, "interaction": 0.9736477115117892}}
+{"method": "CRD (random)", "seed": 1, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6155.7}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (random) seed 1: 2.4s
+{"method": "CNN", "seed": 1, "budget": 25, "in-dist 7x7": {"all": 0.0, "interaction": 0.0}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 1, "budget": 50, "in-dist 7x7": {"all": 0.005, "interaction": 0.0}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 1, "budget": 100, "in-dist 7x7": {"all": 0.022, "interaction": 0.012259194395796848}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 1, "budget": 200, "in-dist 7x7": {"all": 0.202, "interaction": 0.13485113835376533}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 1, "budget": 400, "in-dist 7x7": {"all": 0.626, "interaction": 0.4991243432574431}, "OOD 15x15 dense": {"all": 0.007, "interaction": 0.004160887656033287}}
+{"method": "CNN", "seed": 1, "budget": 800, "in-dist 7x7": {"all": 0.755, "interaction": 0.6199649737302977}, "OOD 15x15 dense": {"all": 0.165, "interaction": 0.10540915395284327}}
+{"method": "CNN", "seed": 1, "budget": 1600, "in-dist 7x7": {"all": 0.867, "interaction": 0.7880910683012259}, "OOD 15x15 dense": {"all": 0.414, "interaction": 0.34396671289875175}}
+# CNN seed 1: 352.4s
+{"method": "CNN + rot-augment", "seed": 1, "budget": 25, "in-dist 7x7": {"all": 0.077, "interaction": 0.03502626970227671}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 50, "in-dist 7x7": {"all": 0.193, "interaction": 0.09982486865148861}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 100, "in-dist 7x7": {"all": 0.485, "interaction": 0.30297723292469353}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 200, "in-dist 7x7": {"all": 0.64, "interaction": 0.5306479859894921}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 400, "in-dist 7x7": {"all": 0.881, "interaction": 0.819614711033275}, "OOD 15x15 dense": {"all": 0.026, "interaction": 0.022191400832177532}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 800, "in-dist 7x7": {"all": 0.911, "interaction": 0.8493870402802102}, "OOD 15x15 dense": {"all": 0.244, "interaction": 0.2288488210818308}}
+{"method": "CNN + rot-augment", "seed": 1, "budget": 1600, "in-dist 7x7": {"all": 0.949, "interaction": 0.9124343257443083}, "OOD 15x15 dense": {"all": 0.756, "interaction": 0.7059639389736477}}
+# CNN + rot-augment seed 1: 391.9s
+{"method": "CRD (active)", "seed": 2, "budget": 25, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 471.2, "absolute": 523.6}, "in-dist 7x7": {"all": 0.835, "interaction": 0.7320490367775832}, "OOD 15x15 dense": {"all": 0.684, "interaction": 0.5866851595006934}}
+{"method": "CRD (active)", "seed": 2, "budget": 50, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 507.4, "absolute": 668.6}, "in-dist 7x7": {"all": 0.907, "interaction": 0.8371278458844134}, "OOD 15x15 dense": {"all": 0.784, "interaction": 0.7004160887656034}}
+{"method": "CRD (active)", "seed": 2, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 541.0, "absolute": 813.2}, "in-dist 7x7": {"all": 0.948, "interaction": 0.9089316987740805}, "OOD 15x15 dense": {"all": 0.938, "interaction": 0.9140083217753121}}
+{"method": "CRD (active)", "seed": 2, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 592.7, "absolute": 1417.0}, "in-dist 7x7": {"all": 0.993, "interaction": 0.9877408056042032}, "OOD 15x15 dense": {"all": 0.988, "interaction": 0.9833564493758669}}
+{"method": "CRD (active)", "seed": 2, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 600.5, "absolute": 2207.4}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (active)", "seed": 2, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 3738.3}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (active)", "seed": 2, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6316.7}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (active) seed 2: 12.4s
+{"method": "CRD (random)", "seed": 2, "budget": 25, "R": 1, "frame": "action-aligned", "dl": {"action-aligned": 111.2, "absolute": 207.5}, "in-dist 7x7": {"all": 0.934, "interaction": 0.8844133099824869}, "OOD 15x15 dense": {"all": 0.861, "interaction": 0.8072122052704577}}
+{"method": "CRD (random)", "seed": 2, "budget": 50, "R": 1, "frame": "action-aligned", "dl": {"action-aligned": 131.9, "absolute": 298.0}, "in-dist 7x7": {"all": 0.934, "interaction": 0.8844133099824869}, "OOD 15x15 dense": {"all": 0.861, "interaction": 0.8072122052704577}}
+{"method": "CRD (random)", "seed": 2, "budget": 100, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 535.9, "absolute": 803.7}, "in-dist 7x7": {"all": 0.958, "interaction": 0.9264448336252189}, "OOD 15x15 dense": {"all": 0.889, "interaction": 0.8460471567267683}}
+{"method": "CRD (random)", "seed": 2, "budget": 200, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 592.7, "absolute": 1296.3}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 2, "budget": 400, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 600.5, "absolute": 2328.3}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 2, "budget": 800, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 3871.2}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+{"method": "CRD (random)", "seed": 2, "budget": 1600, "R": 2, "frame": "action-aligned", "dl": {"action-aligned": 608.2, "absolute": 6338.5}, "in-dist 7x7": {"all": 1.0, "interaction": 1.0}, "OOD 15x15 dense": {"all": 1.0, "interaction": 1.0}}
+# CRD (random) seed 2: 2.2s
+{"method": "CNN", "seed": 2, "budget": 25, "in-dist 7x7": {"all": 0.0, "interaction": 0.0}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 2, "budget": 50, "in-dist 7x7": {"all": 0.002, "interaction": 0.0017513134851138354}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 2, "budget": 100, "in-dist 7x7": {"all": 0.018, "interaction": 0.01576182136602452}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 2, "budget": 200, "in-dist 7x7": {"all": 0.33, "interaction": 0.2609457092819615}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN", "seed": 2, "budget": 400, "in-dist 7x7": {"all": 0.667, "interaction": 0.5271453590192644}, "OOD 15x15 dense": {"all": 0.181, "interaction": 0.15117891816920942}}
+{"method": "CNN", "seed": 2, "budget": 800, "in-dist 7x7": {"all": 0.791, "interaction": 0.681260945709282}, "OOD 15x15 dense": {"all": 0.327, "interaction": 0.27461858529819694}}
+{"method": "CNN", "seed": 2, "budget": 1600, "in-dist 7x7": {"all": 0.899, "interaction": 0.8336252189141856}, "OOD 15x15 dense": {"all": 0.604, "interaction": 0.5117891816920943}}
+# CNN seed 2: 345.5s
+{"method": "CNN + rot-augment", "seed": 2, "budget": 25, "in-dist 7x7": {"all": 0.033, "interaction": 0.01926444833625219}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 50, "in-dist 7x7": {"all": 0.206, "interaction": 0.20665499124343256}, "OOD 15x15 dense": {"all": 0.0, "interaction": 0.0}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 100, "in-dist 7x7": {"all": 0.344, "interaction": 0.2679509632224168}, "OOD 15x15 dense": {"all": 0.001, "interaction": 0.0013869625520110957}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 200, "in-dist 7x7": {"all": 0.724, "interaction": 0.6112084063047285}, "OOD 15x15 dense": {"all": 0.098, "interaction": 0.07905686546463246}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 400, "in-dist 7x7": {"all": 0.876, "interaction": 0.7968476357267951}, "OOD 15x15 dense": {"all": 0.586, "interaction": 0.5256588072122053}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 800, "in-dist 7x7": {"all": 0.926, "interaction": 0.8756567425569177}, "OOD 15x15 dense": {"all": 0.691, "interaction": 0.6282940360610264}}
+{"method": "CNN + rot-augment", "seed": 2, "budget": 1600, "in-dist 7x7": {"all": 0.95, "interaction": 0.9141856392294221}, "OOD 15x15 dense": {"all": 0.77, "interaction": 0.6976421636615812}}
+# CNN + rot-augment seed 2: 392.1s

@@ -1,0 +1,221 @@
+# reusing 0 finished jobs, running 220
+{"family": "qubit", "env": 0, "N": 2000, "model": "HMM(9)", "excess": 0.013697960248273078, "memory": 0.07205823380274023, "params": 108, "secs": 18.7}
+{"family": "qubit", "env": 1, "N": 2000, "model": "HMM(9)", "excess": 0.005825911285656682, "memory": 0.2344389516358134, "params": 108, "secs": 18.5}
+{"family": "qubit", "env": 0, "N": 2000, "model": "GRU(3)", "excess": 0.01959708042201258, "memory": 0.07205823380274023, "params": 74, "secs": 20.1}
+{"family": "qubit", "env": 0, "N": 2000, "model": "GRU(8)", "excess": 0.03092007051624579, "memory": 0.07205823380274023, "params": 314, "secs": 21.8}
+{"family": "qubit", "env": 1, "N": 2000, "model": "GRU(3)", "excess": 0.013079135369138739, "memory": 0.2344389516358134, "params": 74, "secs": 18.8}
+{"family": "qubit", "env": 2, "N": 2000, "model": "HMM(9)", "excess": 0.0070116734078155, "memory": 0.09307836525216795, "params": 108, "secs": 17.9}
+{"family": "qubit", "env": 1, "N": 2000, "model": "GRU(8)", "excess": 0.05530011351338593, "memory": 0.2344389516358134, "params": 314, "secs": 20.2}
+{"family": "qubit", "env": 0, "N": 2000, "model": "OOM-grad(3)", "excess": 0.037554143706600596, "memory": 0.07205823380274023, "params": 24, "secs": 50.1}
+{"family": "qubit", "env": 2, "N": 2000, "model": "GRU(3)", "excess": 0.011152252098516224, "memory": 0.09307836525216795, "params": 74, "secs": 19.7}
+{"family": "qubit", "env": 0, "N": 2000, "model": "QHMM(3)", "excess": 0.0031564206867826794, "memory": 0.07205823380274023, "params": 54, "secs": 66.1}
+{"family": "qubit", "env": 1, "N": 2000, "model": "QHMM(3)", "excess": 0.0064720532622492, "memory": 0.2344389516358134, "params": 54, "secs": 66.2}
+{"family": "qubit", "env": 1, "N": 2000, "model": "OOM-grad(3)", "excess": 0.009658780218315899, "memory": 0.2344389516358134, "params": 24, "secs": 50.3}
+{"family": "qubit", "env": 2, "N": 2000, "model": "GRU(8)", "excess": 0.01861550316432914, "memory": 0.09307836525216795, "params": 314, "secs": 21.2}
+{"family": "qubit", "env": 3, "N": 2000, "model": "HMM(9)", "excess": 0.015208348913557379, "memory": 0.1809855707244632, "params": 108, "secs": 18.8}
+{"family": "qubit", "env": 3, "N": 2000, "model": "GRU(3)", "excess": 0.011304001277778641, "memory": 0.1809855707244632, "params": 74, "secs": 21.5}
+{"family": "qubit", "env": 2, "N": 2000, "model": "OOM-grad(3)", "excess": 0.13380681601101085, "memory": 0.09307836525216795, "params": 24, "secs": 54.1}
+{"family": "qubit", "env": 3, "N": 2000, "model": "GRU(8)", "excess": 0.014917581037253047, "memory": 0.1809855707244632, "params": 314, "secs": 22.3}
+{"family": "qubit", "env": 4, "N": 2000, "model": "HMM(9)", "excess": 0.008282989567423016, "memory": 0.11315055779599525, "params": 108, "secs": 19.3}
+{"family": "qubit", "env": 2, "N": 2000, "model": "QHMM(3)", "excess": 0.006413963773399423, "memory": 0.09307836525216795, "params": 54, "secs": 69.2}
+{"family": "qubit", "env": 4, "N": 2000, "model": "GRU(3)", "excess": 0.00465218826437408, "memory": 0.11315055779599525, "params": 74, "secs": 21.1}
+{"family": "qubit", "env": 3, "N": 2000, "model": "OOM-grad(3)", "excess": 0.013509490157663229, "memory": 0.1809855707244632, "params": 24, "secs": 54.0}
+{"family": "qubit", "env": 4, "N": 2000, "model": "GRU(8)", "excess": 0.010767229437613213, "memory": 0.11315055779599525, "params": 314, "secs": 21.8}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "HMM(9)", "excess": 0.02360354040502688, "memory": 0.03250687180289025, "params": 108, "secs": 19.3}
+{"family": "qubit", "env": 3, "N": 2000, "model": "QHMM(3)", "excess": 0.017763408458612795, "memory": 0.1809855707244632, "params": 54, "secs": 71.3}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "GRU(3)", "excess": 0.024913466998099043, "memory": 0.03250687180289025, "params": 74, "secs": 21.5}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "GRU(8)", "excess": 0.027946325752122636, "memory": 0.03250687180289025, "params": 314, "secs": 22.4}
+{"family": "qubit", "env": 4, "N": 2000, "model": "OOM-grad(3)", "excess": 0.017485809557091003, "memory": 0.11315055779599525, "params": 24, "secs": 55.9}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "HMM(9)", "excess": 0.016220182958173845, "memory": 0.038612266024267705, "params": 108, "secs": 19.6}
+{"family": "qubit", "env": 4, "N": 2000, "model": "QHMM(3)", "excess": 0.004300488399927582, "memory": 0.11315055779599525, "params": 54, "secs": 72.0}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "GRU(3)", "excess": 0.025593702858109912, "memory": 0.038612266024267705, "params": 74, "secs": 22.4}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "OOM-grad(3)", "excess": 0.02837913832081429, "memory": 0.03250687180289025, "params": 24, "secs": 55.1}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "GRU(8)", "excess": 0.026417032675001506, "memory": 0.038612266024267705, "params": 314, "secs": 22.6}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "HMM(9)", "excess": 0.012169646493401576, "memory": 0.06413135023629357, "params": 108, "secs": 19.9}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "QHMM(3)", "excess": 0.036946350236487846, "memory": 0.03250687180289025, "params": 54, "secs": 72.5}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "GRU(3)", "excess": 0.013760082083147163, "memory": 0.06413135023629357, "params": 74, "secs": 21.8}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "OOM-grad(3)", "excess": 0.021088938504113308, "memory": 0.038612266024267705, "params": 24, "secs": 55.9}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "GRU(8)", "excess": 0.01679868023994202, "memory": 0.06413135023629357, "params": 314, "secs": 22.8}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "HMM(9)", "excess": 0.026340327377873285, "memory": 0.05921956187916344, "params": 108, "secs": 19.8}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "QHMM(3)", "excess": 0.036553072761148275, "memory": 0.038612266024267705, "params": 54, "secs": 73.4}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "GRU(3)", "excess": 0.024582740803990255, "memory": 0.05921956187916344, "params": 74, "secs": 22.1}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "OOM-grad(3)", "excess": 0.017540138187189358, "memory": 0.06413135023629357, "params": 24, "secs": 55.8}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "GRU(8)", "excess": 0.02452041408248129, "memory": 0.05921956187916344, "params": 314, "secs": 22.8}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "HMM(9)", "excess": 0.022037470603306297, "memory": 0.12001506254002348, "params": 108, "secs": 19.9}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "QHMM(3)", "excess": 0.025212715190550128, "memory": 0.06413135023629357, "params": 54, "secs": 75.0}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "GRU(3)", "excess": 0.023779231236552456, "memory": 0.12001506254002348, "params": 74, "secs": 21.8}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "GRU(8)", "excess": 0.030794668530693015, "memory": 0.12001506254002348, "params": 314, "secs": 23.0}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "OOM-grad(3)", "excess": 0.02551277573037969, "memory": 0.05921956187916344, "params": 24, "secs": 56.5}
+{"family": "hmm", "env": 0, "N": 2000, "model": "HMM(9)", "excess": 0.00247284190029895, "memory": 0.033693873393335516, "params": 108, "secs": 20.5}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "QHMM(3)", "excess": 0.0343176891828022, "memory": 0.05921956187916344, "params": 54, "secs": 74.0}
+{"family": "hmm", "env": 0, "N": 2000, "model": "GRU(3)", "excess": 0.004410085873000513, "memory": 0.033693873393335516, "params": 74, "secs": 22.1}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "OOM-grad(3)", "excess": 0.034642053951987384, "memory": 0.12001506254002348, "params": 24, "secs": 56.4}
+{"family": "hmm", "env": 0, "N": 2000, "model": "GRU(8)", "excess": 0.00586687564276156, "memory": 0.033693873393335516, "params": 314, "secs": 23.5}
+{"family": "hmm", "env": 1, "N": 2000, "model": "HMM(9)", "excess": 0.007061750678688528, "memory": 0.058115237146233345, "params": 108, "secs": 20.0}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "QHMM(3)", "excess": 0.04652215574945284, "memory": 0.12001506254002348, "params": 54, "secs": 74.1}
+{"family": "hmm", "env": 1, "N": 2000, "model": "GRU(3)", "excess": 0.014342800675550937, "memory": 0.058115237146233345, "params": 74, "secs": 23.0}
+{"family": "hmm", "env": 0, "N": 2000, "model": "OOM-grad(3)", "excess": 0.011154737314025498, "memory": 0.033693873393335516, "params": 24, "secs": 56.8}
+{"family": "hmm", "env": 1, "N": 2000, "model": "GRU(8)", "excess": 0.007011572760602713, "memory": 0.058115237146233345, "params": 314, "secs": 22.9}
+{"family": "hmm", "env": 2, "N": 2000, "model": "HMM(9)", "excess": 0.0008696827628631443, "memory": 0.04332503897213569, "params": 108, "secs": 20.2}
+{"family": "hmm", "env": 0, "N": 2000, "model": "QHMM(3)", "excess": 0.01983208208091669, "memory": 0.033693873393335516, "params": 54, "secs": 74.3}
+{"family": "hmm", "env": 2, "N": 2000, "model": "GRU(3)", "excess": 0.002852067930293356, "memory": 0.04332503897213569, "params": 74, "secs": 22.7}
+{"family": "hmm", "env": 1, "N": 2000, "model": "OOM-grad(3)", "excess": 0.014006001116005362, "memory": 0.058115237146233345, "params": 24, "secs": 57.3}
+{"family": "hmm", "env": 2, "N": 2000, "model": "GRU(8)", "excess": 0.0007653629846565702, "memory": 0.04332503897213569, "params": 314, "secs": 23.7}
+{"family": "hmm", "env": 3, "N": 2000, "model": "HMM(9)", "excess": 0.010771078072314366, "memory": 0.04003817765291684, "params": 108, "secs": 20.6}
+{"family": "hmm", "env": 1, "N": 2000, "model": "QHMM(3)", "excess": 0.011940609612109188, "memory": 0.058115237146233345, "params": 54, "secs": 75.0}
+{"family": "hmm", "env": 3, "N": 2000, "model": "GRU(3)", "excess": 0.05319640002444248, "memory": 0.04003817765291684, "params": 74, "secs": 22.3}
+{"family": "hmm", "env": 3, "N": 2000, "model": "GRU(8)", "excess": 0.04353914437930495, "memory": 0.04003817765291684, "params": 314, "secs": 23.2}
+{"family": "hmm", "env": 2, "N": 2000, "model": "OOM-grad(3)", "excess": 0.0007247472554963164, "memory": 0.04332503897213569, "params": 24, "secs": 57.5}
+{"family": "hmm", "env": 4, "N": 2000, "model": "HMM(9)", "excess": 0.005064368952162668, "memory": 0.06086332585223653, "params": 108, "secs": 20.3}
+{"family": "hmm", "env": 2, "N": 2000, "model": "QHMM(3)", "excess": 0.01602802859469976, "memory": 0.04332503897213569, "params": 54, "secs": 76.8}
+{"family": "hmm", "env": 4, "N": 2000, "model": "GRU(3)", "excess": 0.0035417525445807785, "memory": 0.06086332585223653, "params": 74, "secs": 22.5}
+{"family": "hmm", "env": 3, "N": 2000, "model": "OOM-grad(3)", "excess": 0.03486734050093876, "memory": 0.04003817765291684, "params": 24, "secs": 57.1}
+{"family": "hmm", "env": 4, "N": 2000, "model": "GRU(8)", "excess": 0.00833425326402526, "memory": 0.06086332585223653, "params": 314, "secs": 23.7}
+{"family": "rotor", "env": 0, "N": 2000, "model": "HMM(9)", "excess": 0.009770795755677963, "memory": 0.15819405718504476, "params": 108, "secs": 21.1}
+{"family": "hmm", "env": 3, "N": 2000, "model": "QHMM(3)", "excess": 0.020946428238493464, "memory": 0.04003817765291684, "params": 54, "secs": 75.5}
+{"family": "rotor", "env": 0, "N": 2000, "model": "GRU(3)", "excess": 0.009596275017843658, "memory": 0.15819405718504476, "params": 74, "secs": 22.6}
+{"family": "hmm", "env": 4, "N": 2000, "model": "OOM-grad(3)", "excess": 0.004750562958609095, "memory": 0.06086332585223653, "params": 24, "secs": 58.3}
+{"family": "rotor", "env": 1, "N": 2000, "model": "HMM(9)", "excess": 0.01113590978546708, "memory": 0.19362385966633078, "params": 108, "secs": 20.6}
+{"family": "rotor", "env": 0, "N": 2000, "model": "GRU(8)", "excess": 0.01047064129342834, "memory": 0.15819405718504476, "params": 314, "secs": 24.3}
+{"family": "hmm", "env": 4, "N": 2000, "model": "QHMM(3)", "excess": 0.015847304371547577, "memory": 0.06086332585223653, "params": 54, "secs": 76.4}
+{"family": "rotor", "env": 0, "N": 2000, "model": "OOM-grad(3)", "excess": 0.06342013426413962, "memory": 0.15819405718504476, "params": 24, "secs": 58.3}
+{"family": "rotor", "env": 1, "N": 2000, "model": "GRU(3)", "excess": 0.0065386117562548085, "memory": 0.19362385966633078, "params": 74, "secs": 22.9}
+{"family": "rotor", "env": 1, "N": 2000, "model": "GRU(8)", "excess": 0.006403401602818937, "memory": 0.19362385966633078, "params": 314, "secs": 24.4}
+{"family": "rotor", "env": 2, "N": 2000, "model": "HMM(9)", "excess": 0.015112658647100319, "memory": 0.1841943156352145, "params": 108, "secs": 21.0}
+{"family": "rotor", "env": 0, "N": 2000, "model": "QHMM(3)", "excess": 0.015776599929492208, "memory": 0.15819405718504476, "params": 54, "secs": 76.9}
+{"family": "rotor", "env": 1, "N": 2000, "model": "OOM-grad(3)", "excess": 0.18232567665546917, "memory": 0.19362385966633078, "params": 24, "secs": 59.0}
+{"family": "rotor", "env": 2, "N": 2000, "model": "GRU(3)", "excess": 0.012912841686004817, "memory": 0.1841943156352145, "params": 74, "secs": 23.7}
+{"family": "rotor", "env": 2, "N": 2000, "model": "GRU(8)", "excess": 0.007780391825333521, "memory": 0.1841943156352145, "params": 314, "secs": 24.0}
+{"family": "rotor", "env": 3, "N": 2000, "model": "HMM(9)", "excess": 0.011727157879982353, "memory": 0.14502818062702572, "params": 108, "secs": 21.1}
+{"family": "rotor", "env": 1, "N": 2000, "model": "QHMM(3)", "excess": 0.011984289604703546, "memory": 0.19362385966633078, "params": 54, "secs": 77.0}
+{"family": "rotor", "env": 3, "N": 2000, "model": "GRU(3)", "excess": 0.009329150842421807, "memory": 0.14502818062702572, "params": 74, "secs": 23.1}
+{"family": "rotor", "env": 2, "N": 2000, "model": "OOM-grad(3)", "excess": 0.11128393987482099, "memory": 0.1841943156352145, "params": 24, "secs": 59.6}
+{"family": "rotor", "env": 3, "N": 2000, "model": "GRU(8)", "excess": 0.011297183895019214, "memory": 0.14502818062702572, "params": 314, "secs": 24.0}
+{"family": "rotor", "env": 4, "N": 2000, "model": "HMM(9)", "excess": 0.003621355487348099, "memory": 0.11624887101738646, "params": 108, "secs": 21.1}
+{"family": "rotor", "env": 2, "N": 2000, "model": "QHMM(3)", "excess": 0.007963409888575912, "memory": 0.1841943156352145, "params": 54, "secs": 77.5}
+{"family": "rotor", "env": 4, "N": 2000, "model": "GRU(3)", "excess": 0.0031705644994817206, "memory": 0.11624887101738646, "params": 74, "secs": 22.8}
+{"family": "rotor", "env": 3, "N": 2000, "model": "OOM-grad(3)", "excess": 0.06199004178849432, "memory": 0.14502818062702572, "params": 24, "secs": 60.5}
+{"family": "rotor", "env": 4, "N": 2000, "model": "GRU(8)", "excess": 0.00739128035271297, "memory": 0.11624887101738646, "params": 314, "secs": 23.7}
+{"family": "qubit", "env": 0, "N": 2000, "model": "HMM(4)", "excess": 0.016526679395878596, "memory": 0.07205823380274023, "params": 28, "secs": 20.1}
+{"family": "qubit", "env": 0, "N": 2000, "model": "spectral", "excess": 0.040175712418473286, "memory": 0.07205823380274023, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 0, "N": 2000, "model": "spectral-noreset", "excess": 0.040175712418473286, "memory": 0.07205823380274023, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "rotor", "env": 3, "N": 2000, "model": "QHMM(3)", "excess": 0.012792287970289307, "memory": 0.14502818062702572, "params": 54, "secs": 77.1}
+{"family": "qubit", "env": 1, "N": 2000, "model": "HMM(4)", "excess": 0.024534252849650606, "memory": 0.2344389516358134, "params": 28, "secs": 19.9}
+{"family": "rotor", "env": 4, "N": 2000, "model": "OOM-grad(3)", "excess": 0.04878091017088193, "memory": 0.11624887101738646, "params": 24, "secs": 58.3}
+{"family": "rotor", "env": 4, "N": 2000, "model": "QHMM(3)", "excess": 0.01512361319381994, "memory": 0.11624887101738646, "params": 54, "secs": 76.7}
+{"family": "qubit", "env": 1, "N": 2000, "model": "spectral", "excess": 0.010712621551329904, "memory": 0.2344389516358134, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.00015, "neg_rate": 0.0018}
+{"family": "qubit", "env": 1, "N": 2000, "model": "spectral-noreset", "excess": 0.011589084948409822, "memory": 0.2344389516358134, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.0, "neg_rate": 0.002}
+{"family": "qubit", "env": 0, "N": 2000, "model": "QHMM-real(2)", "excess": 0.040797827668545006, "memory": 0.07205823380274023, "params": 12, "secs": 56.8}
+{"family": "qubit", "env": 0, "N": 2000, "model": "OOM-grad(4)", "excess": 0.013627255020009277, "memory": 0.07205823380274023, "params": 40, "secs": 58.2}
+{"family": "qubit", "env": 2, "N": 2000, "model": "HMM(4)", "excess": 0.011100258269162833, "memory": 0.09307836525216795, "params": 28, "secs": 20.1}
+{"family": "qubit", "env": 0, "N": 2000, "model": "QHMM(2)", "excess": -0.00045619880334579754, "memory": 0.07205823380274023, "params": 24, "secs": 72.9}
+{"family": "qubit", "env": 2, "N": 2000, "model": "spectral", "excess": 0.014825515438242287, "memory": 0.09307836525216795, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0015, "neg_rate": 0.02175}
+{"family": "qubit", "env": 2, "N": 2000, "model": "spectral-noreset", "excess": 0.02451257064986534, "memory": 0.09307836525216795, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0211}
+{"family": "qubit", "env": 1, "N": 2000, "model": "QHMM-real(2)", "excess": 0.02567661832477952, "memory": 0.2344389516358134, "params": 12, "secs": 55.7}
+{"family": "qubit", "env": 1, "N": 2000, "model": "QHMM(2)", "excess": 0.006778958937005641, "memory": 0.2344389516358134, "params": 24, "secs": 72.8}
+{"family": "qubit", "env": 1, "N": 2000, "model": "OOM-grad(4)", "excess": 0.012291592921240824, "memory": 0.2344389516358134, "params": 40, "secs": 58.4}
+{"family": "qubit", "env": 3, "N": 2000, "model": "HMM(4)", "excess": 0.01446719936347629, "memory": 0.1809855707244632, "params": 28, "secs": 20.0}
+{"family": "qubit", "env": 3, "N": 2000, "model": "spectral", "excess": 0.01974012369667877, "memory": 0.1809855707244632, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 3, "N": 2000, "model": "spectral-noreset", "excess": 0.01974012369667877, "memory": 0.1809855707244632, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 2, "N": 2000, "model": "QHMM-real(2)", "excess": 0.11761373382845841, "memory": 0.09307836525216795, "params": 12, "secs": 56.0}
+{"family": "qubit", "env": 4, "N": 2000, "model": "HMM(4)", "excess": 0.03233703506356567, "memory": 0.11315055779599525, "params": 28, "secs": 20.0}
+{"family": "qubit", "env": 2, "N": 2000, "model": "OOM-grad(4)", "excess": 0.008486024649185242, "memory": 0.09307836525216795, "params": 40, "secs": 58.9}
+{"family": "qubit", "env": 2, "N": 2000, "model": "QHMM(2)", "excess": 0.0014779193236386101, "memory": 0.09307836525216795, "params": 24, "secs": 74.9}
+{"family": "qubit", "env": 4, "N": 2000, "model": "spectral", "excess": 0.01076820065409001, "memory": 0.11315055779599525, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 4, "N": 2000, "model": "spectral-noreset", "excess": 0.01076820065409001, "memory": 0.11315055779599525, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 3, "N": 2000, "model": "QHMM-real(2)", "excess": 0.07595383315823956, "memory": 0.1809855707244632, "params": 12, "secs": 56.1}
+{"family": "qubit", "env": 3, "N": 2000, "model": "OOM-grad(4)", "excess": 0.011743035347594799, "memory": 0.1809855707244632, "params": 40, "secs": 58.6}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "HMM(4)", "excess": 0.025633317394467392, "memory": 0.03250687180289025, "params": 28, "secs": 20.4}
+{"family": "qubit", "env": 3, "N": 2000, "model": "QHMM(2)", "excess": 0.0026319651221767826, "memory": 0.1809855707244632, "params": 24, "secs": 73.2}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "spectral", "excess": 0.02702945938868828, "memory": 0.03250687180289025, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "spectral-noreset", "excess": 0.02702945938868828, "memory": 0.03250687180289025, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qubit", "env": 4, "N": 2000, "model": "QHMM-real(2)", "excess": 0.05007491770677053, "memory": 0.11315055779599525, "params": 12, "secs": 56.2}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "HMM(4)", "excess": 0.02033781602205942, "memory": 0.038612266024267705, "params": 28, "secs": 20.1}
+{"family": "qubit", "env": 4, "N": 2000, "model": "OOM-grad(4)", "excess": 0.009540740402395276, "memory": 0.11315055779599525, "params": 40, "secs": 58.9}
+{"family": "qubit", "env": 4, "N": 2000, "model": "QHMM(2)", "excess": 0.0015517937624105471, "memory": 0.11315055779599525, "params": 24, "secs": 73.2}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "spectral", "excess": 0.01756574132742683, "memory": 0.038612266024267705, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "spectral-noreset", "excess": 0.01756574132742683, "memory": 0.038612266024267705, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "QHMM-real(2)", "excess": 0.03277398008777643, "memory": 0.03250687180289025, "params": 12, "secs": 56.4}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "HMM(4)", "excess": 0.012039800944817713, "memory": 0.06413135023629357, "params": 28, "secs": 20.1}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "OOM-grad(4)", "excess": 0.026514310733136814, "memory": 0.03250687180289025, "params": 40, "secs": 59.9}
+{"family": "qutrit", "env": 0, "N": 2000, "model": "QHMM(2)", "excess": 0.040618061392188265, "memory": 0.03250687180289025, "params": 24, "secs": 73.1}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "spectral", "excess": 0.0155211458779696, "memory": 0.06413135023629357, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "spectral-noreset", "excess": 0.0155211458779696, "memory": 0.06413135023629357, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "QHMM-real(2)", "excess": 0.032141170160994825, "memory": 0.038612266024267705, "params": 12, "secs": 56.0}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "HMM(4)", "excess": 0.02527294503354227, "memory": 0.05921956187916344, "params": 28, "secs": 20.0}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "OOM-grad(4)", "excess": 0.01629765283006912, "memory": 0.038612266024267705, "params": 40, "secs": 59.0}
+{"family": "qutrit", "env": 1, "N": 2000, "model": "QHMM(2)", "excess": 0.04114191826274172, "memory": 0.038612266024267705, "params": 24, "secs": 73.4}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "spectral", "excess": 0.042410145174199165, "memory": 0.05921956187916344, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.00055, "neg_rate": 0.00055}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "spectral-noreset", "excess": 0.045228092403836406, "memory": 0.05921956187916344, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0022}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "QHMM-real(2)", "excess": 0.018660589359876245, "memory": 0.06413135023629357, "params": 12, "secs": 56.0}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "HMM(4)", "excess": 0.021556769111101493, "memory": 0.12001506254002348, "params": 28, "secs": 20.0}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "OOM-grad(4)", "excess": 0.014407084465753006, "memory": 0.06413135023629357, "params": 40, "secs": 60.0}
+{"family": "qutrit", "env": 2, "N": 2000, "model": "QHMM(2)", "excess": 0.017134489689852095, "memory": 0.06413135023629357, "params": 24, "secs": 73.8}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "spectral", "excess": 0.029595231387414933, "memory": 0.12001506254002348, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0008, "neg_rate": 0.0019}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "spectral-noreset", "excess": 0.030827577704172993, "memory": 0.12001506254002348, "params": null, "secs": 0.6, "d": 4, "reset_rate": 0.0, "neg_rate": 0.00295}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "QHMM-real(2)", "excess": 0.025104616246554023, "memory": 0.05921956187916344, "params": 12, "secs": 57.9}
+{"family": "hmm", "env": 0, "N": 2000, "model": "HMM(4)", "excess": 0.0009498454085886676, "memory": 0.033693873393335516, "params": 28, "secs": 22.0}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "OOM-grad(4)", "excess": 0.025969931885835518, "memory": 0.05921956187916344, "params": 40, "secs": 61.9}
+{"family": "qutrit", "env": 3, "N": 2000, "model": "QHMM(2)", "excess": 0.026760759827634484, "memory": 0.05921956187916344, "params": 24, "secs": 77.2}
+{"family": "hmm", "env": 0, "N": 2000, "model": "spectral", "excess": 0.0050547650280554635, "memory": 0.033693873393335516, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 0, "N": 2000, "model": "spectral-noreset", "excess": 0.0050547650280554635, "memory": 0.033693873393335516, "params": null, "secs": 0.9, "d": 5, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "QHMM-real(2)", "excess": 0.03910699877199919, "memory": 0.12001506254002348, "params": 12, "secs": 63.7}
+{"family": "hmm", "env": 1, "N": 2000, "model": "HMM(4)", "excess": 0.006707921550219598, "memory": 0.058115237146233345, "params": 28, "secs": 25.1}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "OOM-grad(4)", "excess": 0.037287924943500306, "memory": 0.12001506254002348, "params": 40, "secs": 69.9}
+{"family": "qutrit", "env": 4, "N": 2000, "model": "QHMM(2)", "excess": 0.057632795297166695, "memory": 0.12001506254002348, "params": 24, "secs": 83.6}
+{"family": "hmm", "env": 1, "N": 2000, "model": "spectral", "excess": 0.021167994230042342, "memory": 0.058115237146233345, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0005, "neg_rate": 0.0009}
+{"family": "hmm", "env": 1, "N": 2000, "model": "spectral-noreset", "excess": 0.024189023874899962, "memory": 0.058115237146233345, "params": null, "secs": 0.6, "d": 3, "reset_rate": 0.0, "neg_rate": 0.00155}
+{"family": "hmm", "env": 0, "N": 2000, "model": "QHMM-real(2)", "excess": 0.013865662756068153, "memory": 0.033693873393335516, "params": 12, "secs": 64.5}
+{"family": "hmm", "env": 0, "N": 2000, "model": "OOM-grad(4)", "excess": 0.009025331567641737, "memory": 0.033693873393335516, "params": 40, "secs": 66.7}
+{"family": "hmm", "env": 2, "N": 2000, "model": "HMM(4)", "excess": 0.00038303297132735725, "memory": 0.04332503897213569, "params": 28, "secs": 20.6}
+{"family": "hmm", "env": 0, "N": 2000, "model": "QHMM(2)", "excess": 0.019172425240440827, "memory": 0.033693873393335516, "params": 24, "secs": 82.3}
+{"family": "hmm", "env": 2, "N": 2000, "model": "spectral", "excess": 0.0017157341087314926, "memory": 0.04332503897213569, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 2, "N": 2000, "model": "spectral-noreset", "excess": 0.0017157341087314926, "memory": 0.04332503897213569, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 1, "N": 2000, "model": "QHMM-real(2)", "excess": 0.017992883870656118, "memory": 0.058115237146233345, "params": 12, "secs": 57.8}
+{"family": "hmm", "env": 3, "N": 2000, "model": "HMM(4)", "excess": 0.03850612152866273, "memory": 0.04003817765291684, "params": 28, "secs": 20.7}
+{"family": "hmm", "env": 1, "N": 2000, "model": "OOM-grad(4)", "excess": 0.010390939639891017, "memory": 0.058115237146233345, "params": 40, "secs": 61.7}
+{"family": "hmm", "env": 1, "N": 2000, "model": "QHMM(2)", "excess": 0.011781707098243888, "memory": 0.058115237146233345, "params": 24, "secs": 78.0}
+{"family": "hmm", "env": 3, "N": 2000, "model": "spectral", "excess": 0.05450221758047624, "memory": 0.04003817765291684, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 3, "N": 2000, "model": "spectral-noreset", "excess": 0.05450221758047624, "memory": 0.04003817765291684, "params": null, "secs": 0.7, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 2, "N": 2000, "model": "QHMM-real(2)", "excess": 0.029851432634424357, "memory": 0.04332503897213569, "params": 12, "secs": 58.5}
+{"family": "hmm", "env": 2, "N": 2000, "model": "OOM-grad(4)", "excess": 0.0009491719396694798, "memory": 0.04332503897213569, "params": 40, "secs": 60.8}
+{"family": "hmm", "env": 4, "N": 2000, "model": "HMM(4)", "excess": 0.006302302612166022, "memory": 0.06086332585223653, "params": 28, "secs": 20.9}
+{"family": "hmm", "env": 2, "N": 2000, "model": "QHMM(2)", "excess": 0.0299650738707411, "memory": 0.04332503897213569, "params": 24, "secs": 76.1}
+{"family": "hmm", "env": 4, "N": 2000, "model": "spectral", "excess": 0.0021463587781461735, "memory": 0.06086332585223653, "params": null, "secs": 0.6, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 4, "N": 2000, "model": "spectral-noreset", "excess": 0.0021463587781461735, "memory": 0.06086332585223653, "params": null, "secs": 0.7, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 3, "N": 2000, "model": "QHMM-real(2)", "excess": 0.009543471831489958, "memory": 0.04003817765291684, "params": 12, "secs": 59.2}
+{"family": "rotor", "env": 0, "N": 2000, "model": "HMM(4)", "excess": 0.07453268331919105, "memory": 0.15819405718504476, "params": 28, "secs": 22.0}
+{"family": "hmm", "env": 3, "N": 2000, "model": "OOM-grad(4)", "excess": 0.03618516034661434, "memory": 0.04003817765291684, "params": 40, "secs": 63.5}
+{"family": "hmm", "env": 3, "N": 2000, "model": "QHMM(2)", "excess": 0.05808755942822652, "memory": 0.04003817765291684, "params": 24, "secs": 78.1}
+{"family": "rotor", "env": 0, "N": 2000, "model": "spectral", "excess": 0.11739717855003151, "memory": 0.15819405718504476, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.0093, "neg_rate": 0.0355}
+{"family": "rotor", "env": 0, "N": 2000, "model": "spectral-noreset", "excess": 0.15416978937195724, "memory": 0.15819405718504476, "params": null, "secs": 0.7, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "hmm", "env": 4, "N": 2000, "model": "QHMM-real(2)", "excess": 0.0028990323944573237, "memory": 0.06086332585223653, "params": 12, "secs": 61.1}
+{"family": "hmm", "env": 4, "N": 2000, "model": "OOM-grad(4)", "excess": 0.0029935717343524404, "memory": 0.06086332585223653, "params": 40, "secs": 64.5}
+{"family": "rotor", "env": 1, "N": 2000, "model": "HMM(4)", "excess": 0.06910064051656695, "memory": 0.19362385966633078, "params": 28, "secs": 22.5}
+{"family": "hmm", "env": 4, "N": 2000, "model": "QHMM(2)", "excess": 0.0027965191919696597, "memory": 0.06086332585223653, "params": 24, "secs": 81.0}
+{"family": "rotor", "env": 1, "N": 2000, "model": "spectral", "excess": 0.08550342274683509, "memory": 0.19362385966633078, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.0068, "neg_rate": 0.0222}
+{"family": "rotor", "env": 1, "N": 2000, "model": "spectral-noreset", "excess": 0.20364939135582572, "memory": 0.19362385966633078, "params": null, "secs": 0.7, "d": 5, "reset_rate": 0.0, "neg_rate": 0.04585}
+{"family": "rotor", "env": 0, "N": 2000, "model": "QHMM-real(2)", "excess": 0.1501922105630279, "memory": 0.15819405718504476, "params": 12, "secs": 63.3}
+{"family": "rotor", "env": 0, "N": 2000, "model": "OOM-grad(4)", "excess": 0.021649989644560996, "memory": 0.15819405718504476, "params": 40, "secs": 67.3}
+{"family": "rotor", "env": 2, "N": 2000, "model": "HMM(4)", "excess": 0.08476735290927573, "memory": 0.1841943156352145, "params": 28, "secs": 22.9}
+{"family": "rotor", "env": 0, "N": 2000, "model": "QHMM(2)", "excess": 0.04155566669653554, "memory": 0.15819405718504476, "params": 24, "secs": 82.4}
+{"family": "rotor", "env": 2, "N": 2000, "model": "spectral", "excess": 0.09584188796124782, "memory": 0.1841943156352145, "params": null, "secs": 0.6, "d": 5, "reset_rate": 0.00785, "neg_rate": 0.0275}
+{"family": "rotor", "env": 2, "N": 2000, "model": "spectral-noreset", "excess": 0.17756147361437014, "memory": 0.1841943156352145, "params": null, "secs": 0.7, "d": 2, "reset_rate": 0.0, "neg_rate": 0.0}
+{"family": "rotor", "env": 1, "N": 2000, "model": "QHMM-real(2)", "excess": 0.1840156956016883, "memory": 0.19362385966633078, "params": 12, "secs": 63.9}
+{"family": "rotor", "env": 3, "N": 2000, "model": "HMM(4)", "excess": 0.05090727079102708, "memory": 0.14502818062702572, "params": 28, "secs": 22.7}
+{"family": "rotor", "env": 1, "N": 2000, "model": "OOM-grad(4)", "excess": 0.019246480647618802, "memory": 0.19362385966633078, "params": 40, "secs": 66.6}
+{"family": "rotor", "env": 1, "N": 2000, "model": "QHMM(2)", "excess": 0.03372636688195285, "memory": 0.19362385966633078, "params": 24, "secs": 83.0}
+{"family": "rotor", "env": 3, "N": 2000, "model": "spectral", "excess": 0.13015333585270483, "memory": 0.14502818062702572, "params": null, "secs": 0.7, "d": 8, "reset_rate": 0.0096, "neg_rate": 0.03005}
+{"family": "rotor", "env": 3, "N": 2000, "model": "spectral-noreset", "excess": 0.28861800663777626, "memory": 0.14502818062702572, "params": null, "secs": 0.7, "d": 8, "reset_rate": 0.0, "neg_rate": 0.06605}
+{"family": "rotor", "env": 2, "N": 2000, "model": "QHMM-real(2)", "excess": 0.03657690038613748, "memory": 0.1841943156352145, "params": 12, "secs": 65.1}
+{"family": "rotor", "env": 4, "N": 2000, "model": "HMM(4)", "excess": 0.02541060560008468, "memory": 0.11624887101738646, "params": 28, "secs": 22.5}
+{"family": "rotor", "env": 2, "N": 2000, "model": "OOM-grad(4)", "excess": 0.00778166938549929, "memory": 0.1841943156352145, "params": 40, "secs": 66.8}
+{"family": "rotor", "env": 2, "N": 2000, "model": "QHMM(2)", "excess": 0.036408297380943866, "memory": 0.1841943156352145, "params": 24, "secs": 83.3}
+{"family": "rotor", "env": 4, "N": 2000, "model": "spectral", "excess": 0.04237805817243878, "memory": 0.11624887101738646, "params": null, "secs": 0.7, "d": 5, "reset_rate": 0.0028, "neg_rate": 0.00795}
+{"family": "rotor", "env": 4, "N": 2000, "model": "spectral-noreset", "excess": 0.09931705245543454, "memory": 0.11624887101738646, "params": null, "secs": 0.7, "d": 3, "reset_rate": 0.0, "neg_rate": 0.0191}
+{"family": "rotor", "env": 3, "N": 2000, "model": "QHMM-real(2)", "excess": 0.07471991258029764, "memory": 0.14502818062702572, "params": 12, "secs": 61.5}
+{"family": "rotor", "env": 3, "N": 2000, "model": "OOM-grad(4)", "excess": 0.018080893340900905, "memory": 0.14502818062702572, "params": 40, "secs": 63.4}
+{"family": "rotor", "env": 3, "N": 2000, "model": "QHMM(2)", "excess": 0.018974110776035724, "memory": 0.14502818062702572, "params": 24, "secs": 79.2}
+{"family": "rotor", "env": 4, "N": 2000, "model": "QHMM-real(2)", "excess": 0.08691761563102218, "memory": 0.11624887101738646, "params": 12, "secs": 48.7}
+{"family": "rotor", "env": 4, "N": 2000, "model": "OOM-grad(4)", "excess": 0.01696011298728428, "memory": 0.11624887101738646, "params": 40, "secs": 50.1}
+{"family": "rotor", "env": 4, "N": 2000, "model": "QHMM(2)", "excess": 0.014570025232255923, "memory": 0.11624887101738646, "params": 24, "secs": 60.7}

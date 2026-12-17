@@ -1,0 +1,2040 @@
+{
+ "results": [
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.674,
+    "interaction": 0.5446927374301676
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.73,
+    "interaction": 0.6229050279329609
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.813,
+    "interaction": 0.7388268156424581
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.844,
+    "interaction": 0.7821229050279329
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.905,
+    "interaction": 0.86731843575419
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.96,
+    "interaction": 0.9441340782122905
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 0,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.96,
+    "interaction": 0.9441340782122905
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.787,
+    "interaction": 0.702513966480447
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.787,
+    "interaction": 0.702513966480447
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.77,
+    "interaction": 0.8393854748603352
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8784916201117319
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.96,
+    "interaction": 0.9441340782122905
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.96,
+    "interaction": 0.9441340782122905
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.841,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.9,
+    "interaction": 0.8603351955307262
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.939,
+    "interaction": 0.914804469273743
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 27,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 39,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 40,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 44,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 45,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 46,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 46,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 50,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.781,
+    "interaction": 0.6941340782122905
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.813,
+    "interaction": 0.7388268156424581
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.865,
+    "interaction": 0.8114525139664804
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.884,
+    "interaction": 0.8379888268156425
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.939,
+    "interaction": 0.914804469273743
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.725,
+    "interaction": 0.638268156424581
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.725,
+    "interaction": 0.638268156424581
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.725,
+    "interaction": 0.638268156424581
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.868,
+    "interaction": 0.8659217877094972
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.932,
+    "interaction": 0.9050279329608939
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.932,
+    "interaction": 0.9050279329608939
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.962,
+    "interaction": 0.946927374301676
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 50,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 100,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.839,
+    "interaction": 0.7751396648044693
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.892,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 50,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 24,
+   "OOD 15x15 dense": {
+    "all": 0.822,
+    "interaction": 0.7513966480446927
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 42,
+   "OOD 15x15 dense": {
+    "all": 0.937,
+    "interaction": 0.9120111731843575
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 50,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 52,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 53,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 54,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.659,
+    "interaction": 0.5237430167597765
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.862,
+    "interaction": 0.8072625698324022
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8282122905027933
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.905,
+    "interaction": 0.86731843575419
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.955,
+    "interaction": 0.9371508379888268
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.063,
+    "interaction": 0.06284916201117319
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.063,
+    "interaction": 0.06284916201117319
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.813,
+    "interaction": 0.7388268156424581
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.849,
+    "interaction": 0.8393854748603352
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.849,
+    "interaction": 0.8393854748603352
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.96,
+    "interaction": 0.9441340782122905
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.73,
+    "interaction": 0.6229050279329609
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.73,
+    "interaction": 0.6229050279329609
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.841,
+    "interaction": 0.7779329608938548
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.887,
+    "interaction": 0.8421787709497207
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.928,
+    "interaction": 0.8994413407821229
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.955,
+    "interaction": 0.9371508379888268
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 13,
+   "OOD 15x15 dense": {
+    "all": 0.813,
+    "interaction": 0.7388268156424581
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 40,
+   "OOD 15x15 dense": {
+    "all": 0.83,
+    "interaction": 0.7625698324022346
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 57,
+   "OOD 15x15 dense": {
+    "all": 0.959,
+    "interaction": 0.9427374301675978
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 61,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 61,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 62,
+   "OOD 15x15 dense": {
+    "all": 0.994,
+    "interaction": 0.9916201117318436
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 64,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.73,
+    "interaction": 0.6229050279329609
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.826,
+    "interaction": 0.8072625698324022
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.849,
+    "interaction": 0.8393854748603352
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.927,
+    "interaction": 0.8980446927374302
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.927,
+    "interaction": 0.8980446927374302
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.927,
+    "interaction": 0.8980446927374302
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 50,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 100,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 0,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.815,
+    "interaction": 0.7416201117318436
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.8,
+    "interaction": 0.7206703910614525
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.851,
+    "interaction": 0.7918994413407822
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.939,
+    "interaction": 0.914804469273743
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.939,
+    "interaction": 0.914804469273743
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 50,
+   "R": 1,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.864,
+    "interaction": 0.8100558659217877
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.849,
+    "interaction": 0.7891061452513967
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.909,
+    "interaction": 0.8729050279329609
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.932,
+    "interaction": 0.9050279329608939
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.938,
+    "interaction": 0.9134078212290503
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 24,
+   "OOD 15x15 dense": {
+    "all": 0.778,
+    "interaction": 0.6899441340782123
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 52,
+   "OOD 15x15 dense": {
+    "all": 0.854,
+    "interaction": 0.797486033519553
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 78,
+   "OOD 15x15 dense": {
+    "all": 0.932,
+    "interaction": 0.9050279329608939
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 79,
+   "OOD 15x15 dense": {
+    "all": 0.955,
+    "interaction": 0.9371508379888268
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 83,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 83,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 84,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 1,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.65,
+    "interaction": 0.5335195530726257
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.875,
+    "interaction": 0.8296089385474861
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.877,
+    "interaction": 0.8659217877094972
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.927,
+    "interaction": 0.8980446927374302
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.959,
+    "interaction": 0.9427374301675978
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.966,
+    "interaction": 0.952513966480447
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.966,
+    "interaction": 0.952513966480447
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.855,
+    "interaction": 0.797486033519553
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.855,
+    "interaction": 0.797486033519553
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.855,
+    "interaction": 0.797486033519553
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.868,
+    "interaction": 0.8156424581005587
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.987,
+    "interaction": 0.9818435754189944
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.882,
+    "interaction": 0.835195530726257
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.868,
+    "interaction": 0.8659217877094972
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 3,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.9,
+    "interaction": 0.9106145251396648
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.965,
+    "interaction": 0.9511173184357542
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 0,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 50,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 2,
+   "experiments": 28,
+   "OOD 15x15 dense": {
+    "all": 0.891,
+    "interaction": 0.8477653631284916
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 100,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 43,
+   "OOD 15x15 dense": {
+    "all": 0.951,
+    "interaction": 0.9315642458100558
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 4,
+   "experiments": 45,
+   "OOD 15x15 dense": {
+    "all": 0.966,
+    "interaction": 0.952513966480447
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 400,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 48,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 800,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 48,
+   "OOD 15x15 dense": {
+    "all": 0.993,
+    "interaction": 0.9902234636871509
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 1600,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 50,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "budget": 3200,
+   "R": 2,
+   "frame": "action-aligned",
+   "box_outcomes_seen": 5,
+   "experiments": 51,
+   "OOD 15x15 dense": {
+    "all": 1.0,
+    "interaction": 1.0
+   }
+  }
+ ],
+ "first_seen": [
+  {
+   "kind": "random",
+   "seed": 0,
+   "first_seen": {
+    "empty": 28,
+    "wall": 356,
+    "box": 418,
+    "hole": 475
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 0,
+   "first_seen": {
+    "empty": 6,
+    "wall": 16,
+    "box": 23,
+    "hole": 321
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 0,
+   "first_seen": {
+    "wall": 12,
+    "empty": 19,
+    "box": 22,
+    "hole": 1905,
+    "gem": 2059
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 0,
+   "first_seen": {
+    "empty": 9,
+    "wall": 10,
+    "box": 19,
+    "hole": 83,
+    "gem": 207
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 1,
+   "first_seen": {
+    "empty": 54,
+    "box": 130,
+    "wall": 229,
+    "hole": 513,
+    "gem": 536
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 1,
+   "first_seen": {
+    "gem": 21,
+    "box": 221,
+    "wall": 234,
+    "empty": 236,
+    "hole": 704
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 1,
+   "first_seen": {
+    "empty": 130,
+    "wall": 169,
+    "box": 213,
+    "hole": 334,
+    "gem": 1021
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 1,
+   "first_seen": {
+    "empty": 82,
+    "wall": 83,
+    "hole": 124,
+    "box": 131,
+    "gem": 219
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 2,
+   "first_seen": {
+    "empty": 2,
+    "box": 51,
+    "wall": 252,
+    "hole": 545,
+    "gem": 1765
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 2,
+   "first_seen": {
+    "empty": 3,
+    "wall": 215,
+    "box": 309,
+    "hole": 920
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 2,
+   "first_seen": {
+    "empty": 2,
+    "hole": 198,
+    "wall": 202,
+    "box": 591,
+    "gem": 1642
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 2,
+   "first_seen": {
+    "empty": 19,
+    "wall": 51,
+    "gem": 130,
+    "box": 137,
+    "hole": 241
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 3,
+   "first_seen": {
+    "empty": 6,
+    "wall": 72,
+    "gem": 205,
+    "box": 928,
+    "hole": 1801
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 3,
+   "first_seen": {
+    "empty": 118,
+    "wall": 121,
+    "box": 908
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 3,
+   "first_seen": {
+    "wall": 26,
+    "empty": 85,
+    "gem": 1082,
+    "hole": 1394,
+    "box": 1855
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 3,
+   "first_seen": {
+    "empty": 6,
+    "wall": 9,
+    "hole": 122,
+    "box": 129,
+    "gem": 132
+   }
+  },
+  {
+   "kind": "random",
+   "seed": 4,
+   "first_seen": {
+    "gem": 34,
+    "empty": 59,
+    "box": 65,
+    "wall": 174
+   }
+  },
+  {
+   "kind": "novelty",
+   "seed": 4,
+   "first_seen": {
+    "empty": 6,
+    "gem": 12,
+    "wall": 18,
+    "box": 440,
+    "hole": 603
+   }
+  },
+  {
+   "kind": "greedy",
+   "seed": 4,
+   "first_seen": {
+    "gem": 11,
+    "wall": 22,
+    "empty": 28,
+    "box": 400,
+    "hole": 601
+   }
+  },
+  {
+   "kind": "imagination",
+   "seed": 4,
+   "first_seen": {
+    "empty": 7,
+    "wall": 22,
+    "hole": 75,
+    "box": 83,
+    "gem": 346
+   }
+  }
+ ]
+}
