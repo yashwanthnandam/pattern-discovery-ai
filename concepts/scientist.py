@@ -184,6 +184,23 @@ def plan_test(mind, cands, g, hs, rng, max_nodes=600, threshold=0.1, imagine_riv
     return None
 
 
+def plan_door(mind, g, rng, max_nodes=3000):
+    """Control: shortest imagined path to facing a door (no hypotheses involved)."""
+    queue, seen, nodes = deque([(g, [])]), {g.tobytes()}, 0
+    while queue and nodes < max_nodes:
+        s, path = queue.popleft()
+        nodes += 1
+        for a in rng.permutation(4):
+            if C.encode(s, int(a))[C.AHEAD1] == C.DOOR:
+                return path + [int(a)]
+        for a in rng.permutation(4):
+            nxt = mind.imagine(s, 0, int(a))
+            if nxt is not None and nxt[0].tobytes() not in seen:
+                seen.add(nxt[0].tobytes())
+                queue.append((nxt[0], path + [int(a)]))
+    return None
+
+
 def refit_points(total):
     pts, n = [], 50
     while n <= total:
@@ -217,6 +234,18 @@ def run(args):
             hs = [0] * len(cands)
         a = None
         cooldown -= 1
+        if policy == "doorseek" and mind is not None and cooldown <= 0 and rng.random() > 0.3:
+            if not plan:
+                plan = plan_door(mind, g, rng) or []
+                tests_run += bool(plan)
+                plan_fail += not plan
+                cooldown = 20
+            if plan:
+                a = plan.pop(0)
+                if not plan:
+                    tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
+                    ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
+                    ends["E_used_up"] += int(tgt0 == C.DOOR and used_up)
         if sci and cands and len(cands) > 1 and rng.random() > 0.3 and cooldown <= 0:
             if not plan:
                 plan = plan_test(mind, cands, g, hs, rng,
@@ -340,7 +369,8 @@ def run(args):
 
 
 def main():
-    seeds = range(int(sys.argv[1]) if len(sys.argv) > 1 else 3)
+    seed0 = int(os.environ.get("SEED0", 0))
+    seeds = range(seed0, seed0 + (int(sys.argv[1]) if len(sys.argv) > 1 else 3))
     arms = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("random", "scientist", "scientist2")
     jobs = [(p, s) for s in seeds for p in arms]
     with Pool(min(int(sys.argv[3]) if len(sys.argv) > 3 else 10, len(jobs))) as pool:

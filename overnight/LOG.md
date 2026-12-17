@@ -136,3 +136,9 @@ Per seed at 2000, decisive accuracy random → scientist4: 0.61→0.94, 0.31→0
 - Only about 8 experiments per run, and about 1 per run actually reached "door after a key was used up". A handful of well-chosen experiments is enough.
 - Both arms use the same learner (with the compression trigger), the same worlds and the same seeds.
 **Caveat (important):** the whole curiosity design was debugged on seeds 0–7. It needs an out-of-sample check on fresh seeds before it counts.
+
+## 22:50 Round 6: out-of-sample check plus a door-seeking control
+Fresh seeds 100–107, never used during debugging, so the worlds are new too. scientist4 and the learner are unchanged.
+New control `doorseek`: the same learner and the same 70% gate, but it just walks to the nearest door (no hypotheses), with a 20-move cooldown per trip.
+Success: scientist4 decisive ≥ 0.90 and ≥ random + 0.15, ≥ random on 7 of 8 seeds, ≥ doorseek + 0.10. Failure: < 0.85 means it overfit seeds 0–7; doorseek within 0.05 means it is just door-seeking.
+Running 24 jobs on this Mac.
