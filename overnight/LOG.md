@@ -162,3 +162,19 @@ heuristic is a strong competitor. The fair next question is a world where the de
 `typeseek` works like doorseek, but each trip goes to an object type chosen at random from those present (box, gem, hole, key, door). Nobody tells it that doors matter.
 Four arms on fresh seeds 200–207: random, scientist4, doorseek, typeseek. Success: scientist4 ≥ typeseek + 0.10 decisive and ≥ it on 6 of 8 seeds.
 Failure: within 0.05, which would mean general object-visiting explains the gain, so next we need a world where the decisive experiment is a rare *situation*, not an object visit.
+
+### Round 7 result (fresh seeds 200–207, about 12 min): a simple object-visiting explorer beats curiosity
+| at 2000 moves | exact | door acc | **decisive** | trips/tests |
+|---|---|---|---|---|
+| random | 6/8 | 0.940 | 0.893 | 0 |
+| scientist4 | 7/8 | 0.956 | 0.873 | 3.5 |
+| doorseek (told doors matter) | 7/8 | 0.937 | 0.947 | 73 |
+| **typeseek (no built-in knowledge)** | **8/8** | **0.979** | **0.997** | 80 |
+**Pre-set verdict: FAILURE for curiosity in this world.** typeseek beats scientist4 by 0.12. Even random is level with scientist4 on these seeds (the random baseline was luckier here than on 100–107).
+Seed 200 is a serious flaw. scientist4 had the **exact** concept at 500 moves (decisive 0.99), then **lost it**, ending with "key never used up" (0.31, then 0.21).
+Refutations live only inside curiosity, and the learner re-chooses purely by bit count on all data, so experiments can change what is cheapest to describe without the learner "remembering" what tests showed.
+(Possible second cause: a wrong refutation, from a replay mismatch of h. Not yet checked.)
+**Honest reading:** what mattered most here is *broad, systematic exposure to every kind of object*, not hypothesis-driven test selection.
+Curiosity was economical (3.5 tests), but economy didn't buy accuracy. Two lessons:
+(1) beliefs must incorporate the results of experiments (the learner/curiosity split is a design flaw);
+(2) before claiming curiosity helps, beat simple "visit everything" baselines. Round 5's win over random alone overstated it.
