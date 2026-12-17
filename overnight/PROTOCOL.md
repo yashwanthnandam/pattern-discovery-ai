@@ -20,6 +20,13 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
 3. Append to LOG.md: the question, what was run, the result (numbers), a plain-language meaning, and the next idea.
 4. Commit and push to github.com/yashwanthnandam/pattern-discovery-ai (the repo is already public by the user's choice).
 
+## Speed rules (the user, 05:40: "iterations should be quick and efficient")
+- Gate first: a ≤1-minute check that the idea can work at all, before any full run.
+- Screen on 4 seeds with ≤5-minute runs. Go to 8 fresh seeds only when the screen looks promising or decisive.
+- The Director plans a multi-step roadmap. The researcher executes it step by step, and calls the Director again only when a result
+  changes the plan or the roadmap runs out (not every round).
+- No idle waiting: while a run goes, prepare the next step's code.
+
 ## Rules
 - Compute routing (the researcher decides; the user added this rule at 21:50):
   - Send each job to the M1 Max laptop only while it is proven responsive: it replied to the previous job.

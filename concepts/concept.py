@@ -48,6 +48,7 @@ def find_agent(g):
 
 
 STACK = False   # if True, keys stack: has_key counts keys carried; each door uses one
+NEED = 1        # keys needed to open a door (a door uses up one key)
 
 
 def step(g, has_key, a):
@@ -62,7 +63,7 @@ def step(g, has_key, a):
     elif t == KEY:
         g[r, c], g[r1, c1] = EMPTY, AGENT
         has_key = has_key + 1 if STACK else 1
-    elif t == DOOR and has_key:
+    elif t == DOOR and has_key >= NEED:
         g[r, c], g[r1, c1] = EMPTY, AGENT
         has_key = has_key - 1 if STACK else 0
     elif t == BOX:
