@@ -1,0 +1,182 @@
+[
+ {
+  "policy": "random",
+  "seed": 0,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.7296703296703296,
+  "door_carrying": 0.16666666666666666,
+  "evidence": 2
+ },
+ {
+  "policy": "random",
+  "seed": 0,
+  "n": 1000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.7032967032967034,
+  "door_carrying": 0.22916666666666666,
+  "evidence": 3
+ },
+ {
+  "policy": "random",
+  "seed": 0,
+  "n": 2000,
+  "concept_right": true,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h",
+  "door": 0.989010989010989,
+  "door_carrying": 0.8958333333333334,
+  "evidence": 3
+ },
+ {
+  "policy": "curious",
+  "seed": 0,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.7978021978021979,
+  "door_carrying": 0.0625,
+  "evidence": 1
+ },
+ {
+  "policy": "curious",
+  "seed": 0,
+  "n": 1000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.7956043956043956,
+  "door_carrying": 0.041666666666666664,
+  "evidence": 2
+ },
+ {
+  "policy": "curious",
+  "seed": 0,
+  "n": 2000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.6021978021978022,
+  "door_carrying": 0.3541666666666667,
+  "evidence": 4
+ },
+ {
+  "policy": "random",
+  "seed": 1,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.8307692307692308,
+  "door_carrying": 0.1875,
+  "evidence": 1
+ },
+ {
+  "policy": "random",
+  "seed": 1,
+  "n": 1000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.8791208791208791,
+  "door_carrying": 0.0,
+  "evidence": 1
+ },
+ {
+  "policy": "random",
+  "seed": 1,
+  "n": 2000,
+  "concept_right": false,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [wall->wall ahead]; self uses h, ahead-1 uses h",
+  "door": 0.9186813186813186,
+  "door_carrying": 0.3125,
+  "evidence": 5
+ },
+ {
+  "policy": "curious",
+  "seed": 1,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.7846153846153846,
+  "door_carrying": 0.3125,
+  "evidence": 3
+ },
+ {
+  "policy": "curious",
+  "seed": 1,
+  "n": 1000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.6461538461538462,
+  "door_carrying": 0.5,
+  "evidence": 5
+ },
+ {
+  "policy": "curious",
+  "seed": 1,
+  "n": 2000,
+  "concept_right": true,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h",
+  "door": 0.9978021978021978,
+  "door_carrying": 0.9791666666666666,
+  "evidence": 11
+ },
+ {
+  "policy": "random",
+  "seed": 2,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.8615384615384616,
+  "door_carrying": 0.041666666666666664,
+  "evidence": 1
+ },
+ {
+  "policy": "random",
+  "seed": 2,
+  "n": 1000,
+  "concept_right": true,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h",
+  "door": 0.989010989010989,
+  "door_carrying": 0.8958333333333334,
+  "evidence": 4
+ },
+ {
+  "policy": "random",
+  "seed": 2,
+  "n": 2000,
+  "concept_right": true,
+  "concept": "h in 0..1: +1 on [key->agent ahead], -1 on [door->agent ahead]; self uses h, ahead-1 uses h",
+  "door": 0.989010989010989,
+  "door_carrying": 0.8958333333333334,
+  "evidence": 7
+ },
+ {
+  "policy": "curious",
+  "seed": 2,
+  "n": 500,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.5098901098901099,
+  "door_carrying": 0.4375,
+  "evidence": 2
+ },
+ {
+  "policy": "curious",
+  "seed": 2,
+  "n": 1000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.621978021978022,
+  "door_carrying": 0.20833333333333334,
+  "evidence": 4
+ },
+ {
+  "policy": "curious",
+  "seed": 2,
+  "n": 2000,
+  "concept_right": false,
+  "concept": "no hidden concept",
+  "door": 0.621978021978022,
+  "door_carrying": 0.20833333333333334,
+  "evidence": 4
+ }
+]
