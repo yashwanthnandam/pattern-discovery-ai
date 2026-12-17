@@ -1,0 +1,920 @@
+[
+ {
+  "family": "hmm",
+  "env": 0,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.023486,
+   "HMM(4)": 0.000978,
+   "HMM(9)": 0.003668,
+   "OOM-grad(4)": 0.034122,
+   "GRU(3)": 0.012743
+  },
+  "chosen": "GRU(3)",
+  "select": 0.012743,
+  "combine": 0.001954,
+  "oracle": 0.000978,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "hmm",
+  "env": 3,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.02362,
+   "HMM(4)": 0.051785,
+   "HMM(9)": 0.049197,
+   "OOM-grad(4)": 0.368086,
+   "GRU(3)": 0.048971
+  },
+  "chosen": "GRU(3)",
+  "select": 0.048971,
+  "combine": 0.02427,
+  "oracle": 0.02362,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "hmm",
+  "env": 6,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.004141,
+   "HMM(4)": 0.004571,
+   "HMM(9)": 0.007287,
+   "OOM-grad(4)": 0.006414,
+   "GRU(3)": 0.002346
+  },
+  "chosen": "GRU(3)",
+  "select": 0.002346,
+  "combine": 0.002483,
+  "oracle": 0.002346,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "hmm",
+  "env": 9,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.022785,
+   "HMM(4)": 0.008389,
+   "HMM(9)": 0.005425,
+   "OOM-grad(4)": 0.107361,
+   "GRU(3)": 0.006491
+  },
+  "chosen": "HMM(4)",
+  "select": 0.008389,
+  "combine": 0.006332,
+  "oracle": 0.005425,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "hmm",
+  "env": 12,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.011068,
+   "HMM(4)": 0.013116,
+   "HMM(9)": 0.012436,
+   "OOM-grad(4)": 0.006971,
+   "GRU(3)": 0.010003
+  },
+  "chosen": "GRU(3)",
+  "select": 0.010003,
+  "combine": 0.007325,
+  "oracle": 0.006971,
+  "oracle_model": "OOM-grad(4)"
+ },
+ {
+  "family": "hmm",
+  "env": 15,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.005946,
+   "HMM(4)": 0.006702,
+   "HMM(9)": 0.008827,
+   "OOM-grad(4)": 0.107133,
+   "GRU(3)": 0.006504
+  },
+  "chosen": "HMM(4)",
+  "select": 0.006702,
+  "combine": 0.006225,
+  "oracle": 0.005946,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "hmm",
+  "env": 18,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.004817,
+   "HMM(4)": 0.003444,
+   "HMM(9)": 0.008172,
+   "OOM-grad(4)": 0.135405,
+   "GRU(3)": 0.005131
+  },
+  "chosen": "OOM-grad(4)",
+  "select": 0.135405,
+  "combine": 0.00363,
+  "oracle": 0.003444,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "qubit",
+  "env": 1,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.009831,
+   "HMM(4)": 0.026797,
+   "HMM(9)": 0.008519,
+   "OOM-grad(4)": 0.01216,
+   "GRU(3)": 0.027609
+  },
+  "chosen": "HMM(9)",
+  "select": 0.008519,
+  "combine": 0.008692,
+  "oracle": 0.008519,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qubit",
+  "env": 4,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.016713,
+   "HMM(4)": 0.0332,
+   "HMM(9)": 0.008117,
+   "OOM-grad(4)": 0.015555,
+   "GRU(3)": 0.011205
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.016713,
+  "combine": 0.008573,
+  "oracle": 0.008117,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qubit",
+  "env": 7,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.054761,
+   "HMM(4)": 0.006096,
+   "HMM(9)": 0.008979,
+   "OOM-grad(4)": 0.030884,
+   "GRU(3)": 0.012764
+  },
+  "chosen": "HMM(9)",
+  "select": 0.008979,
+  "combine": 0.007551,
+  "oracle": 0.006096,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "qubit",
+  "env": 10,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.001301,
+   "HMM(4)": 0.006993,
+   "HMM(9)": 0.004713,
+   "OOM-grad(4)": 0.014255,
+   "GRU(3)": 0.002902
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.001301,
+  "combine": 0.001337,
+  "oracle": 0.001301,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 13,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.008452,
+   "HMM(4)": 0.053651,
+   "HMM(9)": 0.011435,
+   "OOM-grad(4)": 0.017731,
+   "GRU(3)": 0.019332
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.008452,
+  "combine": 0.008552,
+  "oracle": 0.008452,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 16,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.002389,
+   "HMM(4)": 0.036621,
+   "HMM(9)": 0.021795,
+   "OOM-grad(4)": 0.030896,
+   "GRU(3)": 0.026152
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.002389,
+  "combine": 0.002408,
+  "oracle": 0.002389,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 19,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.039108,
+   "HMM(4)": 0.023109,
+   "HMM(9)": 0.023884,
+   "OOM-grad(4)": 0.024828,
+   "GRU(3)": 0.022941
+  },
+  "chosen": "HMM(4)",
+  "select": 0.023109,
+  "combine": 0.022492,
+  "oracle": 0.022941,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qutrit",
+  "env": 2,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.061225,
+   "HMM(4)": 0.015726,
+   "HMM(9)": 0.01412,
+   "OOM-grad(4)": 0.017835,
+   "GRU(3)": 0.017436
+  },
+  "chosen": "OOM-grad(4)",
+  "select": 0.017835,
+  "combine": 0.015085,
+  "oracle": 0.01412,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 5,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.024472,
+   "HMM(4)": 0.021878,
+   "HMM(9)": 0.026762,
+   "OOM-grad(4)": 0.11071,
+   "GRU(3)": 0.029908
+  },
+  "chosen": "GRU(3)",
+  "select": 0.029908,
+  "combine": 0.023089,
+  "oracle": 0.021878,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "qutrit",
+  "env": 8,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.056746,
+   "HMM(4)": 0.040236,
+   "HMM(9)": 0.030032,
+   "OOM-grad(4)": 0.041562,
+   "GRU(3)": 0.029905
+  },
+  "chosen": "HMM(9)",
+  "select": 0.030032,
+  "combine": 0.030017,
+  "oracle": 0.029905,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qutrit",
+  "env": 11,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.041653,
+   "HMM(4)": 0.036616,
+   "HMM(9)": 0.032383,
+   "OOM-grad(4)": 0.034656,
+   "GRU(3)": 0.034915
+  },
+  "chosen": "HMM(9)",
+  "select": 0.032383,
+  "combine": 0.031801,
+  "oracle": 0.032383,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 14,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.032055,
+   "HMM(4)": 0.027372,
+   "HMM(9)": 0.024809,
+   "OOM-grad(4)": 0.017982,
+   "GRU(3)": 0.020461
+  },
+  "chosen": "OOM-grad(4)",
+  "select": 0.017982,
+  "combine": 0.018017,
+  "oracle": 0.017982,
+  "oracle_model": "OOM-grad(4)"
+ },
+ {
+  "family": "qutrit",
+  "env": 17,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.01163,
+   "HMM(4)": 0.01575,
+   "HMM(9)": 0.008973,
+   "OOM-grad(4)": 0.011856,
+   "GRU(3)": 0.010656
+  },
+  "chosen": "GRU(3)",
+  "select": 0.010656,
+  "combine": 0.009582,
+  "oracle": 0.008973,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 1,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.034882,
+   "HMM(4)": 0.068414,
+   "HMM(9)": 0.012345,
+   "OOM-grad(4)": 0.046253,
+   "GRU(3)": 0.017986
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.034882,
+  "combine": 0.013096,
+  "oracle": 0.012345,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 4,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.016904,
+   "HMM(4)": 0.026712,
+   "HMM(9)": 0.005933,
+   "OOM-grad(4)": 0.093311,
+   "GRU(3)": 0.009093
+  },
+  "chosen": "HMM(9)",
+  "select": 0.005933,
+  "combine": 0.005957,
+  "oracle": 0.005933,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 7,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.032328,
+   "HMM(4)": 0.039068,
+   "HMM(9)": 0.007958,
+   "OOM-grad(4)": 0.04897,
+   "GRU(3)": 0.013148
+  },
+  "chosen": "GRU(3)",
+  "select": 0.013148,
+  "combine": 0.009469,
+  "oracle": 0.007958,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 10,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.051796,
+   "HMM(4)": 0.116281,
+   "HMM(9)": 0.028435,
+   "OOM-grad(4)": 0.077045,
+   "GRU(3)": 0.009924
+  },
+  "chosen": "GRU(3)",
+  "select": 0.009924,
+  "combine": 0.009924,
+  "oracle": 0.009924,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 13,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.040778,
+   "HMM(4)": 0.116745,
+   "HMM(9)": 0.029394,
+   "OOM-grad(4)": 0.201176,
+   "GRU(3)": 0.019788
+  },
+  "chosen": "GRU(3)",
+  "select": 0.019788,
+  "combine": 0.018207,
+  "oracle": 0.019788,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 16,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.044007,
+   "HMM(4)": 0.076831,
+   "HMM(9)": 0.014775,
+   "OOM-grad(4)": 0.159909,
+   "GRU(3)": 0.008935
+  },
+  "chosen": "HMM(9)",
+  "select": 0.014775,
+  "combine": 0.009702,
+  "oracle": 0.008935,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 19,
+  "N": 2000,
+  "fixed": {
+   "QHMM(2)": 0.019954,
+   "HMM(4)": 0.040019,
+   "HMM(9)": 0.009124,
+   "OOM-grad(4)": 0.155857,
+   "GRU(3)": 0.023836
+  },
+  "chosen": "HMM(9)",
+  "select": 0.009124,
+  "combine": 0.009247,
+  "oracle": 0.009124,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "hmm",
+  "env": 0,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.021118,
+   "HMM(4)": 0.001185,
+   "HMM(9)": 0.000598,
+   "OOM-grad(4)": 0.007247,
+   "GRU(3)": 0.004488
+  },
+  "chosen": "HMM(9)",
+  "select": 0.000598,
+  "combine": 0.000578,
+  "oracle": 0.000598,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "hmm",
+  "env": 3,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.000652,
+   "HMM(4)": 0.000464,
+   "HMM(9)": 0.000829,
+   "OOM-grad(4)": 0.005805,
+   "GRU(3)": 0.000838
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.000652,
+  "combine": 0.000416,
+  "oracle": 0.000464,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "hmm",
+  "env": 6,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.004243,
+   "HMM(4)": 0.003864,
+   "HMM(9)": 0.003145,
+   "OOM-grad(4)": 0.004598,
+   "GRU(3)": 0.002552
+  },
+  "chosen": "HMM(4)",
+  "select": 0.003864,
+  "combine": 0.002556,
+  "oracle": 0.002552,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "hmm",
+  "env": 9,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.016345,
+   "HMM(4)": 0.001156,
+   "HMM(9)": 0.001404,
+   "OOM-grad(4)": 0.004118,
+   "GRU(3)": 0.005766
+  },
+  "chosen": "HMM(9)",
+  "select": 0.001404,
+  "combine": 0.00112,
+  "oracle": 0.001156,
+  "oracle_model": "HMM(4)"
+ },
+ {
+  "family": "hmm",
+  "env": 12,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.008797,
+   "HMM(4)": 0.007997,
+   "HMM(9)": 0.001965,
+   "OOM-grad(4)": 0.002397,
+   "GRU(3)": 0.002201
+  },
+  "chosen": "HMM(9)",
+  "select": 0.001965,
+  "combine": 0.001299,
+  "oracle": 0.001965,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "hmm",
+  "env": 15,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.003231,
+   "HMM(4)": 0.000404,
+   "HMM(9)": 0.001776,
+   "OOM-grad(4)": 0.000945,
+   "GRU(3)": 0.000394
+  },
+  "chosen": "HMM(4)",
+  "select": 0.000404,
+  "combine": 0.000452,
+  "oracle": 0.000394,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "hmm",
+  "env": 18,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.002018,
+   "HMM(4)": 0.000964,
+   "HMM(9)": 0.000862,
+   "OOM-grad(4)": 0.001055,
+   "GRU(3)": 0.00077
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.002018,
+  "combine": 0.00152,
+  "oracle": 0.00077,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qubit",
+  "env": 1,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.0023,
+   "HMM(4)": 0.018644,
+   "HMM(9)": 0.002151,
+   "OOM-grad(4)": 0.004939,
+   "GRU(3)": 0.007341
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.0023,
+  "combine": 0.002143,
+  "oracle": 0.002151,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qubit",
+  "env": 4,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.00409,
+   "HMM(4)": 0.005582,
+   "HMM(9)": 0.004284,
+   "OOM-grad(4)": 0.002954,
+   "GRU(3)": 0.004212
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.00409,
+  "combine": 0.003133,
+  "oracle": 0.002954,
+  "oracle_model": "OOM-grad(4)"
+ },
+ {
+  "family": "qubit",
+  "env": 7,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.048455,
+   "HMM(4)": 0.003923,
+   "HMM(9)": 0.002527,
+   "OOM-grad(4)": 0.011991,
+   "GRU(3)": 0.001828
+  },
+  "chosen": "HMM(9)",
+  "select": 0.002527,
+  "combine": 0.001683,
+  "oracle": 0.001828,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qubit",
+  "env": 10,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.000571,
+   "HMM(4)": 0.007881,
+   "HMM(9)": 0.001646,
+   "OOM-grad(4)": 0.009345,
+   "GRU(3)": 0.001434
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.000571,
+  "combine": 0.000582,
+  "oracle": 0.000571,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 13,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.001144,
+   "HMM(4)": 0.047781,
+   "HMM(9)": 0.00771,
+   "OOM-grad(4)": 0.034489,
+   "GRU(3)": 0.009181
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.001144,
+  "combine": 0.001144,
+  "oracle": 0.001144,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 16,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.001966,
+   "HMM(4)": 0.027066,
+   "HMM(9)": 0.005993,
+   "OOM-grad(4)": 0.027799,
+   "GRU(3)": 0.011441
+  },
+  "chosen": "HMM(9)",
+  "select": 0.005993,
+  "combine": 0.002599,
+  "oracle": 0.001966,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "qubit",
+  "env": 19,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.033508,
+   "HMM(4)": 0.020643,
+   "HMM(9)": 0.013453,
+   "OOM-grad(4)": 0.021278,
+   "GRU(3)": 0.020867
+  },
+  "chosen": "HMM(9)",
+  "select": 0.013453,
+  "combine": 0.013661,
+  "oracle": 0.013453,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 2,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.017474,
+   "HMM(4)": 0.013598,
+   "HMM(9)": 0.010465,
+   "OOM-grad(4)": 0.013281,
+   "GRU(3)": 0.011963
+  },
+  "chosen": "HMM(9)",
+  "select": 0.010465,
+  "combine": 0.0105,
+  "oracle": 0.010465,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 5,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.024789,
+   "HMM(4)": 0.022223,
+   "HMM(9)": 0.020156,
+   "OOM-grad(4)": 0.039815,
+   "GRU(3)": 0.027555
+  },
+  "chosen": "HMM(9)",
+  "select": 0.020156,
+  "combine": 0.020196,
+  "oracle": 0.020156,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 8,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.045728,
+   "HMM(4)": 0.031646,
+   "HMM(9)": 0.026719,
+   "OOM-grad(4)": 0.032394,
+   "GRU(3)": 0.024486
+  },
+  "chosen": "GRU(3)",
+  "select": 0.024486,
+  "combine": 0.024369,
+  "oracle": 0.024486,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qutrit",
+  "env": 11,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.036373,
+   "HMM(4)": 0.034447,
+   "HMM(9)": 0.020202,
+   "OOM-grad(4)": 0.034959,
+   "GRU(3)": 0.023431
+  },
+  "chosen": "HMM(9)",
+  "select": 0.020202,
+  "combine": 0.020202,
+  "oracle": 0.020202,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "qutrit",
+  "env": 14,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.027852,
+   "HMM(4)": 0.01821,
+   "HMM(9)": 0.014637,
+   "OOM-grad(4)": 0.019459,
+   "GRU(3)": 0.011166
+  },
+  "chosen": "GRU(3)",
+  "select": 0.011166,
+  "combine": 0.011165,
+  "oracle": 0.011166,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "qutrit",
+  "env": 17,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.00607,
+   "HMM(4)": 0.013046,
+   "HMM(9)": 0.010143,
+   "OOM-grad(4)": 0.008071,
+   "GRU(3)": 0.007933
+  },
+  "chosen": "QHMM(2)",
+  "select": 0.00607,
+  "combine": 0.005956,
+  "oracle": 0.00607,
+  "oracle_model": "QHMM(2)"
+ },
+ {
+  "family": "rotor",
+  "env": 1,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.033071,
+   "HMM(4)": 0.063313,
+   "HMM(9)": 0.010606,
+   "OOM-grad(4)": 0.091675,
+   "GRU(3)": 0.003514
+  },
+  "chosen": "GRU(3)",
+  "select": 0.003514,
+  "combine": 0.003514,
+  "oracle": 0.003514,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 4,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.015167,
+   "HMM(4)": 0.026401,
+   "HMM(9)": 0.003093,
+   "OOM-grad(4)": 0.114264,
+   "GRU(3)": 0.006945
+  },
+  "chosen": "HMM(9)",
+  "select": 0.003093,
+  "combine": 0.002964,
+  "oracle": 0.003093,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 7,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.031829,
+   "HMM(4)": 0.041036,
+   "HMM(9)": 0.004489,
+   "OOM-grad(4)": 0.076502,
+   "GRU(3)": 0.004765
+  },
+  "chosen": "GRU(3)",
+  "select": 0.004765,
+  "combine": 0.004339,
+  "oracle": 0.004489,
+  "oracle_model": "HMM(9)"
+ },
+ {
+  "family": "rotor",
+  "env": 10,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.051616,
+   "HMM(4)": 0.105996,
+   "HMM(9)": 0.023795,
+   "OOM-grad(4)": 0.110489,
+   "GRU(3)": 0.007541
+  },
+  "chosen": "GRU(3)",
+  "select": 0.007541,
+  "combine": 0.007541,
+  "oracle": 0.007541,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 13,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.040468,
+   "HMM(4)": 0.1007,
+   "HMM(9)": 0.02429,
+   "OOM-grad(4)": 0.108838,
+   "GRU(3)": 0.007067
+  },
+  "chosen": "GRU(3)",
+  "select": 0.007067,
+  "combine": 0.007067,
+  "oracle": 0.007067,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 16,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.043487,
+   "HMM(4)": 0.041768,
+   "HMM(9)": 0.008931,
+   "OOM-grad(4)": 0.088766,
+   "GRU(3)": 0.004306
+  },
+  "chosen": "GRU(3)",
+  "select": 0.004306,
+  "combine": 0.004168,
+  "oracle": 0.004306,
+  "oracle_model": "GRU(3)"
+ },
+ {
+  "family": "rotor",
+  "env": 19,
+  "N": 10000,
+  "fixed": {
+   "QHMM(2)": 0.021504,
+   "HMM(4)": 0.041231,
+   "HMM(9)": 0.005192,
+   "OOM-grad(4)": 0.111027,
+   "GRU(3)": 0.006564
+  },
+  "chosen": "GRU(3)",
+  "select": 0.006564,
+  "combine": 0.005708,
+  "oracle": 0.005192,
+  "oracle_model": "HMM(9)"
+ }
+]

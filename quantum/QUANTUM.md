@@ -138,3 +138,55 @@ cd quantum
 ../.venv/bin/python q2_hardware.py                         # Q2 hardware (~2 s)
 ../.venv/bin/python walks.py                               # Q3 (~1 s)
 ```
+
+## Can the AI choose its own mathematics? (E1, E3, E3b)
+
+### E1: combining representations by evidence (`e1_selector.py`)
+Confirmation run: 80 random worlds (20 per family), 2,000 clicks, FAST training. Each agent uses only
+its own data: 80% to train, 20% to judge.
+
+| Mean excess bits/click | qubit | qutrit | classical | rotor | **all** | **worst family** |
+|---|---:|---:|---:|---:|---:|---:|
+| Best single fixed model (HMM-9) | 0.0135 | 0.0259 | 0.0073 | 0.0201 | 0.0167 | 0.0259 |
+| Select one by held-out evidence | 0.0120 | 0.0260 | 0.0162 | 0.0146 | 0.0172 | 0.0260 |
+| **Combine (Bayesian mixture)** | 0.0084 | 0.0236 | 0.0049 | 0.0120 | **0.0122** | **0.0236** |
+| Best per world in hindsight | 0.0080 | 0.0234 | 0.0043 | 0.0117 | 0.0119 | 0.0234 |
+
+- **Combining comes within 0.0003 bits of hindsight** (95% interval ±0.0002). It beats the best fixed
+  model by 0.0045 ± 0.0018 bits (27% less error) and is better in 53 of 80 worlds.
+- **Hard selection is no better than always using HMM-9** at this data size.
+- **The qubit model is high-variance.** On qubit worlds it was the best model in 10 of 20 (median 0.0091
+  vs HMM-9's 0.0112), but it got badly stuck in 5 of 20 (mean 0.0203). Combining absorbs those failures:
+  when the qubit model trains well it takes the weight, and when it gets stuck the others take over.
+- **Faster iteration revealed this.** With FAST training (3 random starts instead of 5), the quantum
+  model's trainability problem shows up more often. Training noise is larger than the differences between
+  settings, so conclusions need many worlds.
+
+### E3: discovering the geometry of the state space (`e3_geometry.py`)
+In a prepare-and-measure setting, worlds whose state spaces are a triangle, square, pentagon, hexagon,
+octagon, disk, tetrahedron or ball, with 30% of experiments never run:
+- **Predicting never-run experiments:** the AI's evidence-based choice nearly matches hindsight (error
+  0.0120 vs 0.0119) and beats committing to any single family (classical 0.0173, quantum 0.0155,
+  polytope 0.0131). In the worst case it does much better (0.0158 vs 0.024–0.035).
+- **Naming the exact geometry:** only about 56%, even with a parsimony rule. Quantum (disk, ball) and
+  classical (triangle, tetrahedron) worlds are identified reliably. Polygons with 4–8 corners are often
+  confused with each other or with the disk.
+- **A warm start was needed.** The learned-polytope model got stuck until it was initialised by
+  compressing a fitted classical model (a hypothesis refined into a more compact one).
+
+### E3b: designed experiments (`e3b_active.py`) — negative result
+With the same shot budget, curiosity (shots placed where the top hypotheses disagree) did **not** improve
+identification (38% vs 38%), and it made predictions worse (0.0177 vs 0.0142) by thinning coverage.
+With slightly noisy devices, the information that distinguishes the geometries isn't in the available
+knobs. Curiosity helps when an agent can *create* new situations (grid world), not when it can only
+choose among fixed noisy measurements.
+
+### What this says about "choosing its own mathematics"
+The evidence supports **keeping several mathematical representations alive and weighting them by evidence
+continuously**. It does not support committing to one. This combination:
+1. matches the best specialist in every kind of world, including ones that are neither classical nor quantum
+2. protects against any single representation's failure modes (such as the quantum model getting stuck)
+3. is honest when the data can't distinguish structures: the uncertainty stays in the mixture
+
+It is Bayesian model averaging over a *library of mathematical structures*. That isn't a new form of
+intelligence, but a well-founded principle that is clearly confirmed here.
