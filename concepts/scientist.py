@@ -18,7 +18,7 @@ import concept as C
 from curious_concepts import Mind, sparse_world, CHECKPOINTS
 
 
-def rivals(data, top=5, diverse=False):
+def rivals(data, top=5, diverse=False, forced=False):
     """Candidate hidden concepts with their laws for the failing outputs, and weights."""
     X, Y, event, first = C.featurize(data)
     laws = C.fit_laws(X, Y)
@@ -49,9 +49,11 @@ def rivals(data, top=5, diverse=False):
                   bits=C.dl_bits([laws[j] for j in failing], n, D))]          # "no hidden concept"
     for gain, inc, dec, h in screened[:top]:
         Xh = np.concatenate([X, C.hidden_cols(h)], 1)
-        cl = {j: C.occam(Xh, Y[:, j]) for j in failing}
+        cl = {j: (occam_forced(Xh, Y[:, j], (D, D + 1)) if forced else C.occam(Xh, Y[:, j])) for j in failing}
         bits = C.dl_bits(cl.values(), n, D + 2) + 2 * math.log2(len(seen) + 1) + 1
         cands.append(dict(inc=inc, dec=dec, laws=cl, bits=bits))
+    for c in cands:
+        c["errs"] = sum(l[1] for l in c["laws"].values())
     b0 = min(c["bits"] for c in cands)
     for c in cands:
         c["w"] = 2.0 ** -(c["bits"] - b0)
@@ -59,6 +61,29 @@ def rivals(data, top=5, diverse=False):
     for c in cands:
         c["w"] /= z
     return cands
+
+
+def occam_forced(Xh, y, forced, K=3):
+    """Like C.occam, but the law must use one of the `forced` columns: a rival hypothesis
+    'the hidden variable matters' must actually use the hidden variable."""
+    import itertools
+    D = Xh.shape[1]
+    vis = [c for c in range(D) if c not in forced]
+    best = None
+    for size in range(K):
+        exact = []
+        for f in forced:
+            for S0 in itertools.combinations(vis, size):
+                Sx = tuple(sorted(S0 + (f,)))
+                err, table = C.law_errors(Xh[:, Sx], y)
+                if best is None or err < best[1]:
+                    best = (Sx, err, table)
+                if err == 0:
+                    exact.append((len(table), Sx, table))
+        if exact:
+            _, Sx, table = min(exact, key=lambda e: e[0])
+            return (Sx, 0, table)
+    return best
 
 
 def rival_step(c, h, event):
@@ -133,19 +158,24 @@ def run(args):
     data, g, hk, t, ep = [], sparse_world(world_rng), 0, 0, 0
     mind, cands, hs, plan, rows, evidence, tests_run = None, [], [], [], [], 0, 0
     plan_fail, stale, prev_w = 0, 0, None
-    sci = policy in ("scientist", "scientist2")
+    sci = policy in ("scientist", "scientist2", "scientist3")
+    cooldown = 0
     refits = refit_points(CHECKPOINTS[-1])
     for n in range(1, CHECKPOINTS[-1] + 1):
         if t == 100:
             g, hk, t, ep, plan = sparse_world(world_rng), 0, 0, ep + 1, []
             hs = [0] * len(cands)
         a = None
-        if sci and cands and len(cands) > 1 and rng.random() > 0.3:
+        cooldown -= 1
+        if sci and cands and len(cands) > 1 and rng.random() > 0.3 and cooldown <= 0:
             if not plan:
                 plan = plan_test(mind, cands, g, hs, rng,
-                                 max_nodes=3000 if policy == "scientist2" else None) or []
+                                 max_nodes=3000 if policy != "scientist" else None,
+                                 threshold=1e-6 if policy == "scientist3" else 0.1) or []
                 tests_run += bool(plan)
                 plan_fail += not plan
+                if not plan and policy == "scientist3":
+                    cooldown = 20                 # no test reachable here: wander a while
             if plan:
                 a = plan.pop(0)
         if a is None:
@@ -165,6 +195,30 @@ def run(args):
                 cands = rivals(data)
                 if cands and max(c["w"] for c in cands) > 0.95:
                     cands = []                  # question settled: stop experimenting
+            elif policy == "scientist3":
+                # bold curiosity: test while the question is not decisively settled,
+                # i.e. while some rival is within 20 bits (1e6 : 1 odds) of the leader
+                # Curiosity weighs rivals by EVIDENCE only (exceptions, log2 n bits each),
+                # not by the simplicity prior: a rare anomaly is worth checking even if the
+                # simpler story still wins on belief. Settled = the belief leader is also the
+                # evidence leader and wins by >= 20 bits.
+                cands = rivals(data, diverse=True, forced=True)
+                if len(cands) > 1:
+                    bpe = math.log2(len(data))
+                    belief = min(cands, key=lambda c: c["bits"])
+                    evid = min(cands, key=lambda c: (c["errs"], c["bits"]))
+                    gap = sorted(c["bits"] for c in cands)[1] - belief["bits"]
+                    if belief is evid and gap >= 20:
+                        cands = []
+                    else:
+                        e0 = min(c["errs"] for c in cands)
+                        for c in cands:
+                            c["w"] = 2.0 ** -((c["errs"] - e0) * bpe)
+                        z = sum(c["w"] for c in cands)
+                        for c in cands:
+                            c["w"] /= z
+                else:
+                    cands = []
             elif policy == "scientist2":
                 # keep testing until tests stop teaching: 3 refits in a row with the same leader
                 # and no weight moving by more than 0.05

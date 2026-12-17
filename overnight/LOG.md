@@ -33,3 +33,15 @@ absolute terms (≤ 0.05), so it also could never notice a 0.003 → 0.3 shift s
 **Lesson:** judging a test by how probable the rival is mirrors belief, not curiosity. A cheap test is worth running
 while the question is not *decisively* settled.
 Laptop status: replied, but on battery at 26%. No long jobs there until it is plugged in, so heavy jobs run on this Mac.
+
+## 22:20 Round 1b: fixing the scientist (scientist3)
+Two more bugs, found by looking inside it:
+1. **The "key" rival didn't use the key.** When a rival's laws were re-derived, Occam picked a superstitious visible cell
+   instead of the hidden variable, so the rival predicted exactly what "no concept" predicted. Fix: a rival hypothesis
+   "the hidden variable matters" must use the hidden variable in its laws (`occam_forced`).
+2. **Curiosity was weighing rivals by the simplicity prior.** "No concept + 1 exception" beat "key concept, 0 exceptions"
+   by 88 bits purely because of table size, so the question looked settled. Fix: for choosing experiments, weigh rivals
+   by evidence only (exceptions × log2 n bits). The question counts as settled when the belief leader is also the evidence
+   leader and leads by ≥ 20 bits. Plans that find nothing trigger a 20-move cooldown, for speed.
+Smoke test, seed 4 (random never got it): 46 tests, concept right by 1000 moves.
+Running 8 seeds on this Mac (the laptop is on battery).
