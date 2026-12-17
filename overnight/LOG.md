@@ -45,3 +45,16 @@ Two more bugs, found by looking inside it:
    leader and leads by ≥ 20 bits. Plans that find nothing trigger a 20-move cooldown, for speed.
 Smoke test, seed 4 (random never got it): 46 tests, concept right by 1000 moves.
 Running 8 seeds on this Mac (the laptop is on battery).
+
+### Round 1b result (8 seeds, this Mac, about 12 min)
+| moves | agent | concept right | door acc | evidence | tests |
+|---|---|---|---|---|---|
+| 1000 | random | 2/8 | 0.866 | 2.4 | 0 |
+| 1000 | scientist3 | 3/8 | 0.872 | 2.6 | 11.6 |
+| 2000 | random | 3/8 | 0.901 | 4.8 | 0 |
+| 2000 | scientist3 | 5/8 | 0.918 | 5.0 | 18.8 |
+
+The scientist is never worse on any seed and wins 2 (seeds 2 and 4), but this is far below the success bar (+3 at 1000 and 2× evidence).
+It runs about 19 tests, yet decisive evidence barely rises (5.0 vs 4.8). So most "tests" are not door-while-carrying-a-key, or they are cut short.
+Seeds 0, 1 and 7: no tests worth noting, probably because they never saw an anomaly to wonder about.
+Meaning: curiosity now helps a little and never hurts, but the bottleneck appears to be (a) never seeing the first anomaly, and (b) tests not hitting the decisive situation.
