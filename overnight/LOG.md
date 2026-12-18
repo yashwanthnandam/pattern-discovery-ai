@@ -850,3 +850,7 @@ Also: least squares → ridge on observed features (SVD failure at 20k). Fresh s
 - The laws it found mostly add **(p1 × p2)**: how the partner's two outer joints are bent together, roughly the partner's *rhythm/phase*, rather than my "boundary joint" (p0 in only 2/8). A coordination law I didn't think of.
 - At 5k: no benefit from partner terms exists (consistent with the Round 68 correction); the search correctly stays near the solo law.
 - Caveats: the starting structure "own 3 joints interact" is justified as solo knowledge, but here it's given rather than transferred from an actual solo learning run; toy physics; posture read directly; 8 seeds.
+
+## (actual ~15:20) Round 85: REPLICATION of the discovered coordination law on fresh seeds 210–217 (20k budget)
+discovered law (search from the solo law) **21.10** (p0 found 0/8) · hand-written law 15.20 · solo gaits 7.62.
+→ Replicates Round 84 (21.27 / 15.08 / 9.80). Two independent sets of 8 fresh pairs agree. (Per-seed wins weren't printed for this set; means only.)

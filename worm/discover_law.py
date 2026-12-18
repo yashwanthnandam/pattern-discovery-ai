@@ -166,7 +166,7 @@ def search(seed, mode, budget=int(os.environ.get('BUDGET', 5000)), babble_n=int(
 
 if __name__ == "__main__":
     mode = sys.argv[1]; out = []
-    for seed in range(200, 208):
+    for seed in range(int(os.environ.get("S0", 200)), int(os.environ.get("S0", 200)) + 8):
         terms, d, spent = search(seed, mode)
         has_p0 = any(3 in t for t in terms)
         out.append((d, has_p0))
