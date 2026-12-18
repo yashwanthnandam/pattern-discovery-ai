@@ -1069,3 +1069,12 @@ Roadmap: (1) gate: is the action set the cap? (quantised tuned sine); (2) oracle
 ## (actual ~19:00) Rounds 117–118: Director gates 1–2 on Swimmer
 - Gate 1 (is the action set the cap?): the tuned sine quantised to −1/0/+1 held 5 steps gives 46.5 / −57.9 / −41.8 / **121.8** (raw sine 19.1 / 72.8 / 56.3 / 134.2). The action set *can* express a good gait (122); fast waves alias with 5-step holds. Not a hard cap.
 - Gate 2 (oracle phase handed to the learner): phAA 18.4 · phAA+pa 12.4 · phAV 14.8 · phAV+pa 21.2 · phAV+phAA −0.6. **FAIL (bar 70).** Per the Director: stop the phase line; no invented phase can win with this planner. Likely cause: curious babbling rarely produces rhythmic motion, so the phase → reward link is never seen.
+
+## (actual ~20:00) Round 119: headline under harsher physics (Director step 7), MuJoCo pairs, fresh seeds 620–627, 5k
+| condition | own | hand | **discovered** | tuned central wave | disc > own | disc > wave |
+|---|---|---|---|---|---|---|
+| drag ×0.5 | 4.12 | 8.77 | **13.22** | 7.51 | 7/8 | 6/8 |
+| drag ×2 | 3.76 | 9.62 | **12.77** | 7.47 | 7/8 | 7/8 |
+| 40% servo failures | 1.61 | 2.23 | 1.61 | **5.09** | 4/8 | 1/8 |
+| anisotropy 5× (vs 10×) | 2.16 | 5.79 | **9.85** | 5.19 | 8/8 | 8/8 |
+**PASS (3 of 4 conditions)**, with one clear failure mode: at 40% failures every learned law collapses while the open-loop wave survives. Diagnosis: the planner assumes every command succeeds (deterministic next posture); the wave just keeps retrying. Fix running: the worm learns its own command reliability from experience (fraction of commands that moved the joint) and plans with stochastic transitions (`STOCH=1`).

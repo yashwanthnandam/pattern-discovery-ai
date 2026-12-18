@@ -65,10 +65,20 @@ def policy(recs, terms):
             j, sg = Lk.ACTS[a]; Q = P6.copy()
             jpos = [0, 1, 2][j] if who == 0 else [3, 4, 5][j]
             Q[:, jpos] = np.clip(Q[:, jpos] + sg, -2, 2); nxt[who, :, a] = np.dot(Q + 2, 5 ** np.arange(5, -1, -1))
+    p = 1.0
+    if os.environ.get("STOCH") == "1":        # learn how often a command actually moves the joint (own reliability)
+        ok = tot = 0
+        for i in range(len(recs) - 1):
+            who, s0, a, _ = recs[i]; s1 = recs[i + 1][1]; j, sg = Lk.ACTS[a]; jpos = [0, 1, 2][j] if who == 0 else [3, 4, 5][j]
+            if -2 < s0[jpos] + sg < 2 or abs(s0[jpos] + sg) == 2:
+                if abs(s0[jpos] + sg) <= 2: tot += 1; ok += int(s1[jpos] == s0[jpos] + sg)
+        p = ok / max(tot, 1)
+    same = np.arange(len(P6))
+    Qf = lambda w, V: R[w] + p * V[1 - w][nxt[w]] + (1 - p) * V[1 - w][same][:, None]
     V = np.zeros((2, len(P6)))
     for _ in range(200):
-        V2 = np.stack([(R[w] + V[1 - w][nxt[w]]).max(1) for w in (0, 1)]); V = V2 - V2[0, 0]
-    best = np.stack([(R[w] + V[1 - w][nxt[w]]).argmax(1) for w in (0, 1)])
+        V2 = np.stack([Qf(w, V).max(1) for w in (0, 1)]); V = V2 - V2[0, 0]
+    best = np.stack([Qf(w, V).argmax(1) for w in (0, 1)])
     return lambda s7, who: Lk.ACTS[best[who, LF.IDX(s7)]]
 
 

@@ -10,7 +10,7 @@ from mjworm import MjWorm
 import linked as Lk, discover_law as D
 
 def mj_linked(seed):
-    w = MjWorm(n=9, seed=seed, noise=0.0, fail=0.2); w.motor_to_joint = np.arange(7); return w
+    w = MjWorm(n=9, seed=seed, noise=0.0, fail=float(os.environ.get("FAIL", 0.2)), drag=float(os.environ.get("DRAG", 0.3)), ratio=float(os.environ.get("RATIO", 10))); w.motor_to_joint = np.arange(7); return w
 Lk.linked = mj_linked
 _drive = D.drive
 D.drive = lambda pol, seed, turns, rs: _drive(pol, seed, turns, rs) / 0.1       # metres -> segments

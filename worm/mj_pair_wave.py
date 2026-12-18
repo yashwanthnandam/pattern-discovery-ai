@@ -8,7 +8,7 @@ from mjworm import MjWorm
 import linked as Lk
 
 def pair(seed):
-    w = MjWorm(n=9, seed=seed, noise=0.0, fail=0.2); w.motor_to_joint = np.arange(7); return w
+    w = MjWorm(n=9, seed=seed, noise=0.0, fail=float(os.environ.get("FAIL", 0.2)), drag=float(os.environ.get("DRAG", 0.3)), ratio=float(os.environ.get("RATIO", 10))); w.motor_to_joint = np.arange(7); return w
 
 def drive(params, seed, rs, turns=200):
     A, P, phi = params; w = pair(seed); w.rng = np.random.default_rng(rs); c0 = w.pts.mean(0); k = [0, 0]
@@ -30,6 +30,6 @@ def run(seed):
     return drive(best[1], seed, 99)
 
 if __name__ == "__main__":
-    for s0 in (600, 610):
+    for s0 in [int(x) for x in os.environ.get('S0S', '600,610').split(',')]:
         with Pool(8) as p: v = p.map(run, range(s0, s0 + 8))
         print(f"seeds {s0}-{s0+7}: tuned central wave {np.mean(v):.2f}  {np.round(v, 1).tolist()}", flush=True)
