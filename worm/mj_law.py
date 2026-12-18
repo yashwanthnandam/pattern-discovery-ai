@@ -16,11 +16,12 @@ _drive = D.drive
 D.drive = lambda pol, seed, turns, rs: _drive(pol, seed, turns, rs) / 0.1       # metres -> segments
 
 def go(seed):
-    budget = int(os.environ.get("BUDGET", 10000)); D.FROM_SOLO = True; D.DRIVE, D.REPS = 60, 1
+    budget = int(os.environ.get("BUDGET", 5000)); D.FROM_SOLO = True; D.DRIVE, D.REPS = 60, 1
     recs = D.babble(seed, budget)
+    _b = D.babble; D.babble = lambda sd, n: recs[:n] if n <= len(recs) else _b(sd, n)   # reuse the same experience (prefix)
     own = D.drive(D.policy(recs, [(0, 1, 2)]), seed, 200, 99)
     hand = D.drive(D.policy(recs, [(0, 1, 2), (3,)]), seed, 200, 99)
-    terms, disc, spent = D.search(seed, "testdrive", budget=budget, babble_n=budget - 1500)
+    terms, disc, spent = D.search(seed, "testdrive", budget=budget, babble_n=budget - 1000)
     return seed, own, hand, disc, terms
 
 if __name__ == "__main__":

@@ -884,3 +884,14 @@ Chains of N worms; each plans locally (own posture + neighbour 'rhythm' joints a
 | 3 | 10000 | **17.40** | 15.22 (2/8) | 14.86 (2/8) |
 - For pairs, the local planner reproduces the coordination gain (13.9 vs 9.8, 7/8). **For 3-chains, the carried-over law doesn't help.** Own-joints-only is best at every budget.
 - Likely causes (untested): the planner treats neighbours as frozen context; the middle worm has 25× more contexts to learn from; or the "rhythm" law is pair-specific. The curriculum idea isn't refuted, but this naive transfer fails.
+
+## (actual ~15:55) Round 89: discovered coordination law in MuJoCo (`worm/mj_law.py`): PASS
+Two MuJoCo worms joined rigidly (9-marker chain, joint 3 held), 20% servo failures, curious babbling, 5k budget, fresh seeds 600–607. The same experience is used for all laws (the search uses its first 4,000 moves plus 1,000 test-drive moves). Distance in segments / 200 turns.
+| law | mean | per pair |
+|---|---|---|
+| own joints only | 3.14 | 2.6, 0.2, 2.8, 6.2, 0.9, 2.7, 3.5, 6.2 |
+| hand-written (+p0) | 7.98 | 5.9, 0.6, 15.4, 11.5, 1.6, 11.8, 4.5, 12.6 |
+| **discovered (search from solo)** | **12.87** | 6.1, 6.9, 18.1, 14.0, 14.7, 14.4, 16.4, 12.3 |
+- Discovered beats own-only 8/8 and hand-written 7/8, in full physics. Laws found: p0 in 5/8, (p1·p2) or (p0·p1) pair terms in 4/8; every pair added some partner term.
+- Own-only is much weaker in MuJoCo than in toy physics (3.1 vs about 9), so in real contact physics ignoring the partner hurts more.
+- The first 10k attempt timed out (MuJoCo runs about 32 moves/s); the 5k version took 8.8 minutes on 8 processes.
