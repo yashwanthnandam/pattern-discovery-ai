@@ -1089,3 +1089,16 @@ Roadmap: (1) gate: is the action set the cap? (quantised tuned sine); (2) oracle
 - Fix: flat box segments (16 cm wide, 1.6 cm tall; `BODY=flat`): tilt ≈ 6°, over 45° only 3% of the time.
 - **Gate on the flat body: PASS.** The posture read from 2 mm-noise markers agrees with the true discrete angles 99.7–100%, and the worm discovered which joints are up-down vs sideways (4/4) from variance alone.
 - Implication: all 3D results so far (Rounds 97–114) are for a rolling body. Re-running the key ones on the flat body, with direct and with marker-read posture (self-calibrated: 200 random moves to link commands to bend components).
+
+## (actual ~20:45) Rounds 125–127: 3D re-run on the realistic FLAT (non-rolling) body: earlier 3D conclusions CHANGE
+Wheels, 5k, wariness, seeds 700–707:
+| schedule / posture | full | planes | planes+ | selected |
+|---|---|---|---|---|
+| all at once, direct angles | 10.11 | 5.69 | 8.74 | **11.54** |
+| curriculum 40/40/20, direct | 4.63 | 3.15 | 4.38 | 5.34 |
+| curriculum, marker posture | 3.43 | 1.70 | 2.29 | 3.51 |
+| all at once, marker posture | 5.12 | 4.10 | 4.74 | 6.18 (bimodal: 4 worms about 12, 4 about 0.5) |
+| all at once, marker posture + learned transitions | 7.23 | 3.39 | 5.07 | **8.16** |
+Tuned wave (equal budget) on the flat body: **9.04** (all 8 picked sideways bending).
+- **Corrections:** on the realistic body, learning all joints at once works (11.5, **1.28× the tuned wave**), and the planes curriculum *hurts* (5.3). The Round 101–102 "curriculum helps in 3D" was an artifact of the rolling body. Retracted.
+- Marker-read posture: calibration is right on 8/8 (joint types and signs). Failures came from the planner assuming that a command moves the *seen* posture one step (false when a joint is pressed against the floor). Learning the actual effect of moves lifts it to 8.16 = 71% of direct reading (Director bar 90%: not met).

@@ -48,6 +48,15 @@ def feats(S, a, law):
     if law == "planes+": cols += [400 + full * 8 + a]
     return cols
 
+def learned_nxt(S, Aa):
+    """what each move actually does to the SEEN posture: most common next posture; unseen pairs fall back to the exact rule"""
+    from collections import Counter, defaultdict
+    cnt = defaultdict(Counter); idx = (S + 2) @ [125, 25, 5, 1]
+    for t in range(len(S) - 1): cnt[(idx[t], Aa[t])][idx[t + 1]] += 1
+    N = NXT.copy()
+    for (s, a), c in cnt.items(): N[s, a] = c.most_common(1)[0][0]
+    return N
+
 def fit(S, Aa, y, law):
     nf = 400 + 5000; X = np.zeros((len(y), nf)); r = np.arange(len(y))
     for c in feats(S, Aa, law): X[r, c] = 1
@@ -60,10 +69,11 @@ def fit(S, Aa, y, law):
     if PEN:                                            # be wary of rarely-tried (posture, move) pairs
         cnt = np.zeros((625, 8)); np.add.at(cnt, ((S + 2) @ [125, 25, 5, 1], Aa), 1)
         R = R - PEN / np.sqrt(cnt + 1)
+    NX = learned_nxt(S, Aa) if os.environ.get("LEARNT") == "1" else NXT
     V = np.zeros(625)
     for _ in range(150):
-        V2 = (R + V[NXT]).max(1); V = V2 - V2[0]
-    return (R + V[NXT]).argmax(1)
+        V2 = (R + V[NX]).max(1); V = V2 - V2[0]
+    return (R + V[NX]).argmax(1)
 
 def drive(pol, seed, n):
     w = Worm3D(seed=seed, wheels=True); c0 = w.pts.mean(0)
