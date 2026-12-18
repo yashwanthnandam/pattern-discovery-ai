@@ -522,3 +522,9 @@ Diagnosing the remaining failures next.
   **Found and fixed:** at tile sizes 6, 12 and 16, purple and red keys got *different* shape classes (anti-aliased edges are dimmer for darker colours under a fixed brightness cutoff), which would have broken colour transfer.
   Masks are now relative to the tile's brightest pixel. After the fix: **no kind split by colour at any tile size**, purity 0.998–1.000; noise ±5 is fine.
   **Limitation:** heavy noise (±20) fragments exact-mask shape hashing into hundreds of classes. A tolerant shape matcher (nearest prototype) would be needed.
+
+## 11:08 Round 38: FINAL pixel-agent evaluation (8 fresh seeds 51–58 × 10 unseen-colour levels; egocentric RGB, partial view, door-focused exploration, episodic + object memory)
+**Solved 0.375** (per seed 0.3, 0.4, 0.5, 0.3, 0.4, 0.3, 0.4, 0.4; ±0.05 over seeds), **~56 steps** per solved level.
+Context: full-observation symbolic planner 0.67 (given map, door, carry); PPO 0.83 at 1M frames, ~0–0.26 at ≤ 100k (train colours); our agent uses 40k random steps.
+Main failure mode: coincidental laws learned from scarce door evidence (e.g. a training-colour key believed to open an unseen-colour door).
+(User side-discussion at ~10:55: a physical embodiment, "a body that doesn't know its own shape", on a ₹10k budget; the user hasn't yet chosen whether to switch the loop to a simulated version.)
