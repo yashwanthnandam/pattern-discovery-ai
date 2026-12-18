@@ -27,14 +27,24 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
   Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
 - Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
 
-## THE MORNING GOAL (set by the user at ~22:30 on 18 Dec, before sleeping; this overrides the remaining roadmap)
-**A 3D worm, with no instructions, discovers by itself how to push a loose box across the floor, and you can watch it in the morning.**
-- Setup: the flat wheeled worm (mj3d.py, BODY=flat) plus a loose box on the floor; the worm sees its own posture and where the box is relative to it.
-- Reward is only "how far the box moved forward". Nobody tells it to touch, nose or shove the box.
-- Fair baseline: the best crawling wave tuned with the same practice budget (it may push the box just by crawling into it).
-- Pass: the learner moves the box further than the tuned wave on ≥6 of 8 random starts. Report honestly whatever happens.
-- Deliverable by 08:00: the result in plain language in MORNING.md and FINAL.md, plus an animation added to the visual page.
-- Finish the current 40%-failure cross test and log it, then switch to this goal. The helping test and the other object tests come after it, only if time allows.
+## THE MORNING GOAL (set by the user ~22:30 on 18 Dec, revised ~22:40: "pushing a box is too easy, it should be something only 2 or more worms can do")
+Tasks that ONE worm physically cannot do, so success requires cooperation. Order: do task A; B is a stretch goal.
+
+**Task A: the heavy box (main goal).** Two separate flat 3D worms (not joined) and a box too heavy for one worm to move.
+- Gate first: verify that ONE worm (the best tuned wave, and a learner) cannot move the box meaningfully, but two pushing together can. Tune box
+  weight and friction until this is true; log the numbers.
+- Each worm learns on its own (decentralised), seeing its own posture, where the box is relative to it, and, optionally, the partner; shared
+  reward = how far the box moved forward. Nobody tells them to push, line up or push at the same time.
+- Baselines: (1) one worm alone, learner and tuned wave (should be about 0, proving the task needs two); (2) two worms each running a wave, tuned
+  centrally at equal budget; (3) two worms that ignore each other (own-only laws).
+- Pass: the cooperating learners move the box further than the centrally tuned wave pair on ≥6/8 random starts, and further than the two
+  partner-blind learners.
+
+**Task B (stretch): button and door, division of labour.** One worm must stay on a pressure pad to keep a door open while the other goes through.
+Neither can do it alone; it needs different roles. Pass: the pair gets through on ≥6/8; one worm alone gets through on 0/8.
+
+Deliverable by 08:00: plain-language result in MORNING.md and FINAL.md, plus an animation on the visual page. Report honestly; failure is fine.
+Finish and log the current 40%-failure cross test first.
 
 ## Director upgrades (the user approved these, 18 Dec ~22:15)
 - **Audit one result itself.** At every review the Director picks one recent result and checks it directly: it reads the code and the raw output (not
