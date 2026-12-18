@@ -679,3 +679,17 @@ B repeats A's previous command (a responsive agent). A babbles 1500 moves, finds
 B's distance in 200 moves: **lead 14.8** (min 7.9) · A's own gait copied by B 12.2 (min 3.7, high variance) · random 1.95.
 → An agent can learn to *use* another agent's responsiveness. The advantage over the naive "just do your own gait" is modest (+21%) but more consistent.
 Caveat: "copies my command" is the simplest possible responsiveness; real coordination would need the other to have its own goals.
+
+## 13:25 Rounds 57–58: Director plan + CURIOSITY-driven babbling (`worm/curious_babble.py`): POSITIVE (modest)
+Director (13:10): (1) curiosity, the user's core requirement (all worm babbling had been random); (2) two worms linked tail-to-head (cooperation without contact chaos); (3) if time: curiosity on the linked body.
+Set-up: toy physics, all faults (noise 0.05, 20% failures, 10-frame averaging). 30 random moves → body plan, then:
+**curious** = in the current posture, the least-tried command; **random**; **sweep** = fixed odometer walk over postures, trying untried commands (coverage heuristic). Gait from the whole record; distance over 200 moves averaged over 3 test runs; **48 worms**.
+| budget | random | curious | sweep | curious − random (se) | curious wins |
+|---|---|---|---|---|---|
+| 200 | 4.49 | 5.76 | 4.49 | +1.27 (0.55) | 30/48 |
+| 500 | 6.92 | **9.45** | 4.04 | +2.52 (1.08) | 30/48 |
+| 1000 | 9.86 | **13.67** | 5.36 | +3.81 (1.19) | 32/48 |
+| 2000 | 14.19 | 14.39 | 6.35 | +0.20 (0.91) | 27/48 |
+- **Curiosity reaches random-2000 quality with about 1000 moves (~2× less experience)**, and +37–39% at 500–1000. The advantage vanishes once data is plentiful (expected).
+- It isn't "just coverage": my coverage sweep was the worst (caveat: it walks to postures open-loop, wasting moves when servos fail; a better sweep could do better).
+- Earlier runs with 8 and 24 worms gave noisier estimates (+75% and +48% at 500): per-worm variance is large, so the 48-worm figure is the one to trust.
