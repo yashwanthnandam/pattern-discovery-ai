@@ -37,6 +37,15 @@ def read_angles(w, seed):
     comp, sign = _CAL[seed]; B = A3.bends(w.pts + np.random.normal(0, 0.002, w.pts.shape))
     return tuple(int(np.clip(np.round(sign[j] * B[j, comp[j]] / 25), -2, 2)) for j in range(4))
 
+HOLD = os.environ.get("HOLD") == "1"
+def act_seen(w, a, seed):
+    """do move a; with HOLD, if the SEEN posture didn't change, keep holding the same command (wait) up to 2 more times.
+    Returns the number of moves used (each wait counts as a move)."""
+    before = read_angles(w, seed); w.act(*A[a]); used = 1
+    while HOLD and used < 3 and read_angles(w, seed) == before:
+        w._run(); used += 1
+    return used
+
 def axis_xy(p):
     v = (p[-1] - p[0])[:2]; return v / (np.linalg.norm(v) + 1e-9)
 
@@ -77,18 +86,20 @@ def fit(S, Aa, y, law):
 
 def drive(pol, seed, n):
     w = Worm3D(seed=seed, wheels=True); c0 = w.pts.mean(0)
-    for t in range(n): w.act(*A[pol[ix(read_angles(w, seed - 1000))]])
+    t = 0
+    while t < n: t += act_seen(w, pol[ix(read_angles(w, seed - 1000))], seed - 1000)
     return float(np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1)
 
 def run(seed, n=int(os.environ.get("NB", 5000))):
     rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True); tried = Counter(); S, Aa, y = [], [], []
     CUR = os.environ.get("CURR", "")                  # "2": pitch-only 40%, yaw-only 40%, all 20%; "1": 50/50 planes only
     phases = {"1": [(0.5, (0, 1, 4, 5)), (1.0, (2, 3, 6, 7))], "2": [(0.4, (0, 1, 4, 5)), (0.8, (2, 3, 6, 7)), (1.0, tuple(range(8)))]}
-    for t in range(n):
+    t = 0
+    while t < n:
         allowed = next((acts for f, acts in phases[CUR] if t < f * n), tuple(range(8))) if CUR else tuple(range(8))
         st = read_angles(w, seed); c = [tried[(st, a)] if a in allowed else 10**9 for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
         a = best[rng.integers(len(best))]; tried[(st, a)] += 1
-        p0 = w.pts; w.act(*A[a]); p1 = w.pts
+        p0 = w.pts; t += act_seen(w, a, seed); p1 = w.pts
         S.append(st); Aa.append(a); y.append(float((p1.mean(0) - p0.mean(0))[:2] @ axis_xy(p0)))
     S, Aa, y = np.array(S), np.array(Aa), np.array(y); out = {}; trial = {}
     for law in ("full", "planes", "planes+"):

@@ -1110,3 +1110,6 @@ Keep: the MuJoCo pair headline; flat-body 3D. Drop: Swimmer/phase, 3D curriculum
 Learner (all at once, wariness, test-drive selection, direct angles): **10.81** [13.5, 12.9, 7.9, 13.1, 11.9, 11.6, 3.9, 11.7].
 - The first tuned-wave run gave 3.24, but diagnosis showed a baseline flaw: the best waves move only the yaw joints, so a worm that *starts* with bent pitch joints stays arched forever (random heading alone: 9.2–9.4; random posture: 0.2–6.7). Fixed fairly: the wave first straightens every joint (moves counted). **Tuned wave: 8.12** [11.6, 6.7, 9.5, 7.0, 7.5, 4.3, 7.0, 11.4].
 - **Learner beats the wave 6/8, 1.33×** (pass bar ≥6/8, ≥1.15×). The posture-feedback learner also copes with odd starting postures by itself.
+
+## (actual ~21:00) Round 129: closing the marker-posture gap with hold-until-seen (Director step 2): NOT closed
+Flat body, random starts, seeds 710–717, marker posture + learned transitions: without hold **4.61** · with hold (wait up to 2 extra settle periods while the seen posture hasn't changed; waits count as moves) **5.79**. Direct-angle reading: 10.81. **54% of direct (bar 90%): limitation recorded.** Still bimodal across worms: some read-and-plan loops get stuck.
