@@ -25,7 +25,8 @@ def support(rules, X, y, self_col):
         for k, a, b in cs:
             m &= (X[:, a] == b) if k == "eq" else (X[:, a] == X[:, b]) if k == "same" else (X[:, a] != X[:, b])
         pred = v if kind == "const" else X[m, v]
-        sup.append(int((pred == y[m]).sum())); done |= m
+        differs = y[m] != X[m, self_col]                     # count only cases where the rule makes a difference
+        sup.append(int(((pred == y[m]) & differs).sum())); done |= m
     return sup
 
 

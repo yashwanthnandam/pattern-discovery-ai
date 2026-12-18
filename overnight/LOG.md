@@ -535,3 +535,16 @@ Seed 2 (the coincidence seed): key choice **0.39 → 0.39** (control with the sa
 **Why:** the coincidental law "carry_colour = green → door state 0" has a support of **410**. It also "explains" hundreds of trivial moments (carrying something green while nothing happens), so by support it looks solid, and the agent tested unimportant pickups instead.
 **Lesson:** evidence counts can't separate a real law from a coincidence riding on trivial cases. What matters is support *on the cases where the rule makes a difference* (where it overrides "unchanged"); the next fix if this track continues.
 (User side-discussion: a slime-like "soft colony" body, i.e. many small vibration units with markers inside a soft skin. The AI must keep rediscovering its own changing body. Recommendation: simulate in 2D first. The user hasn't decided yet.)
+
+## 11:35 Round 40: targeted experiments with DIFFERENCE-SUPPORT: first positive result against coincidences
+Fix to Round 39: a rule's evidence counts only cases where it **makes a difference** (it predicts a change, and the change happened).
+The coincidence "carrying green → door opens" now has support **3** (it was 410), so it gets tested.
+20k passive steps + 30 planned experiments (~163 extra steps), 8 seeds, key choice on unseen-colour doors:
+| | right key | per seed |
+|---|---|---|
+| passive | 0.712 | 1.0, 0.39, 1.0, 0.42, 1.0, 0.45, 1.0, 0.43 |
+| **scientist** | **0.828** | 1.0, **1.0**, 1.0, 0.42, 1.0, 0.45, *0.76*, **1.0** |
+| control: the same extra steps, passive | 0.712 | unchanged |
+**2 of 4 coincidence seeds fixed** (0.39 → 1.0, 0.43 → 1.0) with ~160 steps of *chosen* experience, where the same amount of random experience changes nothing.
+One regression (seed 7: 1.0 → 0.76) and 2 failing seeds unchanged, so it's not yet reliable. Mechanism confirmed: **curiosity helps when aimed at laws with little difference-making evidence** (contrast Round 22's undirected disagreement-seeking: negative).
+This is the first time "the scientist" beat passive learning on a recognised benchmark task.
