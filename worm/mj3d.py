@@ -38,9 +38,13 @@ class Worm3D:
     def _wheels(self):
         """passive wheels: a segment ON the floor rolls along its axis but resists sideways sliding; a lifted one feels nothing"""
         self.d.xfrc_applied[:] = 0
+        touching = set()                                  # wheel grip wherever a segment actually touches something (floor or step)
+        for i in range(self.d.ncon):
+            c_ = self.d.contact[i]
+            for g in (c_.geom1, c_.geom2): touching.add(int(self.m.geom_bodyid[g]))
         for b in self.seg:
-            R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]; c = self.d.xpos[b] + t * 0.05
-            if c[2] - abs(t[2]) * 0.05 > 0.022: continue
+            R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]
+            if b not in touching: continue
             v = np.zeros(6); mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
             vh = v[3:].copy(); vh[2] = 0; th = t.copy(); th[2] = 0; th /= np.linalg.norm(th) + 1e-9
             vt = (vh @ th) * th; vn = vh - vt

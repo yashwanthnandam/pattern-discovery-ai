@@ -1007,3 +1007,6 @@ Trained on flat ground (wheels, 5k, planes law + wariness), tested with a low bo
 ## (actual ~17:15) Round 106: practising on the step terrain (1.2 cm) doesn't help either, BUT the test is flawed
 Trained with the step present: yaw 2.59 / pitch 1.42 / curriculum 2.59 on the 1.2 cm step (flat: 12.7 / 12.4 / 9.2).
 - **Modelling flaw found:** the wheel model gives grip only to segments at floor height (z < 0.022), so a segment on top of the step has no wheel grip, and climbing is penalised by construction. Rounds 105–106 are therefore **inconclusive**. Fix next time: detect wheel contact from MuJoCo contacts, not height.
+
+## (actual ~17:25) Round 107: step test with contact-based wheel grip (flaw fixed), practising on the 1.2 cm step
+yaw 3.08 / 3.30 · pitch 1.2 cm 3.34 / 2.5 cm 1.20 · curriculum 2.44 / 1.18 (flat: 12.3 / 12.3 / 9.2). With the flaw fixed, **the worms still don't get over the step**: climbing isn't discovered with this learner and 5k moves. Likely needs reward for height or progress across the obstacle, more practice near the step, or a body that can press down (the low-friction wheels give no traction to push up).
