@@ -17,6 +17,26 @@ NXT = np.zeros((625, 8), int)
 for a, (j, s) in enumerate(A):
     Q = P.copy(); Q[:, j] = np.clip(Q[:, j] + s, -2, 2); NXT[:, a] = [ix(q) for q in Q]
 
+MARK = os.environ.get("MARKERS") == "1"
+_CAL = {}
+def calibrate(seed, n=200):
+    """self-discovery of posture reading: random moves, then for each joint pick the bend component (vertical/sideways) that
+    varies most and its sign from the correlation with the joint's own commands. n moves (counted by the caller)."""
+    import angles3d as A3
+    rng = np.random.default_rng(seed + 77); w = Worm3D(seed=seed, wheels=True); Bs = []; Cs = []
+    for t in range(n):
+        w.act(int(rng.integers(4)), int(rng.choice([-1, 1]))); Bs.append(A3.bends(w.pts + rng.normal(0, 0.002, w.pts.shape))); Cs.append(w.angles.copy())
+    Bs = np.array(Bs); Cs = np.array(Cs); comp = Bs.var(0).argmax(1)
+    sign = np.array([np.sign(np.corrcoef(Bs[:, j, comp[j]], Cs[:, j])[0, 1]) for j in range(4)])
+    return comp, sign
+
+def read_angles(w, seed):
+    if not MARK: return tuple(w.angles)
+    import angles3d as A3
+    if seed not in _CAL: _CAL[seed] = calibrate(seed)
+    comp, sign = _CAL[seed]; B = A3.bends(w.pts + np.random.normal(0, 0.002, w.pts.shape))
+    return tuple(int(np.clip(np.round(sign[j] * B[j, comp[j]] / 25), -2, 2)) for j in range(4))
+
 def axis_xy(p):
     v = (p[-1] - p[0])[:2]; return v / (np.linalg.norm(v) + 1e-9)
 
@@ -47,7 +67,7 @@ def fit(S, Aa, y, law):
 
 def drive(pol, seed, n):
     w = Worm3D(seed=seed, wheels=True); c0 = w.pts.mean(0)
-    for t in range(n): w.act(*A[pol[ix(w.angles)]])
+    for t in range(n): w.act(*A[pol[ix(read_angles(w, seed - 1000))]])
     return float(np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1)
 
 def run(seed, n=int(os.environ.get("NB", 5000))):
@@ -56,7 +76,7 @@ def run(seed, n=int(os.environ.get("NB", 5000))):
     phases = {"1": [(0.5, (0, 1, 4, 5)), (1.0, (2, 3, 6, 7))], "2": [(0.4, (0, 1, 4, 5)), (0.8, (2, 3, 6, 7)), (1.0, tuple(range(8)))]}
     for t in range(n):
         allowed = next((acts for f, acts in phases[CUR] if t < f * n), tuple(range(8))) if CUR else tuple(range(8))
-        st = tuple(w.angles); c = [tried[(st, a)] if a in allowed else 10**9 for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
+        st = read_angles(w, seed); c = [tried[(st, a)] if a in allowed else 10**9 for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
         a = best[rng.integers(len(best))]; tried[(st, a)] += 1
         p0 = w.pts; w.act(*A[a]); p1 = w.pts
         S.append(st); Aa.append(a); y.append(float((p1.mean(0) - p0.mean(0))[:2] @ axis_xy(p0)))

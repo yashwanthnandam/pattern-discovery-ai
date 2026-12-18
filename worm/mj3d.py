@@ -6,7 +6,10 @@ def xml(n=5, L=0.1):
     body = ""; close = ""
     for i in range(n):
         joint = "" if i == 0 else (f'<joint name="j{i-1}" type="hinge" axis="{"0 1 0" if i % 2 else "0 0 1"}" range="-60 60" damping="0.05"/>')
-        body += f'<body name="s{i}" pos="{0 if i == 0 else L} 0 0">{joint}<geom type="capsule" fromto="0 0 0 {L} 0 0" size="0.018" mass="0.05"/>'
+        import os
+        geom = (f'<geom type="box" pos="{L/2} 0 0" size="{L/2 - 0.004} 0.08 0.008" mass="0.05"/>' if os.environ.get("BODY") == "flat"
+                else f'<geom type="capsule" fromto="0 0 0 {L} 0 0" size="0.018" mass="0.05"/>')
+        body += f'<body name="s{i}" pos="{0 if i == 0 else L} 0 0">{joint}{geom}'
         body += f'<site name="m{i}" pos="0 0 0"/>' + (f'<site name="m{n}" pos="{L} 0 0"/>' if i == n - 1 else "")
         close += "</body>"
     import os; kp = os.environ.get("KP", "1.5")
@@ -24,7 +27,7 @@ class Worm3D:
             x = x.replace('<body name="root"', box.format(-0.08) + box.format(0.58) + '<body name="root"', 1)
         if wheels:                     # MuJoCo takes the MAX friction of the two geoms: lower both floor and body
             x = x.replace('friction="0.6 0.005 0.0001"', 'friction="0.002 0.0001 0.00001"')
-            x = x.replace('<geom type="capsule"', '<geom type="capsule" friction="0.002 0.0001 0.00001"')
+            x = x.replace('<geom type="capsule"', '<geom type="capsule" friction="0.002 0.0001 0.00001"').replace('<geom type="box" pos', '<geom type="box" friction="0.002 0.0001 0.00001" pos')
         self.m = mujoco.MjModel.from_xml_string(x); self.d = mujoco.MjData(self.m); self.n = n
         self.wheels, self.ratio, self.drag = wheels, ratio, drag
         self.seg = [self.m.body(f"s{i}").id if i else self.m.body("root").id for i in range(n)]

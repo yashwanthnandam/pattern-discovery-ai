@@ -1082,3 +1082,10 @@ Roadmap: (1) gate: is the action set the cap? (quantised tuned sine); (2) oracle
 ## (actual ~20:10) Rounds 120–121: the 40%-failure collapse
 - MuJoCo, STOCH=1 (planner learns its command reliability, p ≈ 0.6): own 1.64 · hand 2.74 · discovered 2.05 (was 1.61). **No real fix.**
 - Toy physics, rhythm law (own3 + p1·p2): learn 0.2 / run 0.2 → 3.65; learn 0.4 / run 0.4 → **5.07**; learn 0.2 / run 0.4 → 3.46. **No collapse in the toy physics**, so it's MuJoCo-specific. Hypothesis (untested): MuJoCo gaits exploit timing and momentum during the settle period, and a failed command breaks that timing; the open-loop wave is more forgiving. Open problem; noted as a limitation.
+
+## (actual ~20:30) Rounds 122–124: 3D posture from markers → found a body-realism flaw: the capsule worm ROLLS
+- Marker-posture gate on the capsule worm failed (corr 0.08–0.19). Single-joint tests read perfectly (±50° in the right component), so the problem is in sequences.
+- Correct roll measure (sideways-axis tilt per segment): **capsule worm tilt ≈ 45° on average, a segment over 45° 51% of the time**. Real passive wheels would prevent this. (A first ZYX "roll" measure was confounded by pitch; corrected.)
+- Fix: flat box segments (16 cm wide, 1.6 cm tall; `BODY=flat`): tilt ≈ 6°, over 45° only 3% of the time.
+- **Gate on the flat body: PASS.** The posture read from 2 mm-noise markers agrees with the true discrete angles 99.7–100%, and the worm discovered which joints are up-down vs sideways (4/4) from variance alone.
+- Implication: all 3D results so far (Rounds 97–114) are for a rolling body. Re-running the key ones on the flat body, with direct and with marker-read posture (self-calibrated: 200 random moves to link commands to bend components).
