@@ -664,3 +664,12 @@ A frozen joint makes markers across it rigid, but they're farther apart than tru
 - **A worm with one of its 3 joints dead can still crawl about as well as before, if it discovers a new gait.** Relearning from scratch gives 99% of pre-damage, 4× the engineer's wave on the damaged body.
   Cheaper repairs recover 22–50%. Confound: relearning froze the joint straight; repairs froze it wherever it was (often bent).
 - Director gate (≥ 70% of pre-damage and above the hand wave): **passed by relearning** (~13 min of servo time), not by cheap repair.
+
+## 13:10 Round 55: self / other / object in MuJoCo with camera noise (`worm/mj_others.py`)
+Two MuJoCo worms 6 body lengths apart + a dry-friction block; 11 shuffled markers; noise 0.05 segment per frame, 10 frames averaged; 400 actions; 10 scenes per condition.
+| other worm | markers right | scenes fully right | other's body found as a 4-link chain |
+|---|---|---|---|
+| independent | 0.982 | 8/10 | 10/10 |
+| responsive (copies my previous command) | 0.991 | 9/10 | 9/10 |
+Same as the toy-physics result (0.98/0.99). Prior art to cite: contingency-based self/other detection (e.g. Watson; Gold & Scassellati 2009). What's ours is that the same law learner does it alongside body, gait and repair.
+(The example-label printout is in shuffled order, a display bug; the scores are unaffected.)
