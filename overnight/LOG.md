@@ -412,3 +412,9 @@ Feedback (user): don't run points that can't change the conclusion.
 | UnlockToUnlock (two doors) | **0.941 / 0.836** | 0.774 / 0.605 | 0.748 / 0.545 |
 **The rule-list beats both equal-input baselines on every level, usually by a wide margin, and is near-perfect on 4 of 6 unseen levels with no retraining.**
 Weak spot: KeyCorridor (0.74). Not yet diagnosed; likely situations never seen in training (e.g. picking up while already carrying, which the training level rarely produces).
+
+## 07:40 Round 26: why KeyCorridor is weaker: a coverage gap, not a learning failure
+All errors involve doors. In the training level every toggled door is *locked* (485/485). In KeyCorridor, 95% of door toggles are on ordinary closed (2270) or open (2062) doors,
+which were **never seen in training**. No learner can know those laws without evidence. Door-toggle accuracy with zero KeyCorridor data: rules 0.11, tree 0.09.
+Adaptation test (add K KeyCorridor steps): first attempt timed out (rule fitting slows with mixed data); rerunning a light version (rules, 2 seeds, K = 500 and 2000).
+Process note: ~10 min lost to an unguarded long run. The next runs get a 1-seed timing gate.
