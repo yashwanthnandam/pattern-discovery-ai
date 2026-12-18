@@ -341,3 +341,18 @@ Setup (`minigrid/generalize.py`): symbolic observations (front, front2, left and
 because its rules say "the carried object stays the carried object" and "the cell copies itself" rather than memorising colour values. Tree, MLP and 1-NN collapse (25–39%).
 Remaining gap: **unlocking with an unseen-colour key** (0.67–0.75). Relational conditions ("key colour = door colour") were available but rarely chosen: the greedy learner covers the ~10 training unlocks with colour-specific rules first.
 Next: choose rules by total description length (one relational rule beats four colour-specific ones), so "same colour opens" is discovered; then test it.
+
+## 06:17 Round 20: the relational law "a key opens the door of its own colour" is discovered, and transfers to unseen colours
+Diagnosis: only 3 successful unlocks per training run, and the true law needs 3 conditions (toggle + locked door + same colour), against a 2-condition limit.
+Changes: 3-condition candidates of the form *action & condition & relation*; rule choice by description length (fixes − 2·conditions); the exploration policy tries doors more often while carrying something (still random, nothing task-specific).
+4 fresh seeds, train on 4 colours, test on 2 unseen:
+| learner | seen | **UNSEEN colours** | **unlock, unseen colours** (~745/seed) |
+|---|---|---|---|
+| rules + relations | 0.990 | **0.973** | **0.930** |
+| rules, no relations | 0.974 | 0.922 | 0.619 |
+| decision tree | 0.991 | 0.350 | 0.228 |
+| MLP | 0.974 | 0.260 | 0.071 |
+| 1-NN | 0.929 | 0.231 | 0.000 |
+Laws found are relational and readable, e.g. "pickup & facing a key → the carried colour = that key's colour (copy)", "toggle & key colour = door colour → door opens".
+**Takeaway:** given a few thousand random steps on 4 colours, the Occam learner finds the *abstract* laws (copy and relation) that hold for colours it has never seen, while standard learners fit the data just as well but don't transfer at all.
+Next: turn the laws into an **agent**: plan with the learned model to solve BabyAI Unlock levels whose key and door colours were never seen, against a model-free baseline.

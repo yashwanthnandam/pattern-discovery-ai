@@ -36,6 +36,11 @@ def fit_rules(X, y, self_col, relations, max_rules=40):
         return X[:, a] == b if k == "eq" else (X[:, a] == X[:, b]) if k == "same" else (X[:, a] != X[:, b])
     Mx = np.stack([mask(cd) for cd in conds], 1)
     cand = [(i,) for i in range(len(conds))] + list(itertools.combinations(range(len(conds)), 2))
+    if relations:   # 3-condition laws of the form: action == a  &  <any condition>  &  <relation>
+        A = F.index("action")
+        act = [i for i, c in enumerate(conds) if c[0] == "eq" and c[1] == A]
+        rel = [i for i, c in enumerate(conds) if c[0] != "eq"]
+        cand += [(a, j, r) for a in act for j in range(len(conds)) if j not in (a,) and j not in rel for r in rel]
     vals = sorted(set(y.tolist()) | set(range(12)))
     outs = [("const", v) for v in vals] + [("copy", c) for c in range(D)]
     ok = np.stack([y == v for v in vals] + [y == X[:, c] for c in range(D)], 1)
@@ -51,7 +56,9 @@ def fit_rules(X, y, self_col, relations, max_rules=40):
             ex = ok[m].all(0)
             if not ex.any():
                 continue
-            score = (fix, -len(p), -sum(conds[i][0] != "eq" for i in p))   # prefer simpler, then non-relational
+            # description length: each rule costs ~ its conditions; a rule that replaces several colour-specific
+            # rules wins because it fixes their points at once
+            score = (fix - 2 * len(p), -len(p))
             if best is None or score > best[0]:
                 best = (score, p, int(np.flatnonzero(ex)[0]), m)
         if best is None:

@@ -34,7 +34,9 @@ def collect(env_id, n, seed):
     for _ in range(n):
         img = obs["image"]
         fx = img[3, 5]
-        if fx[0] in (5, 4, 7) and rng.random() < 0.5:     # key, door, box in front: try to interact
+        if fx[0] == 4 and env.unwrapped.carrying is not None and rng.random() < 0.9:
+            a = 5                                         # facing a door while carrying something: try it
+        elif fx[0] in (5, 4, 7) and rng.random() < 0.5:   # key, door, box in front: try to interact
             a = int(rng.choice([3, 5]))                   # pickup or toggle
         else:
             a = int(rng.choice([0, 1, 2, 2, 2, 4]))       # left, right, forward (x3), drop
