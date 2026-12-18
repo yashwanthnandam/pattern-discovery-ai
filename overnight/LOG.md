@@ -1030,3 +1030,9 @@ Learner: posture = 2 joint angles in 5 bins (optionally + joint-velocity signs),
 | 100k, K=5, angles / + velocity signs | 12.1 / 20.2 | 116.4 | 5.8 |
 - **Clear negative on a recognised task:** about 3–6× worse than a 3-parameter tuned oscillator, and more data doesn't help, so the state abstraction (coarse posture) is the bottleneck: momentum and phase are hidden.
 - **Implication for our worm claims:** our gait baselines were hand-written waves, not waves *tuned at equal budget*. That's a fairness gap; next round tests a tuned-sine baseline on our MuJoCo worm (2D) and the 3D wheeled worm.
+
+## (actual ~18:05) Round 109: Director step 1, headline replication in MuJoCo on fresh seeds 610–617 (5k): PASS
+own joints only 2.10 · hand-written 7.51 · **discovered 10.78** (beats own 8/8, beats hand 7/8; 1.44× hand, 5.1× own). Ablation note: the search starts from the full own-joint law, so every added term is a partner term. An own-only search from scratch stalls on the single-joint plateau (1.08 in a gate), so it isn't a fair control. Combined with Round 89: **16 fresh MuJoCo pairs, discovered beats own 16/16 and hand 14/16.**
+
+## Round 110: fair baseline for the 3D wheeled worm: a travelling wave TUNED by random search at equal budget (`worm/tuned_wave.py`)
+Tuned wave (25 candidates × 200 moves = 5k): **10.62** (8.0–12.4). Learned (curriculum + wariness): 12.3–12.4. **The learner wins, but by 1.16×, not the 1.4× claimed against my hand-written wave (8.9).** Tuned waves preferred single planes (pitch 5/8, yaw 3/8), consistent with the single-skill ceiling.
