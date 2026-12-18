@@ -1182,3 +1182,7 @@ Plan (predictions in brackets): (1) replication, 24 controllers × 4 fresh start
 
 ## (actual ~01:18) Round 151: B LEARNS to cross (Director #5 step 2, `worm/bridge_learn.py`, 12k moves, 8 seeds × 8 held-out starts): FAIL
 Crossed **0/64** with the deck (no deck 0/64). Typical progress 0.6–0.7 m (it reaches the deck/gap region, about halfway; crossing needs about 1.2 m); seed 906 learned to go backwards. Test-drive selection picked post / post+steer / post+steerXyaw about evenly. Director predicted 3/8: ✘ (hit rate 4/7). Diagnosing how runs end (fall vs stall).
+
+## (actual ~01:45) Rounds 152–153: what makes the deck work, and why the learner failed
+- **Grip vs stiffness** (same 24 controllers × 4 starts): 2 worms stiff, no grip **20/96 (21%)** · 2 worms gripping, soft servos **0/96** (vs both 19/96, neither 0/96). **The deck worms must hold their joints stiff; sticky feet don't matter** while the slot holds them (the slot ends confine them, as Director #5's audit warned). So "the bridge worms actively hold" is about body stiffness, not grip.
+- **Learner failure diagnosis** (seeds 905–906, saved policies): 905 picked the steering-free law and fell off the side at head x ≈ 0.25 with offset ≈ 0.4 m (drift); 906 learned to go backwards. Cause: steering wasn't selected, because 2 short test drives from near-straight starts can't reveal drift. Fix being tested: babble starts 2.5× wider (offset ±12 cm, heading ±30°), 15 steer bins, fall penalty 1.0, selection by 3 × 900-move drives from crooked starts (crossing counts), budget 20k.

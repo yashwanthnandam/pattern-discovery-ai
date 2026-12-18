@@ -31,8 +31,10 @@ def make(deck, x0, dy, hd):
     w.d.qpos[qa + 3:qa + 7] = [np.cos(th / 2), 0, 0, np.sin(th / 2)]; mujoco.mj_forward(w.m, w.d); w._run()
     return w, b
 
+V2 = os.environ.get("STEERV") == "2"; NST = 15 if V2 else 9
 def steer(p):
     ax = p[-1] - p[0]; h = np.degrees(np.arctan2(ax[1], ax[0])); y = p[:, 1].mean()
+    if V2: return int(np.digitize(y, [-0.1, -0.035, 0.035, 0.1])) * 3 + int(np.digitize(h, [-8, 8]))
     return int(np.digitize(y, [-0.04, 0.04])) * 3 + int(np.digitize(h, [-8, 8]))
 
 def fell(p): return p[:, 2].mean() < B.H - 0.06
@@ -40,25 +42,25 @@ def crossed(p): return p[:, 0].min() > 0.41
 
 def feats(post, st, a, law):
     f = [post * 8 + a]                                        # 5000
-    if law in ("post+steer", "post+steerXyaw"): f.append(5000 + st * 8 + a)        # 72
-    if law == "post+steerXyaw": f.append(5072 + (st * 5 + (P[post, 1] + 2)) * 8 + a)  # 360
+    if law in ("post+steer", "post+steerXyaw"): f.append(5000 + st * 8 + a)        # up to 120
+    if law == "post+steerXyaw": f.append(5120 + (st * 5 + (P[post, 1] + 2)) * 8 + a)  # up to 600
     return f
 
 def fit(S, St, Aa, y, law):
-    nf = 5432; X = np.zeros((len(y), nf)); r = np.arange(len(y))
+    nf = 5720; X = np.zeros((len(y), nf)); r = np.arange(len(y))
     for i in range(len(y)):
         for c in feats(S[i], St[i], Aa[i], law): X[i, c] = 1
     used = X.any(0); Xu = X[:, used]
     coef = np.zeros(nf); coef[used] = np.linalg.solve(Xu.T @ Xu + 1e-3 * np.eye(Xu.shape[1]), Xu.T @ y)
     cnt = np.zeros((625, 8)); np.add.at(cnt, (S, Aa), 1)
-    pol = np.zeros((9, 625), int); posts = np.arange(625)
-    for st in range(9):
+    pol = np.zeros((NST, 625), int); posts = np.arange(625)
+    for st in range(NST):
         R = np.zeros((625, 8))
         for a in range(8):
             for k, post in enumerate(posts): pass
             R[:, a] = coef[posts * 8 + a]
             if law != "post": R[:, a] += coef[5000 + st * 8 + a]
-            if law == "post+steerXyaw": R[:, a] += coef[5072 + (st * 5 + (P[:, 1] + 2)) * 8 + a]
+            if law == "post+steerXyaw": R[:, a] += coef[5120 + (st * 5 + (P[:, 1] + 2)) * 8 + a]
         R -= PEN / np.sqrt(cnt + 1)
         V = np.zeros(625)
         for _ in range(100):
@@ -71,17 +73,19 @@ def drive(pol, deck, x0, dy, hd, n=900):
     for t in range(n):
         p = w.pts(b); a = pol[steer(p), (w.angles[b] + 2) @ PW]; j, s = A[a]; w.act(b, j, s)
         p = w.pts(b)
-        if fell(p): return 0, float(p[:, 0].mean() - p0), t + 1
-        if crossed(p): return 1, float(p[:, 0].mean() - p0), t + 1
-    return 0, float(w.pts(b)[:, 0].mean() - p0), n
+        if fell(p): return 0, float(p[:, 0].mean() - p0), t + 1, f"fell head x {p[-1, 0]:.2f} y {p[:, 1].mean():.2f}"
+        if crossed(p): return 1, float(p[:, 0].mean() - p0), t + 1, "crossed"
+    p = w.pts(b); return 0, float(p[:, 0].mean() - p0), n, f"timeout head x {p[-1, 0]:.2f} y {p[:, 1].mean():.2f}"
 
 HELD = [(-0.75, 0.035, 6), (-0.75, -0.035, -6), (-0.72, 0.0, 9), (-0.78, 0.0, -9), (-0.75, 0.02, -4), (-0.75, -0.02, 4), (-0.7, 0.045, 0), (-0.8, -0.045, 0)]
 
 def run(seed):
     rng = np.random.default_rng(seed); tried = Counter(); S, St, Aa, y = [], [], [], []; used = 0
-    n_babble = BUDGET - 3 * 2 * 600
+    TDS = [(0.01, 2), (-0.01, -2)] if os.environ.get("TDV") != "2" else [(0.03, 6), (-0.03, -6), (0.0, 0)]
+    TDL = 600 if os.environ.get("TDV") != "2" else 900
+    n_babble = BUDGET - 3 * len(TDS) * TDL
     while used < n_babble:
-        x0 = rng.uniform(-0.95, 0.1); w, b = make(True, x0, rng.uniform(-0.05, 0.05), rng.uniform(-12, 12))
+        WD = float(os.environ.get("WIDE", 1)); x0 = rng.uniform(-0.95, 0.1); w, b = make(True, x0, rng.uniform(-0.05, 0.05) * WD, rng.uniform(-12, 12) * WD)
         for t in range(EP):
             p0 = w.pts(b); st = steer(p0); post = int((w.angles[b] + 2) @ PW)
             c = [tried[(post, st, a)] for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
@@ -94,9 +98,12 @@ def run(seed):
     trial = {}
     for law in ("post", "post+steer", "post+steerXyaw"):
         pol = fit(S, St, Aa, y, law); out[law] = pol
-        trial[law] = sum(drive(pol, True, -0.75, d_, h_, 600)[1] for d_, h_ in ((0.01, 2), (-0.01, -2)))   # training starts
+        trial[law] = sum(10 * drv[0] + drv[1] for drv in (drive(pol, True, -0.75, d_, h_, TDL) for d_, h_ in TDS))   # training starts; crossing counts
     law = max(trial, key=trial.get); pol = out[law]
     ev = [drive(pol, True, *h) for h in HELD]; ev0 = [drive(pol, False, *h) for h in HELD]
+    if os.environ.get("SAVEPOL"):
+        import pickle; pickle.dump(out, open(f"{os.environ['SAVEPOL']}_{seed}.pkl", "wb"))
+    print(seed, "why:", [e[3] for e in ev], flush=True)
     return seed, law, sum(e[0] for e in ev), [round(e[1], 2) for e in ev], sum(e[0] for e in ev0), {k: round(v, 2) for k, v in trial.items()}
 
 if __name__ == "__main__":
