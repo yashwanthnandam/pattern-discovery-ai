@@ -784,3 +784,15 @@ Each worm learns alone (2000 random moves) three gaits, forward + k·turn; a bod
 When to join: 30 episodes, random widths 1–3; joining costs 150 turns. A count-based learner, trying the untried option first:
 crossed 27/30 (1.62 crossings per 1000 turns) and learned to join at width 3 (5/5 late episodes), vs always-alone 13/30 (0.69) and **always-join 30/30 (1.82)**.
 Under this cost model always-join dominates, so "learning when to join" isn't a real test; the learner pays a small exploration price. A meaningful version needs a real cost to joining (e.g. the partner has its own task).
+
+## (actual ~14:15) Rounds 72–73: Director step-back 4 + discovering attachment when stuck (`worm/join_discover.py`): FAIL (partial)
+Director corrections, adopted: the gap result is confounded with body length ("a longer body crosses wider gaps"; joining is one way to get one). The 4.5 failure is unexplained (turn-taking/steering?). Taking turns is a schedule we wrote. Drop the "when to join" result. The 5k correction must reach FINAL.
+Set-up: two separate worms in convoy (A ahead, B 5 behind), each steering with gaits learned alone toward a target beyond a 3-wide gap. `attach` works only if A's tail and B's head are < 1 segment apart and roughly aligned. Fresh seeds 300–307, 1500 turns.
+| policy | crossed | attached |
+|---|---|---|
+| never attach | 0/8 | 0/8 |
+| novelty (attach at first opportunity) | 8/8 (7/8 with collisions) | at turns 35–48, i.e. before the gap: not a choice |
+| **surprise (attach only when stuck)**, no worm-worm collisions | 1/8 | 2/8 |
+| **surprise**, crude collisions (a move into the other body is blocked) | **3/8** | 3/8, and **all 3 crossed** |
+- Diagnosis: the toy physics had no worm-worm collisions, so the stuck pair ended up side by side/overlapping, not nose to tail. Crude collisions help, but in 5/8 runs the ends weren't close or aligned enough when stuck.
+- Gate (attach and cross ≥ 6/8): **FAIL**. Partial evidence: when surprise-driven exploration does attach, joining solves the gap every time. The contact rule wasn't loosened afterwards (avoids tuning to the result).
