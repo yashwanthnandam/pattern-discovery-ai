@@ -27,6 +27,15 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
   Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
 - Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
 
+## THE MORNING GOAL (set by the user at ~22:30 on 18 Dec, before sleeping; this overrides the remaining roadmap)
+**A 3D worm, with no instructions, discovers by itself how to push a loose box across the floor, and you can watch it in the morning.**
+- Setup: the flat wheeled worm (mj3d.py, BODY=flat) plus a loose box on the floor; the worm sees its own posture and where the box is relative to it.
+- Reward is only "how far the box moved forward". Nobody tells it to touch, nose or shove the box.
+- Fair baseline: the best crawling wave tuned with the same practice budget (it may push the box just by crawling into it).
+- Pass: the learner moves the box further than the tuned wave on ≥6 of 8 random starts. Report honestly whatever happens.
+- Deliverable by 08:00: the result in plain language in MORNING.md and FINAL.md, plus an animation added to the visual page.
+- Finish the current 40%-failure cross test and log it, then switch to this goal. The helping test and the other object tests come after it, only if time allows.
+
 ## Director upgrades (the user approved these, 18 Dec ~22:15)
 - **Audit one result itself.** At every review the Director picks one recent result and checks it directly: it reads the code and the raw output (not
   just the researcher's summary), with special attention to whether the baseline is fair, e.g. equal budget, same starts, nothing handicapping it.
