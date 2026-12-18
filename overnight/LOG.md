@@ -641,3 +641,8 @@ Test, MuJoCo, 6 worms: camera noise 0.05 segment (10 frames averaged), 20% silen
 - ✅ The learner runs fine under realistic faults (7.1 body lengths); dead-motor detection is reliable.
 - ❌ Recovery reaches about 20% of pre-damage (gate: 70%); only about equal to a hand-designed wave on the damaged body, which suggests a 3-joint worm with one dead joint has little locomotion left. A 5–6 joint worm would be a fairer damage test (untested).
 - ❌ **Relearning from scratch with a frozen joint fails**: the two segments across it look like one rigid piece, so "invariant distance = link" gives a non-chain graph and the chain assumption breaks. The body-plan law should accept a "rigid cluster", not assume a path. A real limitation.
+
+## 13:00 Round 53: friction requirement + hardware readiness checklist (`worm/ratio.py`, `worm/HARDWARE.md`)
+Learned gait vs sideways/forward friction ratio (MuJoCo, 4 worms): 1.5× → 0.10 · 3× → 3.81 · 5× → 6.18 · 10× → 13.44 body lengths / 200 moves.
+→ **the real worm needs ≥ 5× anisotropy** → passive wheels per segment, not tape scales.
+HARDWARE.md: requirements table (friction, tracking ≤ 2.5 mm per frame with 10-frame averaging, servo time ~15 min total), parts list ≈ ₹3,000 per worm, software path, the first 3 bench tests, known limitations.
