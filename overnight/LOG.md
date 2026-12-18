@@ -509,3 +509,8 @@ Mixed exploration (30% uniform), 40k steps, 4 seeds × 6 unseen-colour levels: *
 Tried a stronger MDL cost per condition (symbolic key choice, 20k): cost 2 → 0.70, 4 → 0.73, 8 → 0.48. **Not the fix**: the problem is scarce door evidence, not the penalty.
 Since episodic memory now catches wrong laws, I'm trying the original door-focused exploration again: seed 42 went 0 → 2/5. The full 4-seed run is in progress.
 Decided not to run PPO from pixels: symbolic-view PPO (which even sees the carried object) already solves ~0–26% at 100k frames, so a pixel PPO at matched budget can't change the conclusion.
+
+## 10:16 Round 35: pixel agent with door-focused exploration: **0.42** of unseen-colour levels (seeds 0.50, 0.33, 0.50, 0.33), ~115 steps per solved level
+Consistent across seeds (mixed exploration gave 0.17, mostly one seed). Just above the Director's kill bar (0.40), so the track stays alive.
+For comparison: full-observation symbolic planner 0.67 (given map, door position, carried object); PPO 0.83 at 1M frames; PPO at ≤ 100k frames ~0–0.26 (train colours).
+Diagnosing the remaining failures next.
