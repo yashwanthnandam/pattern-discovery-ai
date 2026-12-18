@@ -1121,3 +1121,6 @@ own 4.68 · hand (+p0) 3.90 · **discovered 9.86** (beats own 3/4; terms found: 
 ## (actual ~21:45) Round 131: 3D pair at 20k (seeds 720–723): central wave dominates
 own 2.21 · hand 4.62 · discovered 7.26 (beats own 3/4) · **tuned central wave 21.07**. With 10k: discovered 9.86 vs wave 13.49.
 - **FAIL: in 3D, a centrally tuned rhythm clearly beats the discovered decentralised law**, and the gap grows with budget (the wave keeps improving; the tabular learner over 390k joint postures doesn't). The partner terms still help relative to own-only (2–3×). The 2D headline does not transfer to 3D with this learner.
+
+## (actual ~22:00) Round 132: 40%-failure diagnosis (a): settle time ×2 (seeds 620–627, 5k): REFUTED
+own 1.34 · hand 2.44 · discovered 1.06 · tuned wave 5.08 (same as at normal settle, 5.09). Slow settling is not the cause of the collapse.

@@ -8,7 +8,7 @@ from mjworm import MjWorm
 import linked as Lk
 
 def pair(seed):
-    w = MjWorm(n=9, seed=seed, noise=0.0, fail=float(os.environ.get("FAIL", 0.2)), drag=float(os.environ.get("DRAG", 0.3)), ratio=float(os.environ.get("RATIO", 10))); w.motor_to_joint = np.arange(7); return w
+    w = MjWorm(n=9, seed=seed, noise=0.0, fail=float(os.environ.get("FAIL", 0.2)), drag=float(os.environ.get("DRAG", 0.3)), ratio=float(os.environ.get("RATIO", 10)), settle=float(os.environ.get("SETTLE", 0.4))); w.motor_to_joint = np.arange(7); return w
 
 def drive(params, seed, rs, turns=200):
     A, P, phi = params; w = pair(seed); w.rng = np.random.default_rng(rs); c0 = w.pts.mean(0); k = [0, 0]
