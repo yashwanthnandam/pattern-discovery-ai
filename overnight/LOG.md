@@ -765,3 +765,8 @@ Search: law = sum of terms (subset of relative joints o0..o2, p0..p2, interactin
 - The ranking measure finds the right *ingredient* (p0, 8/8) but not own-joint interactions → useless policies. Partial evidence that prediction-style scores find relevant variables but miss what control needs.
 - **CORRECTION to Rounds 64–66:** on fresh seeds the hand-written boundary law at 5k (8.87) does **not** beat solo gaits (9.10); the earlier 9.99 vs 8.15 was seed-specific. At 5k the linked pair has no learned-coordination benefit; only the 20k results (Rounds 60–61) show one.
 Exp 2 (3 linked worms) skipped: it depended on Exp 1 passing.
+
+## (actual ~13:50) Round 69: magnet / gap-crossing gate (`worm/gap.py`, toy physics; `Worm.grip` added): DROPPED (confounded)
+A gap with no grip, 4.5 segments (> one worm's length 4). Single worm vs two joined worms, each running its solo gait, 600 turns, 8 seeds: **neither crosses (0/8 each)**; both stall near the gap edge.
+Control on flat ground: the centroid ends anywhere from −13 to +44. **The gaits don't head straight for the gap** (no steering; half go backwards), so this set-up can't tell whether joining helps.
+A proper test needs learned steering on the joined body plus a learned attach decision; it didn't fit the 30-min box. Dropped per the Director's rule.

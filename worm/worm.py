@@ -55,7 +55,7 @@ class Worm:
         c = new_pts.mean(0); rows, rhs, wts = [], [], []
         for k in range(self.n):
             r = new_pts[k] - c; perp = np.array([-r[1], r[0]])
-            for dirv, wgt in ((t[k], 1.0), (nrm[k], self.ratio)):
+            for dirv, wgt in ((t[k], 1.0 * self.grip(new_pts[k])), (nrm[k], self.ratio * self.grip(new_pts[k]))):
                 rows.append([dirv[0], dirv[1], dirv @ perp]); rhs.append(-(dirv @ d[k])); wts.append(np.sqrt(wgt))
         Aw = np.array(rows) * np.array(wts)[:, None]; bw = np.array(rhs) * np.array(wts)
         vx, vy, om = np.linalg.lstsq(Aw, bw, rcond=None)[0]
@@ -67,6 +67,10 @@ class Worm:
         self.base, self.heading = moved[0], self.heading + om
         self.pts = self._shape_with(self.angles, self.base, self.heading)
         return self.observe()
+
+    def grip(self, p):
+        """ground support at point p (1 = normal floor); overridden to model a gap"""
+        return 1.0
 
     def observe(self):
         """marker positions indexed by COLOUR (the agent's only view)."""
