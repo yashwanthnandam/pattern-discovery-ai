@@ -872,3 +872,15 @@ Answered: plausible for specific tasks (bridging, carrying, spreading out to exp
 
 ## (actual ~15:35) User: train on small combinations first and build up (curriculum)
 Agreed; supported by Rounds 82–87 (the search succeeded only when it started from solo knowledge). Plan: solo → pair (done) → chain of 3 reusing the pair law per neighbour → 10 → 100. First test: a 3-chain initialised from pair laws vs from solo only, at equal budget.
+
+## (actual ~15:50) Round 88: curriculum step 3: carry the pair law over to chains (`worm/chain.py`, toy physics): NEGATIVE for N=3
+Chains of N worms; each plans locally (own posture + neighbour 'rhythm' joints as context; value iteration over own 125 postures per context). Same curious babbling for all laws; seeds 200–207; distance over 100·N turns.
+| N | babble per worm | own-only | pair law, all neighbours | pair law, one neighbour |
+|---|---|---|---|---|
+| 2 | 2500 | 7.97 | 6.17 (3/8) | n/a |
+| 2 | 5000 | 9.80 | **13.91 (7/8)** | n/a |
+| 3 | 2500 | 12.96 | 10.68 (5/8) | n/a |
+| 3 | 5000 | **16.58** | 12.00 (3/8) | 17.16 (3/8) |
+| 3 | 10000 | **17.40** | 15.22 (2/8) | 14.86 (2/8) |
+- For pairs, the local planner reproduces the coordination gain (13.9 vs 9.8, 7/8). **For 3-chains, the carried-over law doesn't help.** Own-joints-only is best at every budget.
+- Likely causes (untested): the planner treats neighbours as frozen context; the middle worm has 25× more contexts to learn from; or the "rhythm" law is pair-specific. The curriculum idea isn't refuted, but this naive transfer fails.

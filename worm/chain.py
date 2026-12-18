@@ -1,0 +1,102 @@
+"""Curriculum test: chains of N worms (toy physics, 20% servo failures, posture read directly). Worm k controls its own 3 joints;
+rigid connectors between worms; turns cycle through the worms. Each worm plans LOCALLY: its own posture plus its neighbours'
+'rhythm' joints (p1, p2: the two outer joints of each neighbour, as discovered for pairs in Rounds 82-87).
+Laws compared on the same curious babbling (equal budget):
+  own      : own3 x action                                   (solo knowledge only)
+  pairlaw  : own3 x action + for each neighbour (p1 x p2) x action   (the pair law carried over: the curriculum)
+Planner: for each neighbour context, average-reward value iteration over the worm's own 125 postures (neighbours treated as
+context). Distance in segments over 100*N turns."""
+import os, sys, itertools
+import numpy as np
+from collections import Counter
+from worm import Worm
+
+ACTS = [(j, s) for j in range(3) for s in (-1, 1)]
+OWN = np.array(list(itertools.product(range(-2, 3), repeat=3)))              # 125 own postures
+own_ix = lambda a3: np.dot(np.asarray(a3) + 2, [25, 5, 1])
+
+
+def chain(N, seed):
+    w = Worm(4 * N + 1, seed=seed, noise=0.0, fail=0.2); w.motor_to_joint = np.arange(4 * N - 1); return w
+
+
+def own_joints(k): return [4 * k, 4 * k + 1, 4 * k + 2]
+
+
+def rhythm_joints(k, N):
+    """for each existing neighbour: its two OUTER joints (p1, p2) counted from the connector outward"""
+    out = []
+    if k > 0: out.append([4 * (k - 1) + 1, 4 * (k - 1) + 0])        # back neighbour: connector side is its joint 2
+    if k < N - 1: out.append([4 * (k + 1) + 1, 4 * (k + 1) + 2])    # front neighbour: connector side is its joint 0
+    return out
+
+
+def axis_disp(p0, p1):
+    ax = p0[-1] - p0[0]; ax /= np.linalg.norm(ax) + 1e-9
+    return float((p1.mean(0) - p0.mean(0)) @ ax)
+
+
+def babble(N, seed, n):
+    rng = np.random.default_rng(seed); w = chain(N, seed); recs = []; tried = Counter()
+    for t in range(n):
+        k = t % N; J = own_joints(k); s = tuple(w.angles); so = tuple(s[j] for j in J)
+        c = [tried[(k, so, x)] for x in ACTS]; best = [x for x, v in zip(ACTS, c) if v == min(c)]
+        a = best[rng.integers(len(best))]; tried[(k, so, a)] += 1
+        p0 = w.pts.copy(); w.act(J[a[0]], a[1]); recs.append((k, np.array(s), ACTS.index(a), axis_disp(p0, w.pts)))
+    return recs
+
+
+def fit_policy(recs, N, law):
+    pols = {}
+    for k in range(N):
+        rows = [r for r in recs if r[0] == k]
+        S = np.array([r[1] for r in rows]); A = np.array([r[2] for r in rows]); y = np.array([r[3] for r in rows])
+        nbrs = (rhythm_joints(k, N) if law == "pairlaw" else
+                rhythm_joints(k, N)[-1:] if law == "onenbr" else [])      # onenbr: only the front (else back) neighbour
+        nf = 750 + 150 * len(nbrs)
+        X = np.zeros((len(rows), nf)); idx = np.arange(len(rows))
+        X[idx, own_ix(S[:, own_joints(k)]) * 6 + A] = 1
+        for i, (j1, j2) in enumerate(nbrs):
+            X[idx, 750 + 150 * i + ((S[:, j1] + 2) * 5 + S[:, j2] + 2) * 6 + A] = 1
+        used = X.any(0); coef = np.zeros(nf); Xu = X[:, used]
+        coef[used] = np.linalg.solve(Xu.T @ Xu + 1e-3 * np.eye(Xu.shape[1]), Xu.T @ y)
+        # transitions over own postures
+        nxt = np.zeros((125, 6), int)
+        for a, (j, sg) in enumerate(ACTS):
+            Q = OWN.copy(); Q[:, j] = np.clip(Q[:, j] + sg, -2, 2); nxt[:, a] = own_ix(Q)
+        ctxs = list(itertools.product(range(25), repeat=len(nbrs)))
+        table = {}
+        for ctx in ctxs:
+            R = np.stack([coef[np.arange(125) * 6 + a] + sum(coef[750 + 150 * i + c * 6 + a] for i, c in enumerate(ctx))
+                          for a in range(6)], 1)
+            V = np.zeros(125)
+            for _ in range(100):
+                V2 = (R + V[nxt]).max(1); V = V2 - V2[0]
+            table[ctx] = (R + V[nxt]).argmax(1)
+        pols[k] = (table, nbrs)
+    def choose(s, k):
+        table, nbrs = pols[k]
+        ctx = tuple(int((s[j1] + 2) * 5 + s[j2] + 2) for j1, j2 in nbrs)
+        return ACTS[table[ctx][own_ix([s[j] for j in own_joints(k)])]]
+    return choose
+
+
+def drive(choose, N, seed, turns):
+    w = chain(N, seed); w.rng = np.random.default_rng(99); p0 = w.pts.copy()
+    for t in range(turns):
+        k = t % N; a = choose(tuple(w.angles), k); w.act(own_joints(k)[a[0]], a[1])
+    return float(np.linalg.norm(w.pts.mean(0) - p0.mean(0)))
+
+
+if __name__ == "__main__":
+    S0 = int(os.environ.get("S0", 200))
+    for N in [int(x) for x in sys.argv[1].split(",")]:
+        for per_worm in [int(x) for x in sys.argv[2].split(",")]:
+            res = {"own": [], "pairlaw": [], "onenbr": []}
+            for seed in range(S0, S0 + 8):
+                recs = babble(N, seed, per_worm * N)
+                for law in res:
+                    res[law].append(drive(fit_policy(recs, N, law), N, seed, 100 * N))
+            wins = sum(p > o for p, o in zip(res["pairlaw"], res["own"]))
+            print(f"N={N} worms, {per_worm} babble moves per worm: own-only {np.mean(res['own']):.2f}  "
+                  f"pair law (all neighbours) {np.mean(res['pairlaw']):.2f} (wins {wins}/8)  one neighbour {np.mean(res['onenbr']):.2f} (wins {sum(p > o for p, o in zip(res['onenbr'], res['own']))}/8)", flush=True)
