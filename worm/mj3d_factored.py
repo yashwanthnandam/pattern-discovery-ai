@@ -50,7 +50,7 @@ def drive(pol, seed, n):
     for t in range(n): w.act(*A[pol[ix(w.angles)]])
     return float(np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1)
 
-def run(seed, n=5000):
+def run(seed, n=int(os.environ.get("NB", 5000))):
     rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True); tried = Counter(); S, Aa, y = [], [], []
     CUR = os.environ.get("CURR", "")                  # "2": pitch-only 40%, yaw-only 40%, all 20%; "1": 50/50 planes only
     phases = {"1": [(0.5, (0, 1, 4, 5)), (1.0, (2, 3, 6, 7))], "2": [(0.4, (0, 1, 4, 5)), (0.8, (2, 3, 6, 7)), (1.0, tuple(range(8)))]}

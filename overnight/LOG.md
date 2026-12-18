@@ -984,3 +984,6 @@ full table 1.58 · **planes (up-down law + sideways law, added) 5.58** · planes
 | curriculum 40/40 + 20% all joints | 9.53 | 7.84 | 10.84 | **12.44** (all 8 ≥ 12.3; was 2.54) |
 - Recipe that works in 3D: **curriculum + simple structured laws + test-drive selection + wariness of the unknown.** Each piece helps; together they're robust on 8/8.
 - Still capped at the best single skill (about 12.4–13); no combined 3D gait beyond it yet.
+
+## (actual ~16:55) Round 103: 3D curriculum + wariness at 10k babble
+full 5.54 · planes 9.41 · planes+ 9.37 · selected 11.06 (7/8 at 12.3–12.5, one at 1.4). **No combined gait beyond about 12.5** even with 2× data; the ceiling is the best single-plane skill. Combining skills into something new needs a different mechanism, e.g. composing skill *sequences* or a search over cross-plane terms, as in Rounds 82–89.
