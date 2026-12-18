@@ -866,3 +866,6 @@ Distance (segments / 200 turns); test-drive moves count toward the budget.
 | 20k | 210–217 | **21.10** | 15.20 | 7.62 |
 - The discovered law is best at every budget and on both seed sets. At 5k the gain over solo gaits is +32–51%, which corrects the Round 82–84 statement "no benefit at 5k". That statement came from the old least-squares fit; the hand-law 5k numbers barely changed with ridge (8.87 → 8.93), but the search improved a lot.
 - Per-pair variance at 5k is large (2.1–21.2): pairs whose search adds no partner term stay at solo level.
+
+## (actual ~15:30) User idea: hundreds or thousands of organisms → capabilities multiply
+Answered: plausible for specific tasks (bridging, carrying, spreading out to explore; cf. ant bridges and rafts) if laws stay *local* (the discovered partner-rhythm law is local). Risks: interference (Round 50), combinatorial explosion for whole-group models (Round 60), no per-body-length gain in plain locomotion. Added as next step 4 in FINAL: scaling study with N = 3, 10, 100 using local laws, measuring which abilities grow with N.
