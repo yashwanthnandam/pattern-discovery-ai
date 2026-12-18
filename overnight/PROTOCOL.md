@@ -27,6 +27,15 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
   Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
 - Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
 
+## Director upgrades (the user approved these, 18 Dec ~22:15)
+- **Audit one result itself.** At every review the Director picks one recent result and checks it directly: it reads the code and the raw output (not
+  just the researcher's summary), with special attention to whether the baseline is fair, e.g. equal budget, same starts, nothing handicapping it.
+  It reports "audit: OK" or the flaw found.
+- **Predict before each test.** For every planned step it writes its expected result (a number or win count) next to the pass bar. The researcher logs
+  prediction vs outcome, and each review reports the Director's running hit rate.
+- **Vision line.** Every review ends with one line on how the work moves toward the user's vision (many worm organisms that attach, form shapes and
+  help each other emergently), and, if it doesn't, the cheapest step that would.
+
 ## Speed rules (the user, 05:40: "iterations should be quick and efficient")
 - Gate first: a ≤1-minute check that the idea can work at all, before any full run.
 - Screen on 4 seeds with ≤5-minute runs. Go to 8 fresh seeds only when the screen looks promising or decisive.
