@@ -837,3 +837,16 @@ Mean distance (segments / 200 turns) | partner boundary joint found:
 | reference: hand law 8.87 · solo gaits 9.10 (5k) | | | |
 - Failure modes: (i) **plateau**: single-joint laws all crawl ~1, so greedy stops before reaching an interaction; (ii) real test drives are expensive, so wider searches run out of budget; (iii) **imagination misleads**: simple models predict great gaits that crawl ~1 (the same trap as prediction-based selection); (iv) high seed-to-seed noise: results swing with settings, so differences of ±2 aren't meaningful at 8 seeds.
 - Best variant (repeated drives, 8k) only matches solo gaits. **Law-structure discovery for the joined body remains unsolved.** No variant passes the Round 68 gate.
+
+## (actual ~15:10) Rounds 82–84: build on solo knowledge → the worms DISCOVER a better coordination law than mine
+Diagnosis of the search failures: the plateau (single-joint laws all crawl ~1). Fix: **start the search from what each worm learned alone** (its own 3 joints interact) and search only for what to add.
+Also: least squares → ridge on observed features (SVD failure at 20k). Fresh seeds 200–207, toy physics, curious babbling; test-drive moves count toward the budget.
+| | 5k budget | **20k budget** |
+|---|---|---|
+| search from the solo law (60-turn drives; 2 × at 20k) | 9.41 (p0 found 3/8; about 3,200 moves used) | **21.27** (range 14.6–24.8) |
+| my hand-written law (own3 + p0), all budget as babbling | 8.87 | 15.08 |
+| solo gaits (a) | 9.10 | 9.80 |
+- At 20k: **the discovered law beats my hand-written law on 7/8 pairs (+41%) and solo gaits on 8/8 (+117%)**, at equal total budget.
+- The laws it found mostly add **(p1 × p2)**: how the partner's two outer joints are bent together, roughly the partner's *rhythm/phase*, rather than my "boundary joint" (p0 in only 2/8). A coordination law I didn't think of.
+- At 5k: no benefit from partner terms exists (consistent with the Round 68 correction); the search correctly stays near the solo law.
+- Caveats: the starting structure "own 3 joints interact" is justified as solo knowledge, but here it's given rather than transferred from an actual solo learning run; toy physics; posture read directly; 8 seeds.

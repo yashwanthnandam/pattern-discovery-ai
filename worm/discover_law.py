@@ -13,6 +13,7 @@ import linked as Lk, linked_factored as LF
 
 P6 = LF.P                                       # (15625, 6) postures, positions: A joints 0,1,2 | B joints 3,4,5
 REL = {0: [2, 1, 0, 3, 4, 5], 1: [3, 4, 5, 2, 1, 0]}   # relative label -> position, per actor
+FROM_SOLO = bool(int(os.environ.get("FROM_SOLO", "0")))
 PAIRS = bool(int(os.environ.get("PAIRS", "0")))
 DRIVE, REPS = int(os.environ.get("DRIVE", 60)), int(os.environ.get("REPS", 1))
 NAMES = ["o0", "o1", "o2", "p0", "p1", "p2"]
@@ -42,7 +43,9 @@ def fit(recs, terms, who, idx=None):
     X = np.zeros((len(rows), o)); X[np.arange(len(rows)), A] = 1
     for t, off in zip(terms, offs):
         X[np.arange(len(rows)), off + term_index(S, t, who) * 6 + A] = 1
-    coef = np.linalg.lstsq(X, y, rcond=None)[0]
+    used = X.any(0)                                           # ridge on observed features only (stable; unseen features stay 0)
+    Xu = X[:, used]; coef = np.zeros(X.shape[1])
+    coef[used] = np.linalg.solve(Xu.T @ Xu + 1e-3 * np.eye(Xu.shape[1]), Xu.T @ y)
     def predict(Sq, a):
         v = np.full(len(Sq), coef[a])
         for t, off in zip(terms, offs):
@@ -124,7 +127,8 @@ def candidates(terms):
 
 def search(seed, mode, budget=int(os.environ.get('BUDGET', 5000)), babble_n=int(os.environ.get('BABBLE', 2500))):
     if mode in ("ranking", "imagine"): babble_n = budget
-    recs = babble(seed, babble_n); spent = babble_n; terms = []
+    recs = babble(seed, babble_n); spent = babble_n
+    terms = [(0, 1, 2)] if FROM_SOLO else []        # start from what each worm learned ALONE: its own 3 joints interact
     p0 = policy(recs, terms)
     if mode == "halving":
         score = np.mean([drive(p0, seed, 60, 7 + k) for k in range(3)]); spent += 180
