@@ -117,6 +117,24 @@ def fit_policy(recs, N, law):
     return choose
 
 
+def collect(choose, N, seed, n, eps=0.2, rs=1):
+    """on-policy experience: act by the current plan, with eps random moves"""
+    rng = np.random.default_rng(seed * 7 + rs); w = chain(N, seed); w.rng = np.random.default_rng(seed + 1000 * rs); recs = []
+    for t in range(n):
+        k = t % MOV(N); s = tuple(w.angles)
+        a = ACTS[rng.integers(6)] if rng.random() < eps else choose(s, k)
+        p0 = w.pts.copy(); w.act(own_joints(k)[a[0]], a[1]); recs.append((k, np.array(s), ACTS.index(a), axis_disp(p0, w.pts)))
+    return recs
+
+
+def onpolicy(seed, N, per_worm, law="predict", rounds=2, frac=0.2):
+    """babble (1-frac) of the budget, then `rounds` rounds of: act with the current plan, refit on everything"""
+    total = per_worm * N; nb = int(total * (1 - frac)); recs = babble(N, seed, nb); pol = fit_policy(recs, N, law)
+    for r in range(rounds):
+        recs = recs + collect(pol, N, seed, (total - nb) // rounds, rs=r + 1); pol = fit_policy(recs, N, law)
+    return pol
+
+
 def drive(choose, N, seed, turns, rs=99):
     w = chain(N, seed); w.rng = np.random.default_rng(rs); p0 = w.pts.copy()
     for t in range(turns):
@@ -128,12 +146,14 @@ if __name__ == "__main__":
     S0 = int(os.environ.get("S0", 200))
     for N in [int(x) for x in sys.argv[1].split(",")]:
         for per_worm in [int(x) for x in sys.argv[2].split(",")]:
-            res = {"own": [], "pairlaw": [], "p0": [], "predict": [], "predict_ends": [], "predict_mid": [], "selected": []}
+            res = {"own": [], "pairlaw": [], "p0": [], "predict": [], "selected": []}
             for seed in range(S0, S0 + 8):
                 recs = babble(N, seed, per_worm * N); trial = {}
-                for law in ("own", "pairlaw", "p0", "predict", "predict_ends", "predict_mid"):
+                for law in ("own", "pairlaw", "p0", "predict"):
                     pol = fit_policy(recs, N, law)
                     res[law].append(drive(pol, N, seed, 100 * N))
                     trial[law] = np.mean([drive(pol, N, seed, 40 * N, 7 + r) for r in range(3)])   # test drives (different noise)
                 res["selected"].append(res[max(trial, key=trial.get)][-1])
+                for lw in ("own", "predict"):
+                    res.setdefault("onpol_" + lw, []).append(drive(onpolicy(seed, N, per_worm, lw), N, seed, 100 * N))
             print(f"N={N}, {per_worm}/worm: " + "  ".join(f"{k} {np.mean(v):.2f} (>own {sum(a > b for a, b in zip(v, res['own']))}/8)" for k, v in res.items()), flush=True)

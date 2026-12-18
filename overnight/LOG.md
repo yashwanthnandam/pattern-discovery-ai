@@ -923,3 +923,10 @@ Each worm learns P(neighbour rhythm at my next turn | now) from experience, and 
 | 3 | 16.58 | 12.00 (3/8) | 6.43 (0/8) | 15.15 (3/8) | 9.18 (2/8) | 16.70 (2/8) |
 - **Pairs: predicting the partner is the best law so far** (+62% over own, 8/8; better than the frozen-context rhythm law).
 - **3-chains: it fails, and the middle worm is where it breaks.** With two neighbours, its model has 125 × 625 states; the drift model is learned from exploratory babbling, so it doesn't match the neighbours' actual policies. Next idea (not run): refit the drift models on-policy (drive, refit, repeat), or have the middle worm attend to one neighbour only.
+
+## (actual ~16:15) Round 95: on-policy refit (80% babble, then 2 × 10% acting with the current plan, refit): NEGATIVE
+| N | own | own, on-policy | predict | predict, on-policy |
+|---|---|---|---|---|
+| 2 | 9.80 | 9.67 | **15.92** | 12.62 |
+| 3 | **16.58** | 10.78 | 6.43 | 10.02 |
+- Trading exploratory data for on-policy data hurts the pair result and doesn't rescue 3-chains (predict improves 6.4 → 10.0, but stays below own-only). Own-only also drops (16.6 → 10.8): the 3-chain numbers are fragile to small data changes.
