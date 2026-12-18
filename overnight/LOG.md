@@ -738,3 +738,16 @@ Test: MuJoCo, all faults (noise 0.05 segment, 10-frame average, 20% failures), *
 | **1000** | 8.30 | **10.92** | **1.32** | **9/10** |
 Gate (≥ 1.2× at 1000 and ≥ 7/10 wins): **PASS**. Novelty-seeking babbling transfers to real physics.
 Experiments stop here; writing FINAL.md.
+
+## (actual 13:45) Rounds 64–66: data-efficient laws for the linked body + the agent choosing its own law
+Factorisations of the reward law (linked worms, toy physics, curious babbling, 8 seeds; segments per 200 turns):
+| babbling | full (1,500 coefficients) | **own half + partner's boundary joint (780)** | per joint (180) | solo gaits (a) | independent (b) |
+|---|---|---|---|---|---|
+| 2k | 1.24 | **5.92** | 1.13 | ~7.9 | 2.30 |
+| 5k | 2.72 | **9.99** (beats (a) on 6/8) | 1.15 | 8.15 | 3.39 |
+| 20k | 16.02 | n/a | n/a | 7.04 | 11.02 |
+- The right *level* of simplicity matters: per-joint is too simple (it can't represent how own joints interact), full is too big for little data.
+- **Choosing the law by held-out prediction error FAILS**: it picks per-joint at 2k/5k (8/8), the law that crawls worst; at 20k it picks full. Predicting the average outcome ≠ capturing what the gait needs.
+- **Choosing by a short test drive** (60 turns of each candidate's policy on the body, +180 moves) **picks well**: boundary 8/8 at 2k, 7/8 at 5k; the chosen law crawls 5.92 / 10.19 vs best-in-hindsight 5.92 / 10.30.
+→ A useful scientist habit: judge candidate laws by what they let you *do*, not only by how well they predict.
+Caveats: the candidate factorisations were written by me (not discovered); the linked pair still isn't better per body length than one worm; toy physics.

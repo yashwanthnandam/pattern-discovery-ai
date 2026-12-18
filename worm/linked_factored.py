@@ -6,6 +6,7 @@ import os, sys, itertools
 import numpy as np
 from collections import Counter
 import linked as Lk
+FACT = os.environ.get('FACT', 'full')
 
 P = np.array(list(itertools.product(range(-2, 3), repeat=6)))           # 15625 postures
 DROP = [0, 1, 2, 4, 5, 6]                                                  # remove the rigid connector joint
@@ -19,12 +20,23 @@ def central_factored(recs):
         J, K = (Lk.A_J, Lk.B_J) if who == 0 else (Lk.B_J, Lk.A_J)
         jo = [j if j < 3 else j - 1 for j in J]; ko = [j if j < 3 else j - 1 for j in K]   # positions in the 6-tuple
         rows = [(np.array(s0)[DROP], Lk.ACTS.index(a), r) for wh, s0, a, s1, r in recs if wh == who]
-        X = np.zeros((len(rows), 2 * 125 * 6)); y = np.zeros(len(rows))
-        for i, (s, a, r) in enumerate(rows):
-            X[i, own_ix(s[jo]) * 6 + a] = 1; X[i, 750 + own_ix(s[ko]) * 6 + a] = 1; y[i] = r
+        bnd = ko[0] if who == 0 else ko[-1]                    # partner joint next to the connector
+        def feats(S, a):                                       # S: (N,6) postures -> list of (N,) feature indices
+            if FACT == "full":
+                return [own_ix(S[:, jo]) * 6 + a, 750 + own_ix(S[:, ko]) * 6 + a]
+            if FACT == "boundary":
+                return [own_ix(S[:, jo]) * 6 + a, 750 + (S[:, bnd] + 2) * 6 + a]
+            return [(k * 5 + S[:, k] + 2) * 6 + a for k in range(6)]            # perjoint
+        NF = {"full": 1500, "boundary": 780, "perjoint": 180}[FACT]
+        S = np.array([r[0] for r in rows]); acts_ = np.array([r[1] for r in rows]); y = np.array([r[2] for r in rows])
+        X = np.zeros((len(rows), NF))
+        for a in range(6):
+            m = acts_ == a
+            for f in feats(S[m], a):
+                X[np.where(m)[0], f] = 1
         coef = np.linalg.lstsq(X, y, rcond=None)[0]
         for a in range(6):
-            R[who, :, a] = coef[own_ix(P[:, jo]) * 6 + a] + coef[750 + own_ix(P[:, ko]) * 6 + a]
+            R[who, :, a] = sum(coef[f] for f in feats(P, a))
             j, sg = Lk.ACTS[a]; Q = P.copy(); Q[:, jo[j]] = np.clip(Q[:, jo[j]] + sg, -2, 2)
             nxt[who, :, a] = np.dot(Q + 2, 5 ** np.arange(5, -1, -1))
     V = np.zeros((2, len(P)))
@@ -59,6 +71,6 @@ if __name__ == "__main__":
             who = t % 2; a = pol(tuple(w.angles), who); w.act((Lk.A_J if who == 0 else Lk.B_J)[a[0]], a[1])
         res["factored central"].append(float(np.linalg.norm(w.pts.mean(0) - p0.mean(0))))
         r = orig_run(seed, budget); res["(b) independent"].append(r["b"]); res["(a) solo gaits"].append(r["a"])
-    print(f"budget {budget}, curious={Lk.CURIOUS}, {n} seeds")
+    print(f"budget {budget}, curious={Lk.CURIOUS}, factorisation={FACT}, {n} seeds")
     for k, v in res.items():
         print(f"  {k:>18}: {np.mean(v):6.2f}  {np.round(v, 1).tolist()}")
