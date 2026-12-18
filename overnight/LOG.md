@@ -1036,3 +1036,7 @@ own joints only 2.10 · hand-written 7.51 · **discovered 10.78** (beats own 8/8
 
 ## Round 110: fair baseline for the 3D wheeled worm: a travelling wave TUNED by random search at equal budget (`worm/tuned_wave.py`)
 Tuned wave (25 candidates × 200 moves = 5k): **10.62** (8.0–12.4). Learned (curriculum + wariness): 12.3–12.4. **The learner wins, but by 1.16×, not the 1.4× claimed against my hand-written wave (8.9).** Tuned waves preferred single planes (pitch 5/8, yaw 3/8), consistent with the single-skill ceiling.
+
+## (actual ~18:05) Round 111: centralised tuned-wave baseline for the joined MuJoCo pair (`worm/mj_pair_wave.py`)
+One wave over both worms' 6 joints, tuned by random search at the same 5k budget: **8.60** (seeds 600–607) and **8.93** (610–617), against discovered 12.87 / 10.78. Discovered beats the tuned central wave on 7/8 and 6/8 = **13/16** (≈1.35×). The headline survives the strongest fair baseline tried so far.
+- Visual page updated with the MuJoCo pair (seed 602: own-only 2.85 vs discovered 18.05, law o0·o1·o2 + p1); rendering checked with headless Chrome.
