@@ -1198,3 +1198,6 @@ Audit: my claim "the fall penalty isn't the cause" was wrong. The penalty (0.3�
 
 ## (actual ~03:15) Round 156: learner v4 (narrow babble, no fall penalty, disclosed stay-centred reward, 15 steer bins): 0/64; replication starts 0/32. LEARNER STOPPED
 The best seeds (910, 912, 914) move about 0.65 m and stop or slide; test-drive selection mostly picks the steering-free law. Director #6 predicted about 3/64, fail ✔ (hit rate 5/8). Conclusion: our tabular posture learner did not learn to cross the bridge in 4 versions (0/256 total). Diagnosed limits: steering must be planned across steer states (value iteration held them fixed), and falls are rare, heavy events relative to mm-scale progress.
+
+## (actual ~03:30) Round 157: fresh-pool bridge replication (new controller seeds 600–1199, 24 × 4 starts): REPLICATES
+2 stiff deck worms **18/96 (19%)** (10/24 controllers) · 1 worm **0/96** · none **0/96**. Director #6 predicted 18% / 2% / 0% ✔ (hit rate 6/9). Combined over both pools: 2 worms 37/192, 1 worm 1/192, none 0/192.

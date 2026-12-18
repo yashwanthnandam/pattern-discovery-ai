@@ -1,4 +1,4 @@
-# Final summary: 17–18 December 2026
+# Final summary: 17–19 December 2026
 
 This is written to be listened to. Every number has a matching entry in LOG.md, with the code beside it in the repository.
 
@@ -11,6 +11,8 @@ In puzzle and game benchmarks, the results were real but small, and we paused th
 In a grid-world benchmark called BabyAI, the laws it found transferred to colours and levels it had never seen, better than a decision tree or a neural network given the same inputs.
 
 The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a full physics engine with realistic faults, and it learns faster when it's curious. In the afternoon, two joined worms discovered by themselves a way of coordinating that I hadn't thought of, watching the partner's rhythm, and it beat my hand-written rule, also in the full physics engine. A worm in real 3D with gravity discovered an inchworm-style crawl by itself, and on a realistic body it learned a 3D crawl that beats a tuned wave. Overnight, fair tests confirmed the coordination result, but on standard outside benchmarks with fast, swimming bodies the learner clearly lost to a simple tuned wave.
+
+Overnight, worms needed each other for the first time: a third worm crossed a gap only over a bridge made of two others holding stiff, though our learner hasn't yet learned the crossing itself, and the joined-pair coordination now holds up even when 40% of motor commands fail.
 
 None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
 
@@ -103,6 +105,37 @@ You let the work continue overnight, so a fresh Director reviewed everything and
 
 **What this means:** the method is good at discovering laws for slow, step-by-step bodies like our worms, and it can discover coordination between two of them. It isn't yet a general learner for fast, dynamic movement. That's the biggest gap to close.
 
+## The night of 18–19 December: worms that need each other
+
+Before you slept you set one goal: a task that only two or more worms can do, ideally a bridge. Here is what happened, in order.
+
+**First, the joined-pair result got much stronger.** It used to collapse when 40% of motor commands silently failed. I found that the problem was in learning, not in moving: a law learned from cleaner practice worked fine even with heavy failures. The fix is simple and natural: the worm can see when a joint didn't actually move, so it ignores those practice moves. With that, the discovered coordination beat the tuned wave on 7 of 8 pairs at 40% failure (it used to be 1 of 8). At the normal failure rate it jumped from about 13 to about 16 segments, and beat both ignoring the partner and my hand-written rule on all 8 pairs. So the main result now passes every tough condition we tried.
+
+**Second, a pair of joined worms in 3D did not beat a tuned wave.** Their discovered coordination still doubled the distance compared with ignoring the partner, but a rhythm tuned centrally for the whole pair won clearly. The main result holds in the flat world, not yet in 3D.
+
+**Third, the bridge.** I built a world with two raised platforms and a 30 cm gap, and gave the worms sticky feet they switch on and off themselves. Plain crawling never crosses the gap, and a longer body doesn't help. Getting the physics right took many fixes:
+- The Director caught that the sticky feet were grabbing the other worm too.
+- The crossing worm couldn't climb even a 2 cm edge.
+- It caught its nose on cracks between segments.
+- It kept veering sideways off a bridge only one worm wide.
+
+**The result: a bridge made of worms works.** Two worms lie side by side across the gap, and a third crawls across on their backs. Over 96 tries from varied starting positions:
+- across two stiff worms: 20% got across;
+- across one worm: 1%;
+- with no bridge: 0%;
+- with two limp worms: 0%.
+
+A fresh replication with completely new crawling patterns gave the same picture: 19% across two worms, 0% across one, 0% with none. So crossing really needs two worms, and they must hold their bodies stiff. Surprisingly, their sticky feet didn't matter, only their stiffness.
+
+**The honest limits.**
+- I placed the bridge worms; they didn't crawl into place themselves.
+- The crossing worm used a movement pattern found by search, not one it learned.
+- My learner tried four times to learn the crossing itself, and never got across: 0 of 256 tries. It learns to crawl, but not to keep straight on a narrow beam. The Director traced this to how the learner plans: it can't represent "steer back to the centre now so I don't fall later."
+
+So the morning claim is: in simulation, one worm can cross a gap only over a bridge made of two other worms holding stiff, and our learner hasn't yet learned to do it by itself.
+
+**A note on the Director.** You asked for it to audit, predict and keep your vision in view. It caught two real flaws tonight: the sticky feet grabbing the wrong worm, and my wrong conclusion about the fall penalty. Its predictions were right about 5 times in 8.
+
 ## About using open-weight models
 
 You asked whether we could use existing open models, for example from Hugging Face. We already use open tools: the physics engine and the benchmarks. I kept the learner itself built from scratch, because a big pretrained model already knows so much from human data that we couldn't tell whether anything was discovered. Two safe uses: open vision models as the real worm's eyes, and open models as a fair comparison. I raised one option: letting a language model propose candidate laws for the worms to test. You asked why we'd need that, and the honest answer is that we don't. It would bring in human knowledge and blur what the worms discover themselves. The weakness it would patch, finding the right shape of law, has ordinary fixes within our own approach: better search, longer test drives, and curiosity aimed at the experiments that tell candidate laws apart. Decision: stay fully self-discovered.
@@ -115,6 +148,7 @@ You asked whether we could use existing open models, for example from Hugging Fa
 
 ## Recommended next steps
 
+0. **The bridge, continued (next session).** (a) Fix the learner's planning so it can steer: let it plan across its sideways-offset states instead of holding them fixed. That's the diagnosed reason it couldn't cross. (b) Let the bridge worms act: crawl into the gap themselves and stiffen when a partner needs them, rewarded only by the partner's crossing. That turns the placed bridge into real teamwork. (c) A wider gap that needs three or four bridge worms.
 1. Build one worm (about ₹3,000) and run the three bench tests.
 2. In simulation: make the learner generalise across poses AND discover the shape of its own laws, so bigger bodies and groups don't need huge amounts of practice. Give the organisms a curiosity smart enough to decide *when* joining is worth it.
 3. Continue in 3D on the realistic flat body: improve crawling from camera stickers alone, and redesign the body so it can grip and climb. Hanging, lifting, climbing and forming shapes all need this.

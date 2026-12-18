@@ -27,7 +27,7 @@ def trial(a):
     return 0
 if __name__ == "__main__":
     with Pool(8) as p:
-        sc = p.map(S.fwd, range(600)); good = [s for s, dx, dy in sorted(sc, key=lambda x: -x[1]) if dx > 0.15 and dy < 0.1][:24]
+        sc = p.map(S.fwd, range(int(os.environ.get("POOL0", 0)), int(os.environ.get("POOL0", 0)) + 600)); good = [s for s, dx, dy in sorted(sc, key=lambda x: -x[1]) if dx > 0.15 and dy < 0.1][:24]
         for cond in os.environ.get("CONDS", "2stuck none 1stuck 2limp").split():
             r = p.map(trial, [(s, si, cond) for s in good for si in range(4)])
             print(f"{cond:7s}: crossed {sum(r)}/{len(r)} = {100 * sum(r) / len(r):.0f}%   controllers with >=1 crossing: {sum(1 for i in range(len(good)) if sum(r[4 * i:4 * i + 4]))}/{len(good)}", flush=True)
