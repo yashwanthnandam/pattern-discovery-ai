@@ -10,7 +10,7 @@ In puzzle and game benchmarks, the results were real but small, and we paused th
 
 In a grid-world benchmark called BabyAI, the laws it found transferred to colours and levels it had never seen, better than a decision tree or a neural network given the same inputs.
 
-The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a real physics engine with realistic faults, and it learns faster when it's curious.
+The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a full physics engine with realistic faults, and it learns faster when it's curious.
 
 None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
 
@@ -40,14 +40,14 @@ You then asked whether we were stuck on a toy, and pushed us to recognised bench
 You asked to bring this into the physical world with ₹10,000 and a laptop. We chose a worm made of a few segments with small motors and coloured stickers, and simulated it before buying anything.
 
 What the simulated worm does by itself, with no labels, and without knowing which motor does what:
-1. **Discovers its body.** From about 100 random wriggles it finds which stickers are joined, which two are the ends, and which motor bends which joint. It got this right in 20 of 20 worms, and 6 of 6 in the real physics engine, MuJoCo.
+1. **Discovers its body.** From about 100 random wriggles it finds which stickers are joined, which two are the ends, and which motor bends which joint. It got this right in 20 of 20 worms, and 6 of 6 in the full physics engine, MuJoCo.
 2. **Invents a way to crawl.** In the physics engine, its own crawl went 10.9 body lengths in 200 moves, against 6.5 for a wave I designed by hand.
 3. **Learns to steer.** From the same practice it learns to curve left and right, and reached 21 of 24 random targets, against 2 of 24 without steering.
 4. **Survives rewiring.** Its knowledge is stored about its body, not its motors, so after the wires were swapped it recovered with 20 times less practice.
 5. **Handles real-world messiness:** a shaky camera (looking several times and averaging), motors that ignore one command in five, and a short delay.
 6. **Notices a dead motor** from its own surprise, correct in 12 of 12 tests. After a better body law, it relearned a new crawl that reached 99% of its old distance. My hand-designed crawl manages a quarter of that on the damaged body. Quick fixes without relearning recovered only 20–50%.
-7. **Tells "me", "another creature" and "a thing" apart:** about 98% of stickers labelled correctly, also in real physics with camera noise. It notices when the other creature responds to it, and can then learn to steer that other creature through its own actions.
-8. **Curiosity helps.** Here curiosity means trying the move it has tried least in its current pose, which is novelty-seeking more than deep curiosity. In the real physics engine, on 10 fresh worms, curious practice learned a better crawl than random practice on 9 of 10 worms, about 1.3 times better at 1,000 practice moves.
+7. **Tells "me", "another creature" and "a thing" apart:** about 98% of stickers labelled correctly, also in the physics engine with camera noise. It notices when the other creature responds to it, and can then learn to steer that other creature through its own actions, though only a little better than simply doing its own crawl and letting the other copy it.
+8. **Curiosity helps.** Here curiosity means trying the move it has tried least in its current pose, which is novelty-seeking more than deep curiosity. In the physics engine, on 10 fresh worms, curious practice learned a better crawl than random practice on 9 of 10 worms, about 1.3 times better at 1,000 practice moves.
 9. **Two worms joined end to end** learned to move together without any coordination rule: 57% better than each running its solo crawl, with curious practice. A "my half plus your half" way of thinking worked better still. But this is coordination without communication, not yet useful teamwork: the joined pair is no faster for its length than a single worm. It worked only with lots of practice, and only in the simpler physics.
 
 What failed with the worms: pushing a heavy block together. The contact physics was chaotic, and the two worms mostly got in each other's way.
@@ -84,7 +84,7 @@ You asked whether we could use existing open models, for example from Hugging Fa
 ## Honest place in the world
 
 - **Prior work:** a robot discovering its own body was shown by Bongard and Lipson in 2006. Recovering from damage, telling self from others, and learned snake gaits all have earlier research too. Swarms that form shapes exist, such as Kilobots and M-Blocks, but there the shapes are designed by people.
-- **What's ours:** one small learner covering all of these with readable laws; knowledge stored about the body, which makes re-wiring cheap; and the result that curiosity speeds up learning a body in real physics.
+- **What's ours:** one small learner covering all of these with readable laws; knowledge stored about the body, which makes re-wiring cheap; and the result that curiosity speeds up learning a body in a full physics engine.
 - **What's not solved:** learning big bodies from little data. With 6 joints there are about 15,000 poses, and our learner needed 20,000 practice moves. Real cooperation, and open-ended goals that the organisms choose themselves, are also unsolved.
 
 ## Recommended next steps
