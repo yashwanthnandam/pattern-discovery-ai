@@ -693,3 +693,18 @@ Set-up: toy physics, all faults (noise 0.05, 20% failures, 10-frame averaging). 
 - **Curiosity reaches random-2000 quality with about 1000 moves (~2× less experience)**, and +37–39% at 500–1000. The advantage vanishes once data is plentiful (expected).
 - It isn't "just coverage": my coverage sweep was the worst (caveat: it walks to postures open-loop, wasting moves when servos fail; a better sweep could do better).
 - Earlier runs with 8 and 24 worms gave noisier estimates (+75% and +48% at 500): per-worm variance is large, so the 48-worm figure is the one to trust.
+
+## 13:40 Rounds 59–60: two worms LINKED tail-to-head (`worm/linked.py`, toy physics, 20% failures, posture read directly)
+Each worm controls only its own 3 joints; turns alternate; joint 3 is a rigid connector. Distance in segments per 200 turns.
+| condition | 2k random | 20k random (8 seeds) | 2k curious | **20k curious (8 seeds)** |
+|---|---|---|---|---|
+| (a) solo gaits, unchanged | 7.11 | 6.91 | n/a | 7.04 |
+| (b) independent learners, own posture only | 3.05 | 7.93 | 1.87 | **11.02** (beats its (a) in 7/8) |
+| (b2) independent, also see the partner's posture | 2.69 | 2.71 | 2.44 | 2.46 |
+| (c) one central brain, 6 joints | 2.60 | 2.44 | 3.10 | 3.75 |
+| random actions | 1.96 | 2.61 | n/a | 3.10 |
+| (d) one worm alone | 15.3 | 12.6 | n/a | 12.3 |
+- With **curious shared babbling, two independent learners with no coordination rule learn a joint gait +57% over running their solo gaits** (+39% over random babbling). Director gate ((b) ≥ 1.2 × (a)): **pass at 20k curious; fail at 2k and with random babbling**.
+- Learners with the full 6-joint state (b2, c) fail: about 15,600 postures is too sparse for the tabular model even at 20k. "Central = upper bound" doesn't hold with this learner; it needs generalisation across postures (e.g. a factored/rule model), an open problem for the law learner.
+- Linking doesn't make the pair faster per body length than a single worm.
+- Not repeated in MuJoCo: 20k babbling moves on a 9-marker MuJoCo body would take about 40 min per seed.
