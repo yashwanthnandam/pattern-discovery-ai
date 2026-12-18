@@ -908,3 +908,9 @@ Two MuJoCo worms joined rigidly (9-marker chain, joint 3 held), 20% servo failur
 - **Greedy (no lookahead), VI=0:** everything gets worse: N=2 own 7.23, rhythm 1.81, p0 5.47; N=3 own 6.24, rhythm 3.08, p0 2.00. Planning ahead matters, and neighbour laws are worse without it even for pairs. This doesn't support the stale-plan hypothesis.
 - **3 worms, only the first 2 move (third is a passive tail; 7.5k babble each):** own 24.60, rhythm 22.45 (beats own **6/8** but lower mean), p0 24.57 (4/8), selected 28.05 (4/8). Mixed, but closer to the pair picture than the three-mover chain (3/8). Weak evidence that **three simultaneous learners** is the problem, rather than the extra body.
 - Next idea (not run): learn the neighbour's *policy* (what it will do next) and plan on the predicted neighbour posture, i.e. a simple theory of mind for each neighbour.
+
+## (actual ~16:00) Round 93: user's curriculum for 3-chains (`worm/chain_curr.py`, toy physics, seeds 200–207, equal budget 15k): NEGATIVE
+Stage 1: worms 0 and 1 learn as a pair (worm 2 passive). Stage 2: worm 2 joins and babbles while 0 and 1 run their policies. Laws chosen by test drive.
+- curriculum **13.70** vs all-at-once **17.41** (curriculum wins 3/8).
+- With a stage 3 where everyone refits on all the experience: 14.61 vs 17.41 (3/8).
+- Probable cause: stage-2 data for worms 0 and 1 is on-policy (not exploratory), and the pair stage learned with a still tail, so it doesn't transfer to a moving one. The curriculum idea isn't refuted, but this form doesn't work.
