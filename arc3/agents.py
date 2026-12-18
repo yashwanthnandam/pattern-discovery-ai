@@ -78,8 +78,19 @@ def actions_for(obs, fr):
     return acts
 
 
+KEY_MODE = os.environ.get("KEY_MODE", "raw")
+
+
 def key_of(fr, level):
-    return hashlib.md5(fr.tobytes() + bytes([level % 256])).hexdigest()
+    if KEY_MODE == "blocks4":
+        b = fr.reshape(16, 4, 16, 4).transpose(0, 2, 1, 3).reshape(16, 16, 16)
+        f = np.array([[np.bincount(c.ravel().clip(0, 15), minlength=16).argmax() for c in row] for row in b], np.int16)
+    elif KEY_MODE == "blocks2":
+        b = fr.reshape(32, 2, 32, 2).transpose(0, 2, 1, 3).reshape(32, 32, 4)
+        f = b.max(2).astype(np.int16)
+    else:
+        f = fr
+    return hashlib.md5(f.tobytes() + bytes([level % 256])).hexdigest()
 
 
 class RandomAgent:
@@ -210,4 +221,4 @@ if __name__ == "__main__":
         rs = [r for r in rows if r["agent"] == a]
         print(f"  TOTAL {a}: mean levels/game {np.mean([r['levels'] for r in rs]):.2f}; games with >=1 level "
               f"{sum(np.mean([r['levels'] for r in rs if r['game'] == g]) > 0 for g in games)}/{len(games)}")
-    json.dump(rows, open(os.path.join(HERE, f"results_{which}_{'-'.join(agents)}_{budget}.json"), "w"), indent=1)
+    json.dump(rows, open(os.path.join(HERE, f"results_{which}_{'-'.join(agents)}_{budget}_{KEY_MODE}.json"), "w"), indent=1)

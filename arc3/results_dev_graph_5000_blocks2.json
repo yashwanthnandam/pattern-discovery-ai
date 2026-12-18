@@ -1,0 +1,172 @@
+[
+ {
+  "agent": "graph",
+  "game": "ar25",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "ar25",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "cn04",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "cn04",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.5
+ },
+ {
+  "agent": "graph",
+  "game": "lp85",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 8,
+  "level_at": [
+   925
+  ],
+  "steps": 5000,
+  "secs": 1.9
+ },
+ {
+  "agent": "graph",
+  "game": "lp85",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 8,
+  "level_at": [
+   458
+  ],
+  "steps": 5000,
+  "secs": 1.7
+ },
+ {
+  "agent": "graph",
+  "game": "r11l",
+  "seed": 0,
+  "levels": 2,
+  "win_levels": 6,
+  "level_at": [
+   16,
+   3169
+  ],
+  "steps": 5000,
+  "secs": 12.0
+ },
+ {
+  "agent": "graph",
+  "game": "r11l",
+  "seed": 1,
+  "levels": 2,
+  "win_levels": 6,
+  "level_at": [
+   16,
+   4559
+  ],
+  "steps": 5000,
+  "secs": 11.7
+ },
+ {
+  "agent": "graph",
+  "game": "sb26",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "sb26",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.6
+ },
+ {
+  "agent": "graph",
+  "game": "sc25",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.4
+ },
+ {
+  "agent": "graph",
+  "game": "sc25",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.4
+ },
+ {
+  "agent": "graph",
+  "game": "tn36",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.1
+ },
+ {
+  "agent": "graph",
+  "game": "tn36",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "graph",
+  "game": "tr87",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.9
+ },
+ {
+  "agent": "graph",
+  "game": "tr87",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.6
+ }
+]

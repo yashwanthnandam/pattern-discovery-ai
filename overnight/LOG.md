@@ -279,3 +279,11 @@ in 6/8 games), so a hash graph almost never revisits a state and can't do system
 and several have large state spaces. These 2026 games are harder than the preview games the published 3.6% explorer was tuned on.
 Next (roadmap step 2): **discover which parts of the frame each action controls** (a learned world model over frame changes), and use it to abstract
 states (ignore clocks and decoration) so that exploration becomes systematic. This is law discovery applied to ARC-AGI-3.
+
+## 05:58 Round 13: state abstraction for exploration (`arc3/abstraction.py`, `KEY_MODE` in agents.py)
+Random play, 3000 steps per dev game: no single abstraction is best. Coarse 4×4 blocks make cn04 compact *and* deterministic (2167 → 1120 states, determinism 0.43 → 0.97),
+but they collapse tn36 to 1 state (too coarse) and reduce determinism in tr87 and sc25. There were no clock cells on any dev game.
+Graph explorer, 5000 actions × 2 seeds, levels per game (games with ≥ 1 level): raw 0.31 (2/8) · 2×2 blocks 0.38 (2/8) · **4×4 blocks 0.50 (4/8)**.
+A coarser view helps exploration somewhat, but this is still far from useful play (the best is 2/6 levels on one game).
+Next: choose the abstraction *per game* from the agent's own experience (an MDL criterion: compact + deterministic + not collapsed), and then a learned
+model of *what the agent controls*, to direct exploration toward changes it can cause.
