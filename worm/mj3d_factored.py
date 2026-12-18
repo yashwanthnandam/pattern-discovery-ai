@@ -36,6 +36,10 @@ def fit(S, Aa, y, law):
     R = np.zeros((625, 8))
     for a in range(8):
         R[:, a] = sum(coef[c] for c in feats(P, np.full(625, a), law))
+    PEN = float(os.environ.get("PEN", 0))
+    if PEN:                                            # be wary of rarely-tried (posture, move) pairs
+        cnt = np.zeros((625, 8)); np.add.at(cnt, ((S + 2) @ [125, 25, 5, 1], Aa), 1)
+        R = R - PEN / np.sqrt(cnt + 1)
     V = np.zeros(625)
     for _ in range(150):
         V2 = (R + V[NXT]).max(1); V = V2 - V2[0]

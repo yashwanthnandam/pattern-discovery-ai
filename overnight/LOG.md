@@ -975,3 +975,12 @@ full table 1.58 · **planes (up-down law + sideways law, added) 5.58** · planes
 | pitch 40%, yaw 40%, then all joints 20% | 1.82 | 1.99 | 2.54 |
 - **The curriculum works here: 2.2× the best all-at-once result and 7.8× the plain table.** It reaches single-skill level (inchworm about 12.4) but doesn't exceed the best single skill (yaw-only 13.0): it doesn't yet *combine* the skills into something new.
 - Fragile: adding a final 20% of all-joint exploration collapses it (about 2). Likely cause: the plan steers into postures with only a few noisy samples. Untested.
+
+## (actual ~16:55) Round 102: wariness of rarely-tried moves (R − 0.005/√(n+1)) fixes the 3D fragility
+| schedule | full | planes | planes+ | selected |
+|---|---|---|---|---|
+| all at once | 1.58 | 8.16 (was 5.58) | 5.56 | **9.41** (was 6.77) |
+| curriculum planes 50/50 | 12.34 | 12.34 | 12.34 | 12.34 |
+| curriculum 40/40 + 20% all joints | 9.53 | 7.84 | 10.84 | **12.44** (all 8 ≥ 12.3; was 2.54) |
+- Recipe that works in 3D: **curriculum + simple structured laws + test-drive selection + wariness of the unknown.** Each piece helps; together they're robust on 8/8.
+- Still capped at the best single skill (about 12.4–13); no combined 3D gait beyond it yet.
