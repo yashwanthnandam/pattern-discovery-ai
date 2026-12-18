@@ -1049,3 +1049,9 @@ Best "distances" (5.4) came from worms turning sideways and sliding along the ch
 
 ## (actual ~18:45) Round 114: stronger servos (kp 5): still **0 of 400** wave controllers cross the 1.2 cm step
 Climbing is dropped for this body (Director rule). Hypothesis for later hardware design: the low-friction wheels give no traction to push the body up an edge; climbing needs a body that can grip or press (e.g. a grippy front wheel or a lifting leg), not a better learner.
+
+## (actual ~18:55) Round 115: external chain task, MaMuJoCo **ManySegmentSwimmer 4x2** (`worm/chain_swim.py`): FAIL, chains parked
+4 agents × 2 joints, shared reward, decentralised tabular learners (simultaneous moves, K=5), curious babbling, 20k steps, seeds 0–3:
+own −10.4 · own + neighbour joint sign −25.0 (beats own 1/4) · **tuned central sine 62.1** · random −9.5.
+- Both learners are at or below random. With Round 108 (Swimmer-v5), this gives a consistent scope statement: **our posture-based learner works for quasi-static bodies (each move settles; our crawling worms) and fails on dynamic ones (swimmers, where momentum and phase carry over).** That's a real limitation for the mission and for any outside claim.
+- Practical note: MaMuJoCo writes and deletes a temporary XML on creation, so creating it in parallel processes collides; one env per process, staggered.
