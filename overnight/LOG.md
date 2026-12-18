@@ -1189,3 +1189,6 @@ Crossed **0/64** with the deck (no deck 0/64). Typical progress 0.6–0.7 m (it 
 
 ## (actual ~02:15) Round 154: learner v2 (wide babble, 15 steer bins, fall penalty 1.0, crooked test drives, 20k): WORSE: 0/64, mostly timid
 Most seeds learned to barely move (progress ≈0.02 m in 900 moves): with a large fall penalty, standing still is safe. Seed 912 again drifts off the side. Next: same but fall penalty back to 0.3.
+
+## (actual ~02:45) Round 155: learner v3 (as v2, fall penalty 0.3): 0/64, same as v2
+Nearly identical to v2: most seeds barely move. The posture-only law gets the same test-drive scores in v2 and v3, so the fall penalty is not the cause; the wide babbling distribution seems to degrade the posture law (v1 with narrow babbling moved about 0.6 m). Step-back: Director #6 called.
