@@ -961,3 +961,8 @@ Stable and fast (300 moves in 0.3 s). Tabular learner over its own joint angles 
 - **With up-down joints only, the worm discovered an inchworm-like gait that beats my hand-written wave**, using lifting: a lifted segment escapes the wheel drag. That's a genuinely 3D behaviour, found without instructions.
 - All-joints learning fails at 5k: the posture table is 25× bigger (the data curse). The fix to try: the factored/law-search approach from Rounds 82–89, on top of the single-plane solo laws (the curriculum idea: learn each plane, then combine).
 - Caveats: joint angles read directly (no 3D body discovery yet); deterministic physics (the 8 runs differ only in babbling order).
+
+## (actual ~16:40) Round 100: 3D all-joints, factored "planes" law (`worm/mj3d_factored.py`; wheels; 5k babble; seeds 700–707)
+full table 1.58 · **planes (up-down law + sideways law, added) 5.58** · planes + shrunk full correction 3.89 · **selected by test drive 6.77** (8 pairs: 0.8–10.6).
+- Combining the two simple single-plane laws gives 3.5× the full table, and test-drive selection lifts it to 4.3×. The same recipe as for the joined worms: simple structured laws, chosen by trying them.
+- Still below single-plane worms (12–13): exploring all four joints spreads 5k moves thin. Next idea, not run: a real curriculum, where it practises each plane alone first, then combines.

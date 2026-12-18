@@ -1,0 +1,65 @@
+"""3D wheeled worm, all 4 joints, 5k curious babbling. Reward law structures fitted (ridge) on the same experience:
+  full   : one-hot(all 4 angles) x action            (625 x 8; the failing tabular case)
+  planes : one-hot(pitch angles) x action + one-hot(yaw angles) x action   (25 x 8 each: the single-plane skills, combined)
+  planes+: planes + one-hot(all 4) x action, ridge-shrunk (a full correction on top)
+Exact transitions (commanded joint moves one step); average-reward value iteration over 625 postures. Also: law chosen by
+3 test drives of 60 moves. Distance in segments / 200 moves."""
+import os, itertools
+import numpy as np
+from collections import Counter
+from multiprocessing import Pool
+from mj3d import Worm3D
+
+P = np.array(list(itertools.product(range(-2, 3), repeat=4)))
+ix = lambda a: int(np.dot(np.asarray(a) + 2, [125, 25, 5, 1]))
+A = [(j, s) for j in range(4) for s in (-1, 1)]
+NXT = np.zeros((625, 8), int)
+for a, (j, s) in enumerate(A):
+    Q = P.copy(); Q[:, j] = np.clip(Q[:, j] + s, -2, 2); NXT[:, a] = [ix(q) for q in Q]
+
+def axis_xy(p):
+    v = (p[-1] - p[0])[:2]; return v / (np.linalg.norm(v) + 1e-9)
+
+def feats(S, a, law):
+    pit = (S[:, 0] + 2) * 5 + S[:, 2] + 2; yaw = (S[:, 1] + 2) * 5 + S[:, 3] + 2; full = (S + 2) @ [125, 25, 5, 1]
+    cols = []
+    if law in ("planes", "planes+"): cols += [pit * 8 + a, 200 + yaw * 8 + a]
+    if law == "full": cols += [full * 8 + a]
+    if law == "planes+": cols += [400 + full * 8 + a]
+    return cols
+
+def fit(S, Aa, y, law):
+    nf = 400 + 5000; X = np.zeros((len(y), nf)); r = np.arange(len(y))
+    for c in feats(S, Aa, law): X[r, c] = 1
+    used = X.any(0); Xu = X[:, used]; lam = np.where(np.arange(nf)[used] >= 400, 3.0 if law == "planes+" else 1e-3, 1e-3)
+    coef = np.zeros(nf); coef[used] = np.linalg.solve(Xu.T @ Xu + np.diag(lam), Xu.T @ y)
+    R = np.zeros((625, 8))
+    for a in range(8):
+        R[:, a] = sum(coef[c] for c in feats(P, np.full(625, a), law))
+    V = np.zeros(625)
+    for _ in range(150):
+        V2 = (R + V[NXT]).max(1); V = V2 - V2[0]
+    return (R + V[NXT]).argmax(1)
+
+def drive(pol, seed, n):
+    w = Worm3D(seed=seed, wheels=True); c0 = w.pts.mean(0)
+    for t in range(n): w.act(*A[pol[ix(w.angles)]])
+    return float(np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1)
+
+def run(seed, n=5000):
+    rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True); tried = Counter(); S, Aa, y = [], [], []
+    for t in range(n):
+        st = tuple(w.angles); c = [tried[(st, a)] for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
+        a = best[rng.integers(len(best))]; tried[(st, a)] += 1
+        p0 = w.pts; w.act(*A[a]); p1 = w.pts
+        S.append(st); Aa.append(a); y.append(float((p1.mean(0) - p0.mean(0))[:2] @ axis_xy(p0)))
+    S, Aa, y = np.array(S), np.array(Aa), np.array(y); out = {}; trial = {}
+    for law in ("full", "planes", "planes+"):
+        pol = fit(S, Aa, y, law); out[law] = drive(pol, seed + 1000, 200); trial[law] = drive(pol, seed + 3000, 60)
+    out["selected"] = out[max(trial, key=trial.get)]
+    return out
+
+if __name__ == "__main__":
+    with Pool(8) as p: res = p.map(run, range(700, 708))
+    for k in res[0]:
+        v = [r[k] for r in res]; print(f"{k:>9}: {np.mean(v):.2f}  {np.round(v, 1).tolist()}")
