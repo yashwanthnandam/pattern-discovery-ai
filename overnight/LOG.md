@@ -399,3 +399,16 @@ With the relation no longer hand-picked: below about 10k everyone is near chance
 The 80k point was stopped at the user's question: it couldn't change the conclusion (rules are already at ceiling at 40k).
 **Claim now:** with equal inputs, Occam rule selection discovers the transferable relational law sooner and more reliably than a tree, and an MLP doesn't discover it at all.
 Feedback (user): don't run points that can't change the conclusion.
+
+## 07:18 Round 25: breadth: learner trained ONCE (UnlockLocalDist, 4 colours, 40k steps), frozen, tested on 5 other standard levels
+`minigrid/breadth.py`, equal inputs (all same-kind relation bits for tree and MLP), 4 fresh seeds (31–34), exact next-step prediction [all transitions / interactions (pickup, drop, toggle)]:
+| level | rules | tree + rel | MLP + rel |
+|---|---|---|---|
+| UnlockLocalDist (training level, all colours) | **1.000 / 1.000** | 0.849 / 0.759 | 0.832 / 0.722 |
+| MiniGrid DoorKey-8x8 | **0.958 / 0.865** | 0.522 / 0.331 | 0.530 / 0.327 |
+| UnlockPickupDist (boxes) | **0.989 / 0.961** | 0.838 / 0.754 | 0.811 / 0.687 |
+| BlockedUnlockPickup (balls blocking doors) | **1.000 / 1.000** | 0.853 / 0.835 | 0.841 / 0.806 |
+| KeyCorridorS3R3 | 0.740 / 0.453 | 0.566 / 0.320 | 0.541 / 0.282 |
+| UnlockToUnlock (two doors) | **0.941 / 0.836** | 0.774 / 0.605 | 0.748 / 0.545 |
+**The rule-list beats both equal-input baselines on every level, usually by a wide margin, and is near-perfect on 4 of 6 unseen levels with no retraining.**
+Weak spot: KeyCorridor (0.74). Not yet diagnosed; likely situations never seen in training (e.g. picking up while already carrying, which the training level rarely produces).
