@@ -10,7 +10,7 @@ In puzzle and game benchmarks, the results were real but small, and we paused th
 
 In a grid-world benchmark called BabyAI, the laws it found transferred to colours and levels it had never seen, better than a decision tree or a neural network given the same inputs.
 
-The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a full physics engine with realistic faults, and it learns faster when it's curious. In the afternoon, two joined worms discovered by themselves a way of coordinating that I hadn't thought of, watching the partner's rhythm, and it beat my hand-written rule, also in the full physics engine. In the last hour, a worm in real 3D with gravity discovered an inchworm-style crawl by itself.
+The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a full physics engine with realistic faults, and it learns faster when it's curious. In the afternoon, two joined worms discovered by themselves a way of coordinating that I hadn't thought of, watching the partner's rhythm, and it beat my hand-written rule, also in the full physics engine. In the last hour, a worm in real 3D with gravity discovered an inchworm-style crawl by itself. Overnight, fair tests confirmed the coordination result, but on standard outside benchmarks with fast, swimming bodies the learner clearly lost to a simple tuned wave.
 
 None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
 
@@ -90,6 +90,18 @@ Until then everything was flat. The simple physics is 2D, and the MuJoCo worm wa
 - With passive wheels, like the hardware plan, a worm allowed only up-down bending **discovered an inchworm-like crawl by itself**, lifting parts of its body off the floor. It went 12.4 segments, against 8.9 for a wave I wrote by hand.
 - With all four joints at once, learning failed (1.6), because there are 25 times more postures to cover. **Your step-by-step idea fixed it:** practise up-down bending alone, then sideways alone, then use everything. It reached 12.4, and became reliable in all 8 runs once the worm was made wary of moves it had rarely tried.
 - Honest limit: it matches its best single skill. Even with twice the practice, it hasn't invented a combined crawl better than either skill alone.
+
+## Evening: fair tests and outside benchmarks
+
+You let the work continue overnight, so a fresh Director reviewed everything and pushed for fairer tests and for tasks built by other people.
+
+**The headline held up.** On 8 more fresh worm pairs in the full physics engine, the coordination law the worms discovered again beat ignoring the partner (8 of 8) and my hand-written law (7 of 8). That's 16 of 16 and 14 of 16 overall. The strongest fair rival was a single wave tuned centrally for the whole pair with the same practice; the worms' own discovered coordination beat it in 13 of 16 pairs, by about a third.
+
+**The 3D inchworm, judged fairly.** Against a wave tuned with the same practice instead of one I wrote by hand, the learner's lead shrank from about 40% to about 16%. A broad search over 800 wave patterns found nothing much better than 12.9, so the worm's 12.4 is close to what that body can do. And no pattern at all, even with stronger motors, could get it over the small step. Climbing needs a different body, not a better learner.
+
+**Outside benchmarks: an honest loss.** On Swimmer, a standard simulated swimming robot used across the field, my learner reached 21, against 71 for a simple sine wave tuned with the same practice. On a nine-segment swimmer shared by four agents, it did no better than random. The reason is clear and important: the learner judges the situation by posture alone. That works for our crawling worms, which settle after every move, but not for swimmers, where momentum carries over. Letting the learner choose for itself what to watch roughly doubled its Swimmer score, to 44, which is real evidence that it can discover its own state variables. But it's still half the tuned wave. Even handing it a ready-made rhythm variable didn't help, so the planner itself is the limit on fast, rhythmic tasks.
+
+**What this means:** the method is good at discovering laws for slow, step-by-step bodies like our worms, and it can discover coordination between two of them. It isn't yet a general learner for fast, dynamic movement. That's the biggest gap to close.
 
 ## About using open-weight models
 
