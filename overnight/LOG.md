@@ -1040,3 +1040,6 @@ Tuned wave (25 candidates × 200 moves = 5k): **10.62** (8.0–12.4). Learned (c
 ## (actual ~18:05) Round 111: centralised tuned-wave baseline for the joined MuJoCo pair (`worm/mj_pair_wave.py`)
 One wave over both worms' 6 joints, tuned by random search at the same 5k budget: **8.60** (seeds 600–607) and **8.93** (610–617), against discovered 12.87 / 10.78. Discovered beats the tuned central wave on 7/8 and 6/8 = **13/16** (≈1.35×). The headline survives the strongest fair baseline tried so far.
 - Visual page updated with the MuJoCo pair (seed 602: own-only 2.85 vs discovered 18.05, law o0·o1·o2 + p1); rendering checked with headless Chrome.
+
+## (actual ~18:30) Round 112: is the 3D ceiling physical? (`worm/ceiling3d.py`; the 3000-controller run timed out, so 800 random two-plane waves)
+Best both-planes wave **8.93** (n=382) · best pitch-only 11.92 (n=165) · **best yaw-only 12.87** (n=175). The learner (12.3–12.4) is at about 96% of the best wave found. **The ceiling is (approximately) physical for this body and controller family, and mixing planes hurts here.** Per the Director's rule (best ≤ 13), the skill-combination direction is closed for this body.
