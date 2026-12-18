@@ -564,3 +564,19 @@ Idea: a 3-condition law needs ≥ 7 difference-making cases to pay for itself (M
 Seeds 4, 6, 8, 2 (40 experiments): passive 0.424 → scientist 0.565 (only seed 8 fixed; seed 2 lost its earlier fix; 4 and 6 still stuck). The same-steps control: 0.424.
 **Scientist track summary:** directed experiments reliably beat equal passive experience (Rounds 40–42: +0.08 to +0.14), fixing about half the coincidence seeds. But it's not robust, and the remaining failures aren't understood.
 Stopping this track (diminishing returns).
+
+## 12:30 Rounds 43–45: a simulated WORM that discovers its own body (user's embodiment interest; a time-boxed, hardware-free first step)
+`worm/worm.py`: 2D chain of 5 coloured markers, 3 bendable joints (±2 × 25°), snake-like anisotropic friction (sideways 10× harder), translation **and rotation** solved from the friction balance.
+**Motors are wired in a hidden scrambled order and marker colours are shuffled**: the agent doesn't know which motor bends which joint, which end is the head, or that it's a chain. It observes marker positions with noise.
+- **Body plan** (`discover_body.py`; laws: invariant distances = links; markers with one link = ends; the motor → the joint whose angle changes), 20 scrambled worms:
+  20 actions: links 11/20, wiring 11/20 · 50: 19/20, 19/20 · **100 actions: 20/20 on links, ends and wiring**.
+  (A first run gave wiring 0/20 due to my bug: 4 motors for 3 joints.)
+- **Gait** (`gait.py`; learns posture × action → next posture and displacement along its own axis, then plans the best repeating cycle), 10 worms, 200 actions. The first version ignored rotation and gave 43 body lengths, discarded as a physics artefact. With rotation:
+  | | distance (body lengths) |
+  |---|---|
+  | **learned gait (2000 babbling actions)** | **13.0** |
+  | the same planner with 20× more babbling | 14.7 |
+  | hand-designed travelling wave (engineer, true wiring) | 9.6 |
+  | random wriggling | 1.4 |
+- **Rebuild** (`rebuild.py`: motors rewired after learning; 10 worms): old gait 2.4 (collapses); **rediscover the wiring (100 actions) + reuse the gait stored in body terms: 15.3**; relearn from scratch (2000 actions) 15.1. **Full recovery with 20× less experience**, because knowledge is stored about the *body*, not the motors.
+Caveats: idealised quasi-static friction physics, no inertia or servo error; positions observed directly (markers). Next if continued: two worms (discovering "the other" as an agent), and noise/servo-error robustness.
