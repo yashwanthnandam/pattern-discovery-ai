@@ -994,3 +994,12 @@ full 5.54 · planes 9.41 · planes+ 9.37 · selected 11.06 (7/8 at 12.3–12.5, 
 | 200–207 | 16.58 | 16.98 | 18.11 (4/8) |
 | 210–217 | 15.42 | 13.58 | 13.31 (1/8) |
 - No consistent gain: a small plus on one set, a loss on the other. With 40-turn test drives, the selection noise (4 worms × 3 alternatives) eats any benefit. **3-chain coordination remains unsolved today.**
+
+## (actual ~17:15) Round 105: 3D step test (`worm/step3d.py`): flat-trained gaits do NOT transfer to a step
+Trained on flat ground (wheels, 5k, planes law + wariness), tested with a low box across the path just beyond each end:
+| worm | flat | 1.2 cm step | 2.5 cm step |
+|---|---|---|---|
+| yaw only | 12.22 | 4.26 | 4.19 |
+| pitch only (inchworm) | 12.39 | **1.18** | 1.25 |
+| curriculum (planes law, no selection) | 7.84 | 1.13 | 1.13 |
+- Hypothesis "the lifting gait gets over steps" is **refuted** for flat-trained policies: the inchworm gets stuck. The yaw worm probably slides along the step. Climbing has to be learned or practised on uneven ground; transfer from flat ground doesn't come for free.

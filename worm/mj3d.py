@@ -16,8 +16,11 @@ def xml(n=5, L=0.1):
 <actuator>{acts}</actuator></mujoco>"""
 
 class Worm3D:
-    def __init__(self, n=5, seed=0, settle=0.4, wheels=False, ratio=10.0, drag=0.3):
+    def __init__(self, n=5, seed=0, settle=0.4, wheels=False, ratio=10.0, drag=0.3, step=0.0):
         x = xml(n)
+        if step:                       # a low step (box) just beyond each end of the worm, across its path
+            box = f'<geom type="box" size="0.05 1 {step/2}" pos="{{}} 0 {step/2}" friction="0.002 0.0001 0.00001"/>'
+            x = x.replace('<body name="root"', box.format(-0.08) + box.format(0.58) + '<body name="root"', 1)
         if wheels:                     # MuJoCo takes the MAX friction of the two geoms: lower both floor and body
             x = x.replace('friction="0.6 0.005 0.0001"', 'friction="0.002 0.0001 0.00001"')
             x = x.replace('<geom type="capsule"', '<geom type="capsule" friction="0.002 0.0001 0.00001"')
