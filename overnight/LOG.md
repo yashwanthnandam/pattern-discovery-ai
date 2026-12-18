@@ -580,3 +580,14 @@ Stopping this track (diminishing returns).
   | random wriggling | 1.4 |
 - **Rebuild** (`rebuild.py`: motors rewired after learning; 10 worms): old gait 2.4 (collapses); **rediscover the wiring (100 actions) + reuse the gait stored in body terms: 15.3**; relearn from scratch (2000 actions) 15.1. **Full recovery with 20× less experience**, because knowledge is stored about the *body*, not the motors.
 Caveats: idealised quasi-static friction physics, no inertia or servo error; positions observed directly (markers). Next if continued: two worms (discovering "the other" as an agent), and noise/servo-error robustness.
+
+## 12:12 Round 46: two worms: self, another agent, or an object? (`worm/others.py`)
+Scene: 11 unlabelled, colour-shuffled markers: worm A (the learner), worm B, one passive block. A babbles 400 actions. B is either independent (its own babbling) or **responsive** (repeats A's previous command a step later).
+Laws, per marker: moves at all (no → object); is its motion contingent on *my action now* (mutual information above a shuffled-null 99th percentile → me);
+on *my action one step ago* (→ an agent that responds to me); otherwise an independent agent. The others' markers are grouped into bodies by invariant distances.
+| other worm | markers labelled right | scenes fully right | other's body found as a 4-link chain (like mine) |
+|---|---|---|---|
+| independent | 0.982 | 18/20 | 19/20 |
+| responsive | 0.986 | 17/20 | 17/20 |
+**Without labels, a worm discovers the categories "me", "another agent with a body like mine", "an agent that responds to me" and "an inanimate object"** from contingency and invariance laws alone.
+Caveats: simple contingency (lag 0/1), idealised physics; no physical interaction or cooperation yet (needs contact physics).
