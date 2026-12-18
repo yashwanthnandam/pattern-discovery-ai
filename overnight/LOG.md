@@ -770,3 +770,17 @@ Exp 2 (3 linked worms) skipped: it depended on Exp 1 passing.
 A gap with no grip, 4.5 segments (> one worm's length 4). Single worm vs two joined worms, each running its solo gait, 600 turns, 8 seeds: **neither crosses (0/8 each)**; both stall near the gap edge.
 Control on flat ground: the centroid ends anywhere from −13 to +44. **The gaits don't head straight for the gap** (no steering; half go backwards), so this set-up can't tell whether joining helps.
 A proper test needs learned steering on the joined body plus a learned attach decision; it didn't fit the 30-min box. Dropped per the Director's rule.
+
+## (actual ~14:00) Rounds 70–71: gap crossing WITH steering (`worm/gap2.py`) + learning when to join (`worm/when_join.py`)
+Each worm learns alone (2000 random moves) three gaits, forward + k·turn; a body steers by the bearing of its whole axis to a target beyond the gap. Joined = two worms taking turns. 8 seeds, 800 turns:
+| gap width (worm length = 4) | single crosses | two joined cross |
+|---|---|---|
+| 0 (flat control) | 8/8 | 8/8 |
+| 1 | 7/8 | 8/8 |
+| 2 | 6/8 | 8/8 |
+| **3** | **0/8** | **8/8** |
+| 4.5 | 0/8 | 0/8 |
+→ **Joining lets the body cross gaps a single worm can't** (3 segments); there's still an upper limit (4.5). The joining itself was given (not discovered), and the physics is toy (grip 0 over the gap, no gravity or sagging).
+When to join: 30 episodes, random widths 1–3; joining costs 150 turns. A count-based learner, trying the untried option first:
+crossed 27/30 (1.62 crossings per 1000 turns) and learned to join at width 3 (5/5 late episodes), vs always-alone 13/30 (0.69) and **always-join 30/30 (1.82)**.
+Under this cost model always-join dominates, so "learning when to join" isn't a real test; the learner pays a small exploration price. A meaningful version needs a real cost to joining (e.g. the partner has its own task).
