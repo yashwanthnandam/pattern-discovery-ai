@@ -1124,3 +1124,10 @@ own 2.21 · hand 4.62 · discovered 7.26 (beats own 3/4) · **tuned central wave
 
 ## (actual ~22:00) Round 132: 40%-failure diagnosis (a): settle time ×2 (seeds 620–627, 5k): REFUTED
 own 1.34 · hand 2.44 · discovered 1.06 · tuned wave 5.08 (same as at normal settle, 5.09). Slow settling is not the cause of the collapse.
+
+## (actual ~22:30) Round 133: 40%-failure diagnosis (b): cross learning vs execution failure rate (seeds 620–627, 5k)
+| learn fail / execute fail | own | hand | discovered |
+|---|---|---|---|
+| 0.4 / 0.2 | 2.15 | 2.37 | 1.87 |
+| 0.2 / 0.4 | 2.06 | 5.55 | **10.64** |
+- **The collapse is in LEARNING, not execution**: a law learned at 20% failure executes fine at 40% (10.6, about 2× the tuned wave at 40%, 5.08). Learning from 40%-failure experience is what breaks it (both the fit and the test-drive search are polluted by no-op moves). Next: learn only from moves that visibly took (the worm can see when a joint didn't move).

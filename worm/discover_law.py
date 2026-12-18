@@ -26,7 +26,9 @@ def babble(seed, n):
         who = t % 2; J = Lk.A_J if who == 0 else Lk.B_J; s0 = tuple(w.angles)
         c = [tried[(s0, who, x)] for x in Lk.ACTS]; b = [x for x, v in zip(Lk.ACTS, c) if v == min(c)]
         a = b[rng.integers(len(b))]; tried[(s0, who, a)] += 1
-        p0 = w.pts.copy(); w.act(J[a[0]], a[1]); recs.append((who, np.array(s0)[LF.DROP], Lk.ACTS.index(a), Lk.axis_disp(p0, w.pts)))
+        p0 = w.pts.copy(); w.act(J[a[0]], a[1]); jj = w.motor_to_joint[J[a[0]]]
+        took = w.angles[jj] != s0[jj] or abs(s0[jj] + a[1]) > 2          # visible: the joint moved (or was already at its limit)
+        if took or os.environ.get("CLEAN") != "1": recs.append((who, np.array(s0)[LF.DROP], Lk.ACTS.index(a), Lk.axis_disp(p0, w.pts)))
     return recs
 
 

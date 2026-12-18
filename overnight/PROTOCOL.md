@@ -43,6 +43,14 @@ Tasks that ONE worm physically cannot do, so success requires cooperation. Order
 **Task B (stretch): button and door, division of labour.** One worm must stay on a pressure pad to keep a door open while the other goes through.
 Neither can do it alone; it needs different roles. Pass: the pair gets through on ≥6/8; one worm alone gets through on 0/8.
 
+**UPDATE ~22:50, user: "Aim for it, u plan accordingly" (re: the bridge).** The bridge is now the AIM of the night. Plan:
+1. Gap gate with the current bodies (one worm vs two joined) (≤30 min).
+2. Gripping body: give each worm sticky ends using MuJoCo's built-in *adhesion* actuators (an on/off "stick" command per end, which the learner
+   controls like a joint). Gate: a worm can stick to an edge and hold its weight across a gap (≤1 h).
+3. Bridge task: a gap one worm can't cross alone. Success = worm B gets across, which is only possible if worm A spans the gap with both ends
+   stuck while B crawls over it. Shared reward = B's progress. Baselines: B alone; both running tuned waves; partner-blind learners.
+4. Heavy box (Task A) becomes the fallback if the bridge stalls by ~04:00, so the morning still has a cooperation result.
+A fresh Director (with the new audit, prediction and vision rules) plans the details once step 1 is done.
 **Task C (user idea ~22:45: rolling and forming a bridge to cross a gap).** Planned as the next milestone, not tonight's main goal, because it needs
 a body that can attach (sticky or hooking ends) and climb onto another worm; tonight's bodies can't even climb a small step. Tonight only, if time
 allows: a cheap feasibility gate. Is there a gap that one worm falls into or can't cross but two joined worms can cross? Log yes or no and what body
