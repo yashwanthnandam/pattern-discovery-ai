@@ -261,7 +261,97 @@ class EffectAgent(GraphAgent):
         super().observe(s, a, s2, new_level)
 
 
-AGENTS = {"random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent, "effect": EffectAgent}
+class EffectMaskAgent(EffectAgent):
+    """EffectAgent + learns which screen rows change regardless of what it does (animations, countdown bars)
+    and ignores them, both for 'did my action change anything?' and for recognising states."""
+    def __init__(self, rng):
+        super().__init__(rng)
+        self.row_changes, self.steps = np.zeros(64), 0
+        self.mask = np.zeros((64, 64), bool)
+
+    def see(self, fr, fr2):
+        self.steps += 1
+        self.row_changes += (fr != fr2).any(1)
+        if self.steps in (50, 200, 800):
+            new = np.repeat((self.row_changes / self.steps > 0.85)[:, None], 64, 1)
+            if (new != self.mask).any():
+                self.mask = new
+                self.edges, self.untried, self.plan = {}, {}, []      # states are now named differently
+
+    def view(self, fr):
+        f = fr.copy()
+        f[self.mask] = -1
+        return f
+
+
+def colour_hist(fr):
+    return np.bincount(fr.ravel().clip(0, 15), minlength=16).astype(float)
+
+
+class GoalAgent(EffectMaskAgent):
+    """Infers the goal from completed levels: the overall change in colour counts from the start to the end of
+    a solved level (e.g. 'colour 9 disappears'). On later levels, when choosing which unexplored state to go to,
+    it prefers states that moved the colour counts in that direction (minus a small cost per step of distance).
+    Before any level is solved it behaves exactly like EffectMaskAgent."""
+    def __init__(self, rng):
+        super().__init__(rng)
+        self.goal = None
+        self.h = {}                     # state -> colour histogram
+        self.level_start = None
+        self.last_hist = None
+
+    def see(self, fr, fr2):
+        super().see(fr, fr2)
+        h2 = colour_hist(fr2)
+        if self.level_start is None:
+            self.level_start = colour_hist(fr)
+        self.last_hist, self.cur_hist = colour_hist(fr), h2
+
+    def score(self, s):
+        if self.goal is None or s not in self.h:
+            return 0.0
+        return float(np.dot(self.h[s] - self.level_start, self.goal))
+
+    def choose(self, obs, fr):
+        self.h.setdefault(self.cur, colour_hist(fr))
+        if self.goal is None or self.plan:
+            return super().choose(obs, fr)
+        s = self.cur
+        self._ensure(s, obs, fr)
+        if self.untried[s]:
+            return super().choose(obs, fr)
+        # BFS over the known graph; pick the frontier state with best goal score minus distance cost
+        prev, q, dist, best = {s: None}, deque([s]), {s: 0}, None
+        while q:
+            u = q.popleft()
+            if self.untried.get(u) and u != s:
+                val = self.score(u) - 0.5 * dist[u]
+                if best is None or val > best[0]:
+                    best = (val, u)
+            for a, v in self.edges.get(u, {}).items():
+                if v not in prev:
+                    prev[v] = (u, a); dist[v] = dist[u] + 1; q.append(v)
+        if best is None:
+            return super().choose(obs, fr)
+        u, path = best[1], []
+        while prev[u] is not None:
+            p, a = prev[u]; path.append(a); u = p
+        self.plan = path[::-1]
+        return self.plan.pop(0)
+
+    def observe(self, s, a, s2, new_level):
+        if new_level and self.level_start is not None and self.last_hist is not None:
+            delta = self.last_hist - self.level_start          # what this level's solution changed
+            n = np.abs(delta).sum()
+            if n > 0:
+                g = delta / n
+                self.goal = g if self.goal is None else 0.5 * (self.goal + g)
+            self.level_start, self.h = None, {}
+        super().observe(s, a, s2, new_level)
+
+
+AGENTS = {"goal": GoalAgent, "random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent, "effect": EffectAgent,
+          "effect-mask": EffectMaskAgent}
 
 
 def play(args):
@@ -272,7 +362,7 @@ def play(args):
     agent = AGENTS[agent_name](rng)
     fr = frame_of(obs)
     level = obs.levels_completed
-    keyf = lambda f, l: key_of(f, l, getattr(agent, "mode", None))
+    keyf = lambda f, l: key_of(agent.view(f) if hasattr(agent, "view") else f, l, getattr(agent, "mode", None))
     agent.cur = keyf(fr, level)
     level_at, t0 = [], time.time()
     for n in range(1, budget + 1):
@@ -284,6 +374,8 @@ def play(args):
         if obs2.state.name in ("GAME_OVER",):
             obs2 = env.reset()
         fr2 = frame_of(obs2)
+        if hasattr(agent, "see"):
+            agent.see(fr, fr2)
         new_level = obs2.levels_completed > level
         if new_level:
             level_at.append(n)

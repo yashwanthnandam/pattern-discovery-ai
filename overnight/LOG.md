@@ -308,3 +308,12 @@ Dev games, 5000 actions × **4 seeds**, levels/game (games with ≥ 1 level):
 The first variant that makes progress on most dev games. Still very far from human play (most games stop at level 0–1 of 6–8).
 Next: (a) count only *meaningful* change (mask cells and rows that change regardless of action), so effect learning works in tn36 and r11l;
 (b) infer the goal from what changed when a level was completed, and steer the next level toward it.
+
+## 06:10 Rounds 16–17: ignore background change; infer goals from solved levels
+- **effect-mask** (the agent learns which screen rows change whatever it does, and ignores them): it finds the countdown row in tn36 (the only row with > 85% change on dev),
+  but scores are **identical** (0.59, 6/8). Background change was not the bottleneck.
+- **goal** agent (after solving a level, take the overall colour-count change of that level as the goal direction; on later levels, explore toward
+  frontier states that move colour counts that way): **0.62 vs 0.59 (6/8 each), i.e. noise.** Level 2+ is rarely reached within the budget, so a goal
+  learned on level 1 seldom gets used. The real bottleneck is **solving level 1 at all**: most dev games stay at 0–1 levels.
+**Step-back:** after 6 ARC-AGI-3 rounds we are at about 0.6 levels/game against random's ~0.3. That is real but small. Generic search plus action-effect statistics is not
+"understanding" these games. Re-planning with the Director.
