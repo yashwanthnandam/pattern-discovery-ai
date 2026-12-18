@@ -824,3 +824,16 @@ Stopping this line (Director rule). From 16:30 only FINAL edits.
 
 ## (actual ~14:25) User decision: no language model
 The user asked why an LLM would be needed; on reflection it isn't. Decision: **stay fully self-discovered**. Fix law-structure search with better search, longer or repeated test drives, and curiosity that targets experiments distinguishing candidate laws.
+
+## (actual ~14:30–15:00) Rounds 77–81: quick iterations on law-structure search (`worm/discover_law.py`; fresh seeds 200–207; toy physics; curious babbling)
+Mean distance (segments / 200 turns) | partner boundary joint found:
+| variant | 5k budget | 8k | 10k |
+|---|---|---|---|
+| greedy + 1 × 60-turn test drive (Round 68) | 7.58, 5/8 | n/a | n/a |
+| greedy + 3 × 40/60-turn drives | n/a | **9.22, 6/8** | 7.76, 5/8 |
+| + pair-term steps (wider neighbourhood) | 2.71, 3/8 | 6.78, 6/8 | n/a |
+| imagined drives (cross-fitted model, no move cost) | **1.04**, 3/8 | n/a | n/a |
+| successive halving (20-turn screen, 3 × 60 for top 2) | 4.50 (7.07 with pairs), 5/8 | 4.34, 5/8 | n/a |
+| reference: hand law 8.87 · solo gaits 9.10 (5k) | | | |
+- Failure modes: (i) **plateau**: single-joint laws all crawl ~1, so greedy stops before reaching an interaction; (ii) real test drives are expensive, so wider searches run out of budget; (iii) **imagination misleads**: simple models predict great gaits that crawl ~1 (the same trap as prediction-based selection); (iv) high seed-to-seed noise: results swing with settings, so differences of ±2 aren't meaningful at 8 seeds.
+- Best variant (repeated drives, 8k) only matches solo gaits. **Law-structure discovery for the joined body remains unsolved.** No variant passes the Round 68 gate.

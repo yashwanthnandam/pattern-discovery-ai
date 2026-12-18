@@ -13,6 +13,8 @@ import linked as Lk, linked_factored as LF
 
 P6 = LF.P                                       # (15625, 6) postures, positions: A joints 0,1,2 | B joints 3,4,5
 REL = {0: [2, 1, 0, 3, 4, 5], 1: [3, 4, 5, 2, 1, 0]}   # relative label -> position, per actor
+PAIRS = bool(int(os.environ.get("PAIRS", "0")))
+DRIVE, REPS = int(os.environ.get("DRIVE", 60)), int(os.environ.get("REPS", 1))
 NAMES = ["o0", "o1", "o2", "p0", "p1", "p2"]
 
 
@@ -91,10 +93,28 @@ def ranking_score(recs, terms):
     return ok / max(tot, 1)
 
 
+def imagined(recs, terms, turns=200):
+    """cross-fitted imagined test drive: plan with a law fit on one half of the experience, score the planned drive with a law
+    fit on the other half (exact transition law: the commanded joint moves one step); both directions averaged. Costs no moves."""
+    half = len(recs) // 2; A_, B_ = recs[:half], recs[half:]; out = []
+    for tr, ev in ((A_, B_), (B_, A_)):
+        pol = policy(tr, terms); pe = [fit(ev, terms, who) for who in (0, 1)]
+        s = np.zeros(7, int); tot = 0.0
+        for t in range(turns):
+            who = t % 2; a = pol(tuple(s), who); s6 = np.array(s)[LF.DROP][None]
+            tot += pe[who](s6, Lk.ACTS.index(a))[0]
+            jpos = (Lk.A_J if who == 0 else Lk.B_J)[a[0]]; s[jpos] = np.clip(s[jpos] + a[1], -2, 2)
+        out.append(tot)
+    return float(np.mean(out))
+
+
 def candidates(terms):
     used = {j for t in terms for j in t}; out = []
     for j in range(6):
         if j not in used: out.append(terms + [(j,)])
+    if PAIRS:                                                # wider neighbourhood: a new interacting PAIR in one step
+        for j, k in itertools.combinations(range(6), 2):
+            if j not in used and k not in used: out.append(terms + [(j, k)])
     for i, t in enumerate(terms):
         if len(t) < 3:
             for j in range(6):
@@ -102,17 +122,36 @@ def candidates(terms):
     return out
 
 
-def search(seed, mode, budget=5000, babble_n=2500):
-    if mode == "ranking": babble_n = budget
+def search(seed, mode, budget=int(os.environ.get('BUDGET', 5000)), babble_n=int(os.environ.get('BABBLE', 2500))):
+    if mode in ("ranking", "imagine"): babble_n = budget
     recs = babble(seed, babble_n); spent = babble_n; terms = []
-    score = drive(policy(recs, terms), seed, 60, 7) if mode == "testdrive" else ranking_score(recs, terms)
-    spent += 60 if mode == "testdrive" else 0
+    p0 = policy(recs, terms)
+    if mode == "halving":
+        score = np.mean([drive(p0, seed, 60, 7 + k) for k in range(3)]); spent += 180
+        p0 = None
+    if p0 is None: pass
+    else: score = (np.mean([drive(p0, seed, DRIVE, 7 + k) for k in range(REPS)]) if mode == "testdrive" else
+             imagined(recs, terms) if mode == "imagine" else ranking_score(recs, terms))
+    spent += DRIVE * REPS if mode == "testdrive" else 0
     while True:
         best = None
+        if mode == "halving":                                   # cheap 20-turn screen for all, careful 3 x 60 for the top 2
+            cs = candidates(terms); scr = []
+            for c in cs:
+                if spent + 20 > budget: break
+                pc = policy(recs, c); scr.append((drive(pc, seed, 20, 3), c)); spent += 20
+            for _, c in sorted(scr, key=lambda x: -x[0])[:2]:
+                if spent + 180 > budget: break
+                pc = policy(recs, c); s_ = np.mean([drive(pc, seed, 60, 7 + k) for k in range(3)]); spent += 180
+                if best is None or s_ > best[0]: best = (s_, c)
+            if best is None or best[0] <= score: break
+            score, terms = best; continue
         for c in candidates(terms):
             if mode == "testdrive":
-                if spent + 60 > budget: break
-                s = drive(policy(recs, c), seed, 60, 7); spent += 60
+                if spent + DRIVE * REPS > budget: break
+                pc = policy(recs, c); s = np.mean([drive(pc, seed, DRIVE, 7 + k) for k in range(REPS)]); spent += DRIVE * REPS
+            elif mode == "imagine":
+                s = imagined(recs, c)
             else:
                 s = ranking_score(recs, c)
             if best is None or s > best[0]: best = (s, c)
