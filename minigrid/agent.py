@@ -109,13 +109,16 @@ def episode(env, predict, rng):
         if door and COLOR_TO_IDX[u.grid.get(*door[0]).color] in G.TEST_COLOURS:
             break
     goal = door[0]; steps = 0
-    for _ in range(4):                               # replan up to 4 times on surprise
+    for _ in range(int(os.environ.get('REPLANS', 4))):   # replan on surprise
         p = plan(snapshot(env), goal, predict)
         if not p:
             return 0, steps
         for a in p:
             expect = step_model([snapshot(env)], a, predict)[0]
-            _, r, term, trunc, _ = env.step(a); steps += 1
+            x_real = M.feat(env.unwrapped.gen_obs()["image"], env, a)
+            obs, r, term, trunc, _ = env.step(a); steps += 1
+            if hasattr(predict, "surprise") and snapshot(env) != expect and not (r > 0 or term or trunc):
+                predict.surprise(x_real, [int(v) for v in obs["image"][3, 5]] + list(M.carried(env)))
             if r > 0:
                 return 1, steps
             if term or trunc:
@@ -123,6 +126,24 @@ def episode(env, predict, rng):
             if snapshot(env) != expect:
                 break
     return 0, steps
+
+
+class Learner:
+    """Rules learner that keeps its experience and refits the targets it got wrong when surprised."""
+    def __init__(self, X, Y):
+        self.X, self.Y = X, Y; self.D = Y.shape[1]
+        self.rs = [G.fit_rules(X, Y[:, j], G.SELF_OF[j], True) for j in range(self.D)]
+        self.refits = 0
+
+    def __call__(self, Q):
+        return np.stack([G.apply_rules(self.rs[j], Q, G.SELF_OF[j]) for j in range(self.D)], 1)
+
+    def surprise(self, x, y):
+        x, y = np.array([x]), np.array([y]); wrong = np.flatnonzero(self(x)[0] != y[0])
+        reps = 3                                            # a surprise is a vivid observation: count it a few times
+        self.X = np.concatenate([self.X] + [x] * reps); self.Y = np.concatenate([self.Y] + [y] * reps)
+        for j in wrong:
+            self.rs[j] = G.fit_rules(self.X, self.Y[:, j], G.SELF_OF[j], True); self.refits += 1
 
 
 def make_predictors(seed, n):
@@ -144,6 +165,9 @@ def make_predictors(seed, n):
 def run(args):
     seed, n, levels = args
     preds = make_predictors(seed, n); res = {}
+    if os.environ.get("SURPRISE"):
+        X, Y = M.collect("BabyAI-UnlockLocalDist-v0", n, seed); tr = ~G.uses_test_colour(X)
+        preds = {"rules+surprise": Learner(X[tr], Y[tr])}
     for k, f in preds.items():
         env = gym.make("BabyAI-UnlockLocalDist-v0"); rng = np.random.default_rng(1000 + seed)
         outs = [episode(env, f, rng) for _ in range(levels)]

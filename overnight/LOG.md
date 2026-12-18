@@ -439,3 +439,9 @@ Bugs found and fixed along the way:
 Result (4 seeds × 6 levels, 40k random steps): **solves 0.67 of unseen-colour levels** (seeds 0.83, 1.00, 0.33, 0.50), **~13 steps** per solved level.
 At 20k steps: 0/6, because the relational door law wasn't found and coincidences ("carrying anything green opens doors") were. The planner then *exploits* those model errors.
 Next: (a) learn from surprises: when reality contradicts the model, add the transition and refit; (b) baselines: tree in the same planner; PPO sample counts.
+
+## 08:06 Round 29: learning from surprises: NEGATIVE (and slow)
+On a surprise the agent adds the real transition (×3) and refits only the wrong targets, keeping its experience across levels. Weakest two seeds (43, 44), 6 levels each:
+**0.42 with surprise learning vs 0.42 without** (0.50/0.33 vs 0.33/0.50), at 13 min of compute. A few surprising transitions can't outweigh the thousands of points behind a coincidental rule.
+BabyAI status: frozen learner transfers across 5 levels; a full agent solves 0.67 of unseen-colour levels. Not done: a PPO baseline (a CPU cost of 30–60+ min). Recorded as a limitation.
+Step-back review due → Director, with the question of returning to ARC-AGI-3 (the open challenge) this afternoon.
