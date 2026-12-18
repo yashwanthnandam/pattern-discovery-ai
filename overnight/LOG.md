@@ -914,3 +914,12 @@ Stage 1: worms 0 and 1 learn as a pair (worm 2 passive). Stage 2: worm 2 joins a
 - curriculum **13.70** vs all-at-once **17.41** (curriculum wins 3/8).
 - With a stage 3 where everyone refits on all the experience: 14.61 vs 17.41 (3/8).
 - Probable cause: stage-2 data for worms 0 and 1 is on-policy (not exploratory), and the pair stage learned with a still tail, so it doesn't transfer to a moving one. The curriculum idea isn't refuted, but this form doesn't work.
+
+## (actual ~16:15) Round 94: plan with a learned model of how the neighbour's rhythm drifts ("predict"), `worm/chain.py` (toy physics, seeds 200–207, 5k babble per worm)
+Each worm learns P(neighbour rhythm at my next turn | now) from experience, and value iteration runs over (own posture × neighbour rhythm).
+| N | own | rhythm (frozen ctx) | **predict** | predict, ends only | predict, middle only | selected |
+|---|---|---|---|---|---|---|
+| 2 | 9.80 | 13.91 (7/8) | **15.92 (8/8)** | n/a | n/a | 15.84 (7/8) |
+| 3 | 16.58 | 12.00 (3/8) | 6.43 (0/8) | 15.15 (3/8) | 9.18 (2/8) | 16.70 (2/8) |
+- **Pairs: predicting the partner is the best law so far** (+62% over own, 8/8; better than the frozen-context rhythm law).
+- **3-chains: it fails, and the middle worm is where it breaks.** With two neighbours, its model has 125 × 625 states; the drift model is learned from exploratory babbling, so it doesn't match the neighbours' actual policies. Next idea (not run): refit the drift models on-policy (drive, refit, repeat), or have the middle worm attend to one neighbour only.

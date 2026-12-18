@@ -60,7 +60,10 @@ def fit_policy(recs, N, law):
     for k in range(MOV(N)):
         rows = [r for r in recs if r[0] == k]
         S = np.array([r[1] for r in rows]); A = np.array([r[2] for r in rows]); y = np.array([r[3] for r in rows])
-        nbrs = (rhythm_joints(k, N) if law == "pairlaw" else
+        if law == "predict_ends": law_k = "predict" if k in (0, N - 1) else "own"
+        elif law == "predict_mid": law_k = "predict" if k not in (0, N - 1) else "own"
+        else: law_k = law
+        nbrs = (rhythm_joints(k, N) if law_k in ("pairlaw", "predict") else
                 rhythm_joints(k, N)[-1:] if law == "onenbr" else
                 boundary_joints(k, N) if law == "p0" else [])      # onenbr: only the front (else back) neighbour
         nf = 750 + 150 * len(nbrs)
@@ -76,6 +79,29 @@ def fit_policy(recs, N, law):
             Q = OWN.copy(); Q[:, j] = np.clip(Q[:, j] + sg, -2, 2); nxt[:, a] = own_ix(Q)
         ctxs = list(itertools.product(range(25), repeat=len(nbrs)))
         table = {}
+        if law_k == "predict" and nbrs:                 # neighbours' rhythm drifts between my turns: learn how, plan with it
+            Ts = []
+            for (j1, j2) in nbrs:
+                c = ((S[:, j1] + 2) * 5 + S[:, j2] + 2).astype(int); T = np.full((25, 25), 0.01) + 0.5 * np.eye(25)
+                for x, y_ in zip(c[:-1], c[1:]): T[x, y_] += 1
+                Ts.append(T / T.sum(1, keepdims=True))
+            nb = len(nbrs); shp = (125,) + (25,) * nb
+            R = np.zeros(shp + (6,))
+            for a_ in range(6):
+                r = coef[np.arange(125) * 6 + a_].reshape((125,) + (1,) * nb)
+                for i in range(nb):
+                    sh = [1] * (nb + 1); sh[i + 1] = 25
+                    r = r + coef[750 + 150 * i + np.arange(25) * 6 + a_].reshape(sh)
+                R[..., a_] = r
+            V = np.zeros(shp)
+            for _ in range(100):
+                EV = V
+                for i, T in enumerate(Ts): EV = np.moveaxis(np.tensordot(EV, T, axes=([i + 1], [1])), -1, i + 1)
+                Q = R + np.moveaxis(EV[nxt], 1, -1)     # EV[nxt]: (125,6,ctx...) -> (125,ctx...,6)
+                V2 = Q.max(-1); V = V2 - V2.flat[0]
+            best = Q.argmax(-1)
+            for ctx in ctxs: table[ctx] = best[(slice(None),) + ctx]
+            ctxs = []
         for ctx in ctxs:
             R = np.stack([coef[np.arange(125) * 6 + a] + sum(coef[750 + 150 * i + c * 6 + a] for i, c in enumerate(ctx))
                           for a in range(6)], 1)
@@ -102,10 +128,10 @@ if __name__ == "__main__":
     S0 = int(os.environ.get("S0", 200))
     for N in [int(x) for x in sys.argv[1].split(",")]:
         for per_worm in [int(x) for x in sys.argv[2].split(",")]:
-            res = {"own": [], "pairlaw": [], "p0": [], "selected": []}
+            res = {"own": [], "pairlaw": [], "p0": [], "predict": [], "predict_ends": [], "predict_mid": [], "selected": []}
             for seed in range(S0, S0 + 8):
                 recs = babble(N, seed, per_worm * N); trial = {}
-                for law in ("own", "pairlaw", "p0"):
+                for law in ("own", "pairlaw", "p0", "predict", "predict_ends", "predict_mid"):
                     pol = fit_policy(recs, N, law)
                     res[law].append(drive(pol, N, seed, 100 * N))
                     trial[law] = np.mean([drive(pol, N, seed, 40 * N, 7 + r) for r in range(3)])   # test drives (different noise)
