@@ -11,7 +11,11 @@ K = 5; BAB = int(os.environ.get("BAB", 20000)); EDGES = np.array([-0.9, -0.3, 0.
 ACTS = [np.array(a, float) for a in itertools.product((-1, 0, 1), repeat=2)]
 FEATS = {"a1": lambda o, pa: int(np.digitize(o[1], EDGES)), "a2": lambda o, pa: int(np.digitize(o[2], EDGES)),
          "v1": lambda o, pa: int(o[6] > 0), "v2": lambda o, pa: int(o[7] > 0), "w": lambda o, pa: int(o[5] > 0),
-         "vx": lambda o, pa: int(np.digitize(o[3], [0.0, 0.1])), "pa": lambda o, pa: pa}
+         "vx": lambda o, pa: int(np.digitize(o[3], [0.0, 0.1])), "pa": lambda o, pa: pa,
+         # ORACLE phase variables (hand-given, for the gate only)
+         "phAA": lambda o, pa: int((np.arctan2(o[2], o[1]) + np.pi) / (2 * np.pi) * 8) % 8,
+         "phAV": lambda o, pa: int((np.arctan2(o[6] / 3.0, o[1]) + np.pi) / (2 * np.pi) * 8) % 8}
+ORACLE = os.environ.get("ORACLE", "")
 
 def key(o, pa, fs): return tuple(FEATS[f](o, pa) for f in fs)
 
@@ -51,9 +55,12 @@ def episode(pol, seed):
 
 def run(seed):
     rng = np.random.default_rng(seed); data = babble(seed); spent = BAB
+    if ORACLE:
+        fs = ORACLE.split(","); sc = np.mean([episode(fit(data, fs, rng), 10_000 + seed * 10 + k) for k in range(3)])
+        return sc, 0.0, fs, spent
     fs = []; best = -1e9; order = []
     while True:
-        cands = [f for f in FEATS if f not in fs]; res = []
+        cands = [f for f in FEATS if f not in fs and not f.startswith("ph")]; res = []
         for f in cands:
             res.append((episode(fit(data, fs + [f], rng), 500 + seed * 50 + len(res)), f)); spent += 1000
         sc, f = max(res)
