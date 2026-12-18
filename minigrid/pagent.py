@@ -36,14 +36,22 @@ class Mind:
         self.rules, self.opaque, self.wall = rules, opaque, wall
         self.map, self.seen, self.pos, self.d, self.carry = {}, set(), (0, 0), 0, (0, 0)
         self.memory = {}                                   # episodic memory: exact (features, action) -> observed outcome
+        self.objmem = {}                                   # object-level memory for pickup/toggle outcomes
 
     def predict(self, Q):
         P = np.stack([G.apply_rules(self.rules[j], Q, G.SELF_OF[j]) for j in range(5)], 1)
-        if self.memory:
+        if self.memory or self.objmem:
             for i, q in enumerate(map(tuple, Q)):
                 if q in self.memory:
                     P[i] = self.memory[q]
+                elif q[-1] in (3, 5) and self.okey(q) in self.objmem:
+                    P[i] = self.objmem[self.okey(q)]
         return P
+
+    @staticmethod
+    def okey(q):
+        """object-level memory key: the object in front, the carried object, the action (surroundings ignored)."""
+        return (q[0], q[1], q[12], q[13], q[14])
 
     def absorb(self, V):
         f, r = DIRS[self.d], DIRS[(self.d + 1) % 4]
@@ -176,6 +184,8 @@ def episode(env, mind_args, rng, max_steps=300):
             mind.absorb(V)
             if row0 is not None:
                 mind.memory[row0] = [V[(3, 5)][0], V[(3, 5)][1], 0, mind.carry[0], mind.carry[1]]
+                if a in (3, 5):
+                    mind.objmem[Mind.okey(row0)] = mind.memory[row0]
             got = ((), mind.pos, mind.d, mind.carry)
             if (got[1], got[2], got[3]) != (expect[1], expect[2], expect[3]):
                 break

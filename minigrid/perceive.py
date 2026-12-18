@@ -23,7 +23,9 @@ def tiles(img, p):
     for y in range(H):
         for x in range(W):
             t = img[y * p:(y + 1) * p, x * p:(x + 1) * p].reshape(-1, 3).astype(int)
-            mask = (t.sum(1) > 60) & inner.ravel()
+            lum = t.sum(1)
+            # object pixels: at least half as bright as the tile's brightest pixel (colour-independent; handles anti-aliased edges)
+            mask = (lum > max(60, 0.5 * lum[inner.ravel()].max())) & inner.ravel()
             if mask.sum() == 0:
                 out[(x, y)] = ("empty", (0, 0, 0), (0, 0, 0)); continue
             vals, cnt = np.unique(t[mask], axis=0, return_counts=True)

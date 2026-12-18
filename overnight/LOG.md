@@ -514,3 +514,11 @@ Decided not to run PPO from pixels: symbolic-view PPO (which even sees the carri
 Consistent across seeds (mixed exploration gave 0.17, mostly one seed). Just above the Director's kill bar (0.40), so the track stays alive.
 For comparison: full-observation symbolic planner 0.67 (given map, door position, carried object); PPO 0.83 at 1M frames; PPO at ≤ 100k frames ~0–0.26 (train colours).
 Diagnosing the remaining failures next.
+
+## 10:50 Rounds 36–37: object-level memory; perception robustness
+- **Object-level memory** (pickup/toggle outcomes remembered by *front object + carried object*, ignoring surroundings), to stop retrying a wrong key: 4 seeds × 6 levels → **0.42 again** (0.67, 0.50, 0.33, 0.17), but fewer steps (78 vs 115). Differences of ±0.1 at 24 levels are noise.
+  A larger final evaluation (8 fresh seeds × 10 levels) is running.
+- **Perception robustness** (full frames, 150 per condition): the cell size was inferred correctly at tile sizes 6, 8, 12 and 16.
+  **Found and fixed:** at tile sizes 6, 12 and 16, purple and red keys got *different* shape classes (anti-aliased edges are dimmer for darker colours under a fixed brightness cutoff), which would have broken colour transfer.
+  Masks are now relative to the tile's brightest pixel. After the fix: **no kind split by colour at any tile size**, purity 0.998–1.000; noise ±5 is fine.
+  **Limitation:** heavy noise (±20) fragments exact-mask shape hashing into hundreds of classes. A tolerant shape matcher (nearest prototype) would be needed.
