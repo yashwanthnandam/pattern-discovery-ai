@@ -605,3 +605,10 @@ Links are now found by the largest gap in sorted distance-spreads (no fixed thre
 Why noise breaks it: the distance between markers two apart changes ≤ 10% with bending, so noise makes it look rigid. Looking several times before deciding fixes it.
 Gait fix: the transition model stores the **most common** outcome of a move, not the last one (failures had corrupted it).
 Hardware implication: the camera must track markers to about ≤ 5% of a segment after averaging (about 2–3 mm on 5 cm segments). A phone at 30 fps with bright stickers should manage this; it's the first thing to verify on the real build.
+
+## 12:35 Round 48: the worm in a real physics engine (MuJoCo 4.2, open source; `worm/mjworm.py`, `worm/mj_test.py`)
+The user approved continuing the worm simulation for the rest of the day and asked about reusable open work. Pointers: MuJoCo/PyBullet (physics), Evolution Gym / Voxcraft (soft robots), Bongard–Zykov–Lipson 2006 (self-modelling robot: prior art for body discovery), Swarm-bots (cooperative pulling).
+Model: 4 capsule segments, 3 position servos (kp 2), planar base, snake-scale anisotropic viscous drag (sideways 10×), implicitfast integrator. Inertia, servo dynamics and contacts are simulated. Two fixes: a free 3D base tipped over and went unstable → planar base; explicit integration was unstable → implicitfast.
+Same learner, unchanged, 6 scrambled worms: **body plan right 6/6 from 150 actions**. Distance in 200 actions: **learned gait 10.9**, hand-designed wave 6.5, random 0.6 (body lengths).
+→ the toy-physics results hold in a real physics engine.
+Next: a cooperation task with contact (a block with Coulomb friction too heavy for one worm).
