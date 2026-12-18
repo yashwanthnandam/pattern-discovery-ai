@@ -869,3 +869,6 @@ Distance (segments / 200 turns); test-drive moves count toward the budget.
 
 ## (actual ~15:30) User idea: hundreds or thousands of organisms → capabilities multiply
 Answered: plausible for specific tasks (bridging, carrying, spreading out to explore; cf. ant bridges and rafts) if laws stay *local* (the discovered partner-rhythm law is local). Risks: interference (Round 50), combinatorial explosion for whole-group models (Round 60), no per-body-length gain in plain locomotion. Added as next step 4 in FINAL: scaling study with N = 3, 10, 100 using local laws, measuring which abilities grow with N.
+
+## (actual ~15:35) User: train on small combinations first and build up (curriculum)
+Agreed; supported by Rounds 82–87 (the search succeeded only when it started from solo knowledge). Plan: solo → pair (done) → chain of 3 reusing the pair law per neighbour → 10 → 100. First test: a 3-chain initialised from pair laws vs from solo only, at equal budget.
