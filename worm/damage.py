@@ -136,8 +136,8 @@ def one(args):
     w = FaultyWorm(seed); drive(w, mind.choose, 50); w.kill(victim, mode)
     out["self-repair"], det = drive(w, mind.choose, 200, mind, repair=True)
     out["victim found"] = float(victim in mind.excluded)
-    mind.practice(w, 300, rng)                                  # practise 300 moves with the remaining motors
-    w2 = FaultyWorm(seed); w2.kill(victim, mode); out["self-repair + 300 practice"], _ = drive(w2, mind.choose, 200)
+    mind.practice(w, int(os.environ.get("PRACTICE", 300)), rng)                                  # practise PRACTICE moves with the remaining motors
+    out["self-repair + practice"], _ = drive(w, mind.choose, 200)     # same damaged body it practised on
     mind.plan(set())
     out["detected dead motor right"] = float(det is not None and victim in mind.excluded or det is not None)
     try:
@@ -162,6 +162,6 @@ if __name__ == "__main__":
         rows = [r for r in allrows if "intact body failed" not in r]
         print(f"   intact body discovery failed for {6 - len(rows)}/6 worms; relearn body failed {sum(r.get('relearn body failed', 0) for r in rows)}/{len(rows)}")
         print(f"== motor dies ({mode}); noise 0.05 seg, 20% servo failures, 1-step latency; 6 worms; distance in 200 actions")
-        for k in ("before damage", "old gait", "self-repair", "self-repair + 300 practice", "relearn from scratch", "hand-designed wave", "victim found"):
+        for k in ("before damage", "old gait", "self-repair", "self-repair + practice", "relearn from scratch", "hand-designed wave", "victim found"):
             v = [r[k] for r in rows]; print(f"   {k:>22}: {np.mean(v):.2f}  {np.round(v, 1).tolist()}")
         print("   detection step after damage:", [r["detect step"] for r in rows], flush=True)

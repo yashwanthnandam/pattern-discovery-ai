@@ -23,7 +23,17 @@ def discover(obs, acts, n):
     # rigid links = the pairs whose distance varies least: cut at the largest gap in the sorted spreads (no fixed threshold)
     pairs = sorted((spread[a, b], a, b) for a in range(n) for b in range(a + 1, n))
     vals = np.array([p[0] for p in pairs]); k = int(np.argmax(np.diff(np.log(vals + 1e-6)))) + 1
-    links = {(a, b) for _, a, b in pairs[:k]}
+    rigid = [(D[:, a, b].mean(), a, b) for _, a, b in pairs[:k]]
+    # neighbours = the SHORTEST rigid connections that join everything (minimum spanning tree): a frozen joint makes markers
+    # across it rigid too, but they are farther apart than true neighbours
+    parent = list(range(n)); links = set()
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    for _, a, b in sorted(rigid):
+        if root(a) != root(b):
+            parent[root(a)] = root(b); links.add((a, b))
     deg = {i: sum(i in l for l in links) for i in range(n)}
     ends = sorted(i for i in range(n) if deg[i] == 1)
     # local angle at each middle marker (between its two linked neighbours)

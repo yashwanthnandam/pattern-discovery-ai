@@ -646,3 +646,21 @@ Test, MuJoCo, 6 worms: camera noise 0.05 segment (10 frames averaged), 20% silen
 Learned gait vs sideways/forward friction ratio (MuJoCo, 4 worms): 1.5× → 0.10 · 3× → 3.81 · 5× → 6.18 · 10× → 13.44 body lengths / 200 moves.
 → **the real worm needs ≥ 5× anisotropy** → passive wheels per segment, not tape scales.
 HARDWARE.md: requirements table (friction, tracking ≤ 2.5 mm per frame with 10-frame averaging, servo time ~15 min total), parts list ≈ ₹3,000 per worm, software path, the first 3 bench tests, known limitations.
+
+## (actual clock 13:10; the earlier headers' times were estimates, slightly ahead) Round 54: fixing the frozen-joint limitation
+Body law changed: neighbours = **the shortest rigid connections that join all markers** (minimum spanning tree over rigid pairs, by mean distance), instead of "all rigid pairs".
+A frozen joint makes markers across it rigid, but they're farther apart than true neighbours.
+- Toy regression: body plan 20/20 already at 50 actions (it was 13–19/20).
+- Frozen motor (MuJoCo, all faults on, 6 worms), distance in 200 actions:
+  | | distance |
+  |---|---|
+  | before damage | 7.14 |
+  | **relearn from scratch (1500 moves)** | **7.06**: body discovery 6/6 (was 0/6) |
+  | self-repair, replan only | 1.55 |
+  | self-repair + 300 practice | 2.28 |
+  | self-repair + 1000 practice | 3.60 |
+  | hand-designed wave on the damaged body | 1.66 |
+  Bug found and fixed: practice was evaluated on a fresh body frozen at a different angle.
+- **A worm with one of its 3 joints dead can still crawl about as well as before, if it discovers a new gait.** Relearning from scratch gives 99% of pre-damage, 4× the engineer's wave on the damaged body.
+  Cheaper repairs recover 22–50%. Confound: relearning froze the joint straight; repairs froze it wherever it was (often bent).
+- Director gate (≥ 70% of pre-damage and above the hand wave): **passed by relearning** (~13 min of servo time), not by cheap repair.
