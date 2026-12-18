@@ -617,3 +617,10 @@ Next: a cooperation task with contact (a block with Coulomb friction too heavy f
 Cooperation attempt (`worm/coop.py`, a block with dry friction via frictionloss): no clean "one can't, two can" threshold. Worms interfered, and **each learned gait curves**: on hitting a wall the worm slides off sideways. The missing skill is steering.
 Steering: from the same 1500 babbling actions, also learn heading change per (posture, action); plan 3 cyclic gaits maximising forward + k·turn (k = −1, 0, +1); switch by the target's bearing.
 6 worms × 4 random targets 8 body lengths away (success = within 1.5, 400 actions): **steering 21/24** vs straight gait only 2/24.
+
+## 13:00 Round 50: cooperative block pushing: NEGATIVE (inconclusive physics)
+`worm/coop2.py`, `worm/coop_cal.py`: each worm uses its own learned steering; the pushing controller (get behind the block, aim at it) is *hand-written*.
+- Steering to the goal: worms glance off the block's corner. Aiming at the block (it's seen) fixes that for some worms.
+- **Two worms together did worse than the stronger one alone** in every setting (e.g. worms 1+3 at friction 0.1: A 0.06, B 4.58, both 2.22). They interfere (collisions, the block rotates).
+- Solo push strength is non-monotonic in friction and varies 0.08 → 8.2 body lengths between near-identical set-ups: **contact pushing in this model is chaotic**, so a "one can't, two can" threshold isn't measurable.
+Not pursued further today. What a real attempt needs: Coulomb (anchoring) ground friction instead of viscous drag, many repeats per condition, and coordination *learned* rather than a hand-written push controller. Literature (Swarm-bots) also needed physical linking between robots for reliable collective transport.

@@ -62,7 +62,9 @@ class Scene:
         for k, (w, pol, _) in enumerate(self.worms):
             if not self.active[k]:
                 continue
-            m, s = pol(self.obs(k)); j = w.motor_to_joint[m]
+            o = self.obs(k)
+            m, s = pol(o, self.d.xpos[self.blk][:2] / L) if getattr(pol, "sees_block", False) else pol(o)
+            j = w.motor_to_joint[m]
             self.angles[k][j] = np.clip(self.angles[k][j] + s, -2, 2)
         self.d.ctrl[:] = np.concatenate(self.angles) * STEP
         for _ in range(200):

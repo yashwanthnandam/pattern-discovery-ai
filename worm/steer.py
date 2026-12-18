@@ -46,7 +46,7 @@ def learn(w, n_babble, rng):
                 return A[rng.integers(len(A))]
             return max(q)[1:]
         return pol
-    return plan, pose
+    return plan, pose, (tail, head)
 
 
 def reach(w, gaits, pose, target, steps=400, steer=True):
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     res = {"steering": [], "straight only": []}
     for seed in range(6):
         rng = np.random.default_rng(seed)
-        plan, pose = learn(MjWorm(seed=seed), 1500, rng)
+        plan, pose, _ = learn(MjWorm(seed=seed), 1500, rng)
         gaits = {"straight": plan(0.0), "left": plan(+K), "right": plan(-K)}
         for trial in range(4):
             ang = np.random.default_rng(100 * seed + trial).uniform(-np.pi, np.pi)
