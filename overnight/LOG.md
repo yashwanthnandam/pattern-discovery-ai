@@ -428,3 +428,14 @@ Rules learner (20k Unlock steps + K KeyCorridor steps), 2 seeds, tested on fresh
 | 2000 | **0.995** | **0.998** |
 Never-seen door laws (ordinary doors open and close) are absorbed from **~2000 steps** of the new level; everything already known carries over unchanged.
 Next: a full planning agent on BabyAI with unseen colours vs PPO.
+
+## 07:58 Round 28: a FULL agent that plans with its learned laws (`minigrid/agent.py`)
+Task: BabyAI UnlockLocalDist levels whose locked door has a **never-seen colour** (distractor keys and balls present); success = the env's reward (door opened).
+Given: the target door (from the mission), a fully observed symbolic grid, and egocentric kinematics (turning; forward moves one cell *if* it moves).
+Learned (from random play on 4 colours): everything about objects. Breadth-first search in the learned model; replan on surprise (≤ 4 times).
+Bugs found and fixed along the way:
+(1) the planner showed the model cells *behind walls and shut doors*, which the agent can never see (they're "unseen" in real observations); now it uses exactly what the agent would observe;
+(2) the biased exploration never tried pickup or toggle on nothing, so the model believed walls could be picked up. Fixed generically: 30% uniform-random actions (`POLICY=mixed`).
+Result (4 seeds × 6 levels, 40k random steps): **solves 0.67 of unseen-colour levels** (seeds 0.83, 1.00, 0.33, 0.50), **~13 steps** per solved level.
+At 20k steps: 0/6, because the relational door law wasn't found and coincidences ("carrying anything green opens doors") were. The planner then *exploits* those model errors.
+Next: (a) learn from surprises: when reality contradicts the model, add the transition and refit; (b) baselines: tree in the same planner; PPO sample counts.

@@ -6,6 +6,8 @@ import gymnasium as gym
 import minigrid  # noqa: F401  (registers envs)
 import numpy as np
 
+import os
+MIXED = os.environ.get("POLICY", "biased") == "mixed"
 CELLS = {"front": (5, 3), "front2": (4, 3), "left": (6, 2), "right": (6, 4)}
 FEATS = [f"{c}_{k}" for c in CELLS for k in ("type", "colour", "state")] + ["carry_type", "carry_colour", "action"]
 TARGETS = ["next_front_type", "next_front_colour", "next_front_state", "next_carry_type", "next_carry_colour"]
@@ -34,7 +36,9 @@ def collect(env_id, n, seed):
     for _ in range(n):
         img = obs["image"]
         fx = img[3, 5]
-        if fx[0] == 4 and env.unwrapped.carrying is not None and rng.random() < 0.9:
+        if MIXED and rng.random() < 0.3:
+            a = int(rng.integers(6))                      # unbiased action: covers 'pickup/toggle on nothing' too
+        elif fx[0] == 4 and env.unwrapped.carrying is not None and rng.random() < 0.9:
             a = 5                                         # facing a door while carrying something: try it
         elif fx[0] in (5, 4, 7) and rng.random() < 0.5:   # key, door, box in front: try to interact
             a = int(rng.choice([3, 5]))                   # pickup or toggle
