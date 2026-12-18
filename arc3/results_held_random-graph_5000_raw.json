@@ -1,0 +1,3135 @@
+[
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.8
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.6
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.2
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.8
+ },
+ {
+  "agent": "random",
+  "game": "bp35",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.6
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   175
+  ],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   310
+  ],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   316
+  ],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   2106
+  ],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   509
+  ],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "cd82",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   3943
+  ],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.9
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.0
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.0
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.1
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.1
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.2
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.2
+ },
+ {
+  "agent": "random",
+  "game": "dc22",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.0
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   711
+  ],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 1,
+  "levels": 2,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   812,
+   2326
+  ],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   123
+  ],
+  "steps": 5000,
+  "secs": 0.9
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.6
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   255
+  ],
+  "steps": 5000,
+  "secs": 1.0
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   2518
+  ],
+  "steps": 5000,
+  "secs": 1.6
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   727
+  ],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.8
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.9
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.8
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "g50t",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.7
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "ka59",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.0
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.0
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.0
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "lf52",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   3764
+  ],
+  "steps": 5000,
+  "secs": 1.7
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   3298
+  ],
+  "steps": 5000,
+  "secs": 1.9
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.0
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   376
+  ],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   852
+  ],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "m0r0",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   3459
+  ],
+  "steps": 5000,
+  "secs": 1.8
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "re86",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "s5i5",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.6
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [
+   2218
+  ],
+  "steps": 5000,
+  "secs": 1.8
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.6
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "sk48",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   15
+  ],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   241
+  ],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   153
+  ],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   96
+  ],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   200
+  ],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   346
+  ],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   33
+  ],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "random",
+  "game": "sp80",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   64
+  ],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "su15",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.1
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "tu93",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.2
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   3586
+  ],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "vc33",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.5
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.6
+ },
+ {
+  "agent": "random",
+  "game": "wa30",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.8
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.9
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.2
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.2
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.5
+ },
+ {
+  "agent": "graph",
+  "game": "bp35",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.4
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1651
+  ],
+  "steps": 5000,
+  "secs": 8.7
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   320
+  ],
+  "steps": 5000,
+  "secs": 8.5
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   70
+  ],
+  "steps": 5000,
+  "secs": 8.1
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 3,
+  "levels": 2,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   156,
+   2048
+  ],
+  "steps": 5000,
+  "secs": 10.5
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1016
+  ],
+  "steps": 5000,
+  "secs": 8.5
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   468
+  ],
+  "steps": 5000,
+  "secs": 8.5
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1981
+  ],
+  "steps": 5000,
+  "secs": 8.6
+ },
+ {
+  "agent": "graph",
+  "game": "cd82",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1780
+  ],
+  "steps": 5000,
+  "secs": 9.0
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.6
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.9
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.4
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.5
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.6
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 11.1
+ },
+ {
+  "agent": "graph",
+  "game": "dc22",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.9
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   3639
+  ],
+  "steps": 5000,
+  "secs": 4.3
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.5
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.5
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "g50t",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.8
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.9
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.9
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.0
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.9
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.9
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.0
+ },
+ {
+  "agent": "graph",
+  "game": "ka59",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.7
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   495
+  ],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   86
+  ],
+  "steps": 5000,
+  "secs": 7.9
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   1361
+  ],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   337
+  ],
+  "steps": 5000,
+  "secs": 9.0
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   1773
+  ],
+  "steps": 5000,
+  "secs": 11.4
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   505
+  ],
+  "steps": 5000,
+  "secs": 9.3
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   490
+  ],
+  "steps": 5000,
+  "secs": 9.2
+ },
+ {
+  "agent": "graph",
+  "game": "lf52",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 10,
+  "mode": "raw",
+  "level_at": [
+   702
+  ],
+  "steps": 5000,
+  "secs": 9.7
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   2032
+  ],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   555
+  ],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.4
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.4
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.3
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.4
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.8
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.6
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   539
+  ],
+  "steps": 5000,
+  "secs": 10.4
+ },
+ {
+  "agent": "graph",
+  "game": "m0r0",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.7
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.4
+ },
+ {
+  "agent": "graph",
+  "game": "re86",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.3
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.3
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.7
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.4
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.5
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "graph",
+  "game": "s5i5",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.0
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.3
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.1
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.9
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 2.9
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.0
+ },
+ {
+  "agent": "graph",
+  "game": "sk48",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.2
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1754
+  ],
+  "steps": 5000,
+  "secs": 9.9
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   407
+  ],
+  "steps": 5000,
+  "secs": 11.8
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   1140
+  ],
+  "steps": 5000,
+  "secs": 10.5
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   682
+  ],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   429
+  ],
+  "steps": 5000,
+  "secs": 11.5
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   695
+  ],
+  "steps": 5000,
+  "secs": 11.0
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 6,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   179
+  ],
+  "steps": 5000,
+  "secs": 11.7
+ },
+ {
+  "agent": "graph",
+  "game": "sp80",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "raw",
+  "level_at": [
+   467
+  ],
+  "steps": 5000,
+  "secs": 11.4
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [
+   2389
+  ],
+  "steps": 5000,
+  "secs": 5.7
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 4,
+  "levels": 1,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [
+   4189
+  ],
+  "steps": 5000,
+  "secs": 4.1
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.5
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.6
+ },
+ {
+  "agent": "graph",
+  "game": "su15",
+  "seed": 7,
+  "levels": 1,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [
+   4586
+  ],
+  "steps": 5000,
+  "secs": 3.8
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [
+   4376
+  ],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "tu93",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 1.5
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 0,
+  "levels": 2,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   275,
+   501
+  ],
+  "steps": 5000,
+  "secs": 14.6
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   112
+  ],
+  "steps": 5000,
+  "secs": 7.8
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   124
+  ],
+  "steps": 5000,
+  "secs": 8.2
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 3,
+  "levels": 2,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   81,
+   768
+  ],
+  "steps": 5000,
+  "secs": 14.4
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 4,
+  "levels": 2,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   24,
+   1515
+  ],
+  "steps": 5000,
+  "secs": 14.3
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 5,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   181
+  ],
+  "steps": 5000,
+  "secs": 8.3
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 6,
+  "levels": 2,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   19,
+   264
+  ],
+  "steps": 5000,
+  "secs": 14.5
+ },
+ {
+  "agent": "graph",
+  "game": "vc33",
+  "seed": 7,
+  "levels": 2,
+  "win_levels": 7,
+  "mode": "raw",
+  "level_at": [
+   113,
+   2151
+  ],
+  "steps": 5000,
+  "secs": 13.8
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 4,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 5,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.8
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 6,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ },
+ {
+  "agent": "graph",
+  "game": "wa30",
+  "seed": 7,
+  "levels": 0,
+  "win_levels": 9,
+  "mode": "raw",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 0.7
+ }
+]

@@ -458,3 +458,13 @@ Worse on all 3 (the bar was +0.10 on 2 of 3), so **kill**. Why: the rule-list ne
 The approach that works on symbolic worlds (BabyAI) does not survive contact with raw pixels without a good object/percept layer. **This is the central limitation of the whole project.**
 Added `arc3/score.py`: an official-style efficiency score (per level min(1.15, human/agent actions)², from the games' `baseline_actions`). Dev: effect agent 1.02%, graph 0.35%.
 Code frozen; the **one-time held-out run** (17 HELD games × 8 seeds × 5000 actions: random, graph, effect) is running now instead of at 16:00, since no further ARC-AGI-3 development is planned.
+
+## 08:15 HELD-OUT ARC-AGI-3 result (run once; frozen code 3c4d8bd; 17 never-used public preview games × 8 seeds × 5000 actions)
+| agent | levels/game (95% CI over seeds) | games with ≥ 1 level | efficiency score (RHAE-style) |
+|---|---|---|---|
+| random | 0.21 (±0.06) | 6/17 | 0.13% |
+| graph explorer (published style) | 0.34 (±0.06) | 9/17 | 0.04% |
+| **effect agent (ours: learns what its actions do + 4×4 view)** | **0.41 (±0.03)** | 9/17 | 0.14% |
+**Honest reading:** the effect agent's gain over random *holds on unseen games* (about 2× the levels; the CIs don't overlap) and it beats the published-style explorer.
+But on the official efficiency score all three are effectively zero (0.04–0.14%; humans = 100%). The agents clear early levels only after thousands of actions, where humans need tens.
+This is not a competitive ARC-AGI-3 result (preview leaders 3.6–12.6%), and these are the public games, not the hidden test set.
