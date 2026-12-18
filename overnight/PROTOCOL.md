@@ -1,4 +1,4 @@
-# Autonomous research loop (17 Dec 2026, 21:30 → 18 Dec 18:00 IST; the user extended it at 05:20)
+# Autonomous research loop (17 Dec 2026, 21:30 → 19 Dec 08:00 IST; the user extended it at 05:20 and again at 17:30 on 18 Dec)
 
 The user asked for an agent that steers the research the way they did ("continue", "explain it",
 "is that fair?", "make it quicker") while they sleep.
@@ -44,4 +44,4 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
 - No spending money (no Hetzner, no cloud), no new repos or accounts, no posting anywhere except this repo.
 - Never touch credentials. Never commit or push from the other laptop.
 - At 08:00 IST write MORNING.md (a checkpoint summary meant to be listened to) and keep going.
-- Stop at 18:00 IST on 18 Dec. Then write FINAL.md: a plain-language summary of everything, meant to be listened to.
+- Stop at 08:00 IST on 19 Dec. Then write FINAL.md: a plain-language summary of everything, meant to be listened to.

@@ -1011,3 +1011,5 @@ Trained with the step present: yaw 2.59 / pitch 1.42 / curriculum 2.59 on the 1.
 ## (actual ~17:25) Round 107: step test with contact-based wheel grip (flaw fixed), practising on the 1.2 cm step
 yaw 3.08 / 3.30 · pitch 1.2 cm 3.34 / 2.5 cm 1.20 · curriculum 2.44 / 1.18 (flat: 12.3 / 12.3 / 9.2). With the flaw fixed, **the worms still don't get over the step**: climbing isn't discovered with this learner and 5k moves. Likely needs reward for height or progress across the obstacle, more practice near the step, or a body that can press down (the low-friction wheels give no traction to push up).
 - Check: with the contact-based wheels, flat-ground learning gives the same numbers (yaw 12.34, pitch 12.34), so the 3D gait results of Rounds 98–103 stand.
+
+## (actual 17:30, 18 Dec) User extended the loop: "take time till tomorrow morning". New end: 08:00 IST, 19 Dec.
