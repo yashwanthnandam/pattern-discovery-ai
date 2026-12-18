@@ -327,3 +327,17 @@ Next: (a) count only *meaningful* change (mask cells and rows that change regard
 **ARC-AGI-3 status:** best is the effect agent at 0.59 levels/game vs random ~0.3, on dev only (no held-out run: nothing is worth claiming yet).
 Per the Director's plan: **pivot to consolidation**, i.e. port the Round 9 generalisation test (Occam rule-list vs decision tree vs MLP on unseen object combinations)
 and concept invention to **MiniGrid**, a recognised benchmark.
+
+## 06:14 Round 19: consolidation on a recognised benchmark, BabyAI (MiniGrid) `UnlockLocalDist`: do learned laws transfer to UNSEEN COLOURS?
+Setup (`minigrid/generalize.py`): symbolic observations (front, front2, left and right cells, carried object, action) → next front cell and next carried object, from a biased-random policy.
+**Train only on transitions with red/green/blue/purple objects; test on transitions involving yellow/grey** (never seen). 20k steps each, 5 seeds total.
+| learner | seen colours | **UNSEEN colours** | unlock attempt, unseen colours (~30/seed) |
+|---|---|---|---|
+| Occam rule-list | 0.980 | **0.955** | 0.67–0.75 |
+| ID3 decision tree | 0.995 | 0.37–0.39 | 0.00–0.06 |
+| MLP (128 hidden) | 0.986 | 0.28 | 0.00–0.02 |
+| 1-nearest-neighbour | 0.94 | 0.25–0.26 | 0.02 |
+**The Round 9 finding reproduces on a standard benchmark and gets sharper.** All learners fit seen colours (~98–99%), but only the Occam rule-list carries its laws to new colours,
+because its rules say "the carried object stays the carried object" and "the cell copies itself" rather than memorising colour values. Tree, MLP and 1-NN collapse (25–39%).
+Remaining gap: **unlocking with an unseen-colour key** (0.67–0.75). Relational conditions ("key colour = door colour") were available but rarely chosen: the greedy learner covers the ~10 training unlocks with colour-specific rules first.
+Next: choose rules by total description length (one relational rule beats four colour-specific ones), so "same colour opens" is discovered; then test it.
