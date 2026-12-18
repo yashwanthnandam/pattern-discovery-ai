@@ -930,3 +930,8 @@ Each worm learns P(neighbour rhythm at my next turn | now) from experience, and 
 | 2 | 9.80 | 9.67 | **15.92** | 12.62 |
 | 3 | **16.58** | 10.78 | 6.43 | 10.02 |
 - Trading exploratory data for on-policy data hurts the pair result and doesn't rescue 3-chains (predict improves 6.4 → 10.0, but stays below own-only). Own-only also drops (16.6 → 10.8): the 3-chain numbers are fragile to small data changes.
+
+## (actual ~16:20) Round 96: replication of Round 94 on seeds 210–217 (pairs, 5k per worm): "predict" does NOT replicate
+own 10.50 · rhythm 8.18 (3/8) · p0 10.09 (3/8) · predict 11.07 (4/8) · **selected by test drive 14.47 (6/8)** · own on-policy 12.32 · predict on-policy 14.90 (7/8).
+- Which fixed law wins changes from one seed set to the next; at 8 pairs, noise dominates differences between fixed laws.
+- **What does replicate across sets is choosing the law by test drive**, here and in Rounds 84–87 (the search from solo knowledge, which is test-drive based). Retract "predict is the best law so far" (Round 94).
