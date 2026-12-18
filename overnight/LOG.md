@@ -1208,3 +1208,10 @@ Write-ups were done by 03:30, leaving 3 h before the freeze, so I'm trying the t
 ## (actual ~04:05) Round 158: learner v5 (joint steer × posture planning): 0/64; replication starts 0/32. LEARNER STOPPED (5 versions, 0/320)
 Failure mode unchanged: the learned crawl has a built-in turning bias; runs drift 0.4–0.65 m sideways (seeds 910 and 914 always to +y) and fall at head x ≈ 0.22–0.26. Planning over steer states didn't let the steering terms cancel the bias. My prediction (1/8 seeds cross at least once) ✘. Next idea for a future session: learn the steering *correction* as its own law on yaw targets (what the searched controllers have), rather than per-posture moves.
 Now (last experiment before the freeze): **does crossing improve with MORE deck worms?** 3 and 4 stiff worms side by side.
+
+## (actual ~04:30) Round 159: MORE WORMS, MORE CAPABILITY: crossing rate vs number of deck worms (fresh controller pool, 24 × 4 starts)
+| deck worms side by side | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| crossed | 0/96 | 0/96 | 18/96 (19%) | **46/96 (48%)** | 42/96 (44%) |
+| controllers with ≥1 crossing | 0/24 | 0/24 | 10/24 | 17/24 | 16/24 |
+- Capability rises steeply with helpers (0 → 19% → 48%) and saturates at 3 (a 48 cm deck covers the crawler's side-to-side wobble; the remaining failures are elsewhere). First direct evidence in this project for the user's intuition that more organisms multiply what's possible, with an honest ceiling.

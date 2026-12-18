@@ -12,7 +12,7 @@ In a grid-world benchmark called BabyAI, the laws it found transferred to colour
 
 The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a full physics engine with realistic faults, and it learns faster when it's curious. In the afternoon, two joined worms discovered by themselves a way of coordinating that I hadn't thought of, watching the partner's rhythm, and it beat my hand-written rule, also in the full physics engine. A worm in real 3D with gravity discovered an inchworm-style crawl by itself, and on a realistic body it learned a 3D crawl that beats a tuned wave. Overnight, fair tests confirmed the coordination result, but on standard outside benchmarks with fast, swimming bodies the learner clearly lost to a simple tuned wave.
 
-Overnight, worms needed each other for the first time: a third worm crossed a gap only over a bridge made of two others holding stiff, though our learner hasn't yet learned the crossing itself, and the joined-pair coordination now holds up even when 40% of motor commands fail.
+Overnight, worms needed each other for the first time: a third worm crossed a gap only over a bridge made of two others holding stiff, with more worms helping more (19% across two, 48% across three), though our learner hasn't yet learned the crossing itself, and the joined-pair coordination now holds up even when 40% of motor commands fail.
 
 None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
 
@@ -125,12 +125,14 @@ Before you slept you set one goal: a task that only two or more worms can do, id
 - with no bridge: 0%;
 - with two limp worms: 0%.
 
-A fresh replication with completely new crawling patterns gave the same picture: 19% across two worms, 0% across one, 0% with none. So crossing really needs two worms, and they must hold their bodies stiff. Surprisingly, their sticky feet didn't matter, only their stiffness.
+A fresh replication with completely new crawling patterns gave the same picture: 19% across two worms, 0% across one, 0% with none. So crossing really needs two worms, and they must hold their bodies stiff.
+
+**More worms, more capability.** In the last experiment of the night, I widened the bridge. With 0 or 1 worm, nobody crossed; with 2, 19% crossed; with 3, 48%; with 4, 44%. So capability climbs steeply as helpers join, then levels off once the bridge is wide enough for the crawler's side-to-side wobble. That's the first direct evidence for your intuition that more organisms multiply what's possible, with an honest ceiling. Surprisingly, their sticky feet didn't matter, only their stiffness.
 
 **The honest limits.**
 - I placed the bridge worms; they didn't crawl into place themselves.
 - The crossing worm used a movement pattern found by search, not one it learned.
-- My learner tried four times to learn the crossing itself, and never got across: 0 of 256 tries. It learns to crawl, but not to keep straight on a narrow beam. The Director traced this to how the learner plans: it can't represent "steer back to the centre now so I don't fall later."
+- My learner tried five times to learn the crossing itself, and never got across: 0 of 320 tries. It learns to crawl, but not to keep straight on a narrow beam. The Director traced this to how the learner plans: it can't represent "steer back to the centre now so I don't fall later."
 
 So the morning claim is: in simulation, one worm can cross a gap only over a bridge made of two other worms holding stiff, and our learner hasn't yet learned to do it by itself.
 

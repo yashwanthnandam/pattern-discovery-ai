@@ -16,12 +16,14 @@ Over two separate test runs, each with 96 tries from varied starting positions:
 
 So the crossing really needs two worms, and they have to hold firm. Their sticky feet turned out not to matter; their stiffness did.
 
+**More worms help more.** With three worms in the bridge, 48% got across, almost one in two. With four it was 44%, so it levels off once the bridge is wide enough. That's the first real evidence for your idea that more organisms multiply what's possible.
+
 You can watch it on your visual page. It's the last section, "A bridge made of worms", and the link is in the chat.
 
 ## What's honestly not done yet
 
 1. **I placed the bridge worms myself.** They didn't crawl into the gap on their own.
-2. **The crossing worm's movement was found by search, not learned.** My learner tried four versions overnight, and never got across: 0 of 256 tries. It learns to crawl, but it can't learn to keep straight on a narrow bridge. The Director found why: the way it plans can't represent "steer back to the middle now, so I don't fall later." That's the first thing to fix next.
+2. **The crossing worm's movement was found by search, not learned.** My learner tried five versions overnight, and never got across: 0 of 320 tries. It learns to crawl, but it can't learn to keep straight on a narrow bridge. The Director found why: the way it plans can't represent "steer back to the middle now, so I don't fall later." That's the first thing to fix next.
 
 ## Other results from the night
 
