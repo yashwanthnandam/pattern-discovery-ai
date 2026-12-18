@@ -97,6 +97,6 @@ def run(seed, n=int(os.environ.get("NB", 5000))):
     return out
 
 if __name__ == "__main__":
-    with Pool(8) as p: res = p.map(run, range(700, 708))
+    with Pool(8) as p: res = p.map(run, range(int(os.environ.get("S0", 700)), int(os.environ.get("S0", 700)) + 8))
     for k in res[0]:
         v = [r[k] for r in res]; print(f"{k:>9}: {np.mean(v):.2f}  {np.round(v, 1).tolist()}")

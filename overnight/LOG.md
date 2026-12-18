@@ -1105,3 +1105,8 @@ Tuned wave (equal budget) on the flat body: **9.04** (all 8 picked sideways bend
 
 ## (actual ~20:40) Director step back #3
 Keep: the MuJoCo pair headline; flat-body 3D. Drop: Swimmer/phase, 3D curriculum, capsule body, planner fixes for 40% failure (unless step 5 points to one). Seeds change babbling tie-breaks only (evaluation is deterministic), so add random start heading and posture. Plan: (1) replicate flat 3D with random starts, seeds 710–717 (pass ≥6/8 vs tuned wave, ≥1.15×); (2) hold-until-reached retry primitive to close the marker gap (pass ≥90% of direct); (3) build gate for a 3D flat pair; (4) 3D pair headline (seeds 720–727; discovered ≥ own on 6/8, mean ≥ wave); (5) 40%-failure diagnosis: settle ×2, retry primitive; (6) "helping" test: a dead worm carried by its partner; partner law ≥1.3× own on 6/8; (7) 06:30 freeze; MORNING/FINAL by 08:00.
+
+## (actual ~21:10) Round 128: flat-body 3D replication with random start heading + posture (seeds 710–717): PASS
+Learner (all at once, wariness, test-drive selection, direct angles): **10.81** [13.5, 12.9, 7.9, 13.1, 11.9, 11.6, 3.9, 11.7].
+- The first tuned-wave run gave 3.24, but diagnosis showed a baseline flaw: the best waves move only the yaw joints, so a worm that *starts* with bent pitch joints stays arched forever (random heading alone: 9.2–9.4; random posture: 0.2–6.7). Fixed fairly: the wave first straightens every joint (moves counted). **Tuned wave: 8.12** [11.6, 6.7, 9.5, 7.0, 7.5, 4.3, 7.0, 11.4].
+- **Learner beats the wave 6/8, 1.33×** (pass bar ≥6/8, ≥1.15×). The posture-feedback learner also copes with odd starting postures by itself.

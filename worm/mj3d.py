@@ -32,6 +32,12 @@ class Worm3D:
         self.wheels, self.ratio, self.drag = wheels, ratio, drag
         self.seg = [self.m.body(f"s{i}").id if i else self.m.body("root").id for i in range(n)]
         self.angles = np.zeros(n - 1, int); self.steps = int(settle / self.m.opt.timestep); self.rng = np.random.default_rng(seed)
+        import os
+        if os.environ.get("RANDSTART") == "1":       # random heading and starting posture (seeded)
+            r = np.random.default_rng(seed + 12345); yaw = r.uniform(0, 2 * np.pi)
+            pos_ = r.integers(-2, 3, n - 1)
+            if os.environ.get("RS_PART", "both") in ("both", "yaw"): self.d.qpos[3:7] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+            if os.environ.get("RS_PART", "both") in ("both", "pose"): self.angles = pos_
         self._run()
     def _run(self):
         self.d.ctrl[:] = np.radians(25) * self.angles

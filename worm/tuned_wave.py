@@ -12,7 +12,10 @@ SETS = {"pitch": (0, 2), "yaw": (1, 3), "all": (0, 1, 2, 3)}
 
 def drive(params, seed, n=200):
     A, P, phi, js = params; w = Worm3D(seed=seed, wheels=True); c0 = w.pts.mean(0); k = 0; c = 0
-    for t in range(n):
+    t0 = 0
+    for j in range(4):                              # fair baseline: first straighten every joint (moves counted)
+        while w.angles[j] != 0 and t0 < n: w.act(j, -int(np.sign(w.angles[j]))); t0 += 1
+    for t in range(t0, n):
         j = js[k % len(js)]; tgt = int(round(A * np.sin(2 * np.pi * c / P + j * phi)))
         d = int(np.sign(tgt - w.angles[j]))
         if d == 0:                                  # already there: advance the cycle, take the next joint
@@ -32,7 +35,7 @@ def run(seed, budget=int(os.environ.get("BUDGET", 5000))):
     return drive(best[1], seed + 1000), best[1]
 
 if __name__ == "__main__":
-    with Pool(8) as p: out = p.map(run, range(700, 708))
+    with Pool(8) as p: out = p.map(run, range(int(os.environ.get("S0", 700)), int(os.environ.get("S0", 700)) + 8))
     v = [o[0] for o in out]
     print(f"tuned wave (equal budget): {np.mean(v):.2f}  per worm {np.round(v, 1).tolist()}")
     print("best params:", [(o[1][0], o[1][1], round(o[1][2], 2), o[1][3]) for o in out])
