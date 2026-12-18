@@ -1113,3 +1113,7 @@ Learner (all at once, wariness, test-drive selection, direct angles): **10.81** 
 
 ## (actual ~21:00) Round 129: closing the marker-posture gap with hold-until-seen (Director step 2): NOT closed
 Flat body, random starts, seeds 710–717, marker posture + learned transitions: without hold **4.61** · with hold (wait up to 2 extra settle periods while the seen posture hasn't changed; waits count as moves) **5.79**. Direct-angle reading: 10.81. **54% of direct (bar 90%): limitation recorded.** Still bimodal across worms: some read-and-plan loops get stuck.
+
+## (actual ~21:25) Round 130: 3D headline screen: two flat wheeled worms joined (`worm/mj3d_pair.py`, 10k budget, random starts, seeds 720–723)
+own 4.68 · hand (+p0) 3.90 · **discovered 9.86** (beats own 3/4; terms found: o3·p1, o2·p0, o3·p0, p0·p2, i.e. own-joint × partner-joint interactions) · **tuned central wave 13.49** (beats discovered 4/4).
+- The partner-law gain over own-only reproduces in 3D (2.1×), but **a centrally tuned wave wins** (bar: discovered ≥ wave): FAIL at 10k. The joint posture space is 5^8 = 390k; next, both at 20k.
