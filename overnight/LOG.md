@@ -808,3 +808,16 @@ Two MuJoCo worms (body, gaits and steering each learned alone, hidden wiring) in
 - In real physics, **two worms that attach when they touch cross a gap neither crosses alone** (7/8 vs 0/8). Attaching is tried because it's novel, not because it's known to help.
 - The stricter "attach only when stuck" rule still fails (2/8): being stuck and touching rarely coincide. A richer curiosity (e.g. remembering that an untried option exists and seeking contact) would be needed.
 - Caveats: the attach action and its condition were designed; the gap is modelled as lost grip (no gravity); the joined body steers by its whole axis (designed).
+
+## (actual ~14:35) Rounds 75–76: Director step-back 5 + GOAL-DIRECTED curiosity for attaching (`worm/mj_attach.py`, MuJoCo): FAIL, plus a non-replication
+Director: Round 74's 7/8 had 4/7 attachments before the gap ("always join" by another name); the "joined from move 0" control was missing; the body-length confound still applies; say "full physics engine"; collisions were a post-hoc change. FINAL corrected.
+Goal-directed arm: remember the situation in which `attach` was first offered (untried; the logged head–tail offset); when stuck, the back worm steers to restore it, then attaches. **Fresh seeds 500–507**, 3-segment gap, 600 moves:
+| arm | crossed | attach moves |
+|---|---|---|
+| never | 0/8 | n/a |
+| **joined from move 0** | **8/8** | all 0 |
+| novelty (attach at first touch) | **3/8** (did not replicate Round 74's 7/8) | [46, none, 37, none, none, 66, 0, none] |
+| goal-directed (only after stuck) | **1/8** | stuck detected in 4/8; attached 2/8 |
+- **Joining itself solves the gap** (8/8 vs 0/8). Every curiosity rule tried for *deciding* to join failed (surprise 2/8, goal-directed 1/8), and novelty's 7/8 was seed-specific (3/8 on fresh seeds).
+- Why goal-directed failed: in 4/8 runs the stuck state wasn't detected with an offer remembered; when it was, the back worm reached the tail and attached in 2 of 4.
+Stopping this line (Director rule). From 16:30 only FINAL edits.

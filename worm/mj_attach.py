@@ -99,27 +99,40 @@ def run(args):
     A, B = learned(seed), learned(seed + 1000)
     sc = Convoy([(A[0], A[1]), (B[0], B[1])])
     target = np.array([G1 / L + 30, 0.0]); hist = []; attached = None
+    offered = None; goal_mode = False; stuck_at = None
+    if policy == "start":
+        sc.attach(); attached = 0
     for t in range(moves):
         cmds = []
         for k, (w, hp, g, pose) in enumerate((A, B)):
             o = sc.obs(k); c, h = pose(o)
+            tgt = target
+            if goal_mode and attached is None and k == 1:
+                # return to the remembered situation where an untried action (attach) was available:
+                # back worm's head near the front worm's tail, at the logged offset
+                tgt = sc.d.site_xpos[sc.tail][:2] / L + offered
             if attached is not None:                    # steer by the whole joined body: from B's centroid to A's centroid
                 ax = sc.pts(0).mean(0) - sc.pts(1).mean(0); h = np.arctan2(ax[1], ax[0]); c = (sc.pts(0).mean(0) + sc.pts(1).mean(0)) / 2 / L
-            d = target - c; b = np.angle(np.exp(1j * (np.arctan2(d[1], d[0]) - h)))
+            d = tgt - c; b = np.angle(np.exp(1j * (np.arctan2(d[1], d[0]) - h)))
             cmds.append(g["straight" if abs(b) < 0.4 else ("left" if b > 0 else "right")](o))
         sc.step(cmds)
         hist.append(sc.pts(0).mean(0)[0] / L)
         stuck = len(hist) > 60 and hist[-1] - hist[-61] < 0.3
-        if attached is None and sc.contact_dist() < 0.6 and (policy == "novelty" or (policy == "surprise" and stuck)):
+        possible = sc.contact_dist() < 0.6
+        if possible and offered is None:              # remember the situation in which 'attach' was first offered (untried)
+            offered = (sc.d.site_xpos[sc.head][:2] - sc.d.site_xpos[sc.tail][:2]) / L
+        if policy == "goal" and stuck and offered is not None and stuck_at is None:
+            goal_mode, stuck_at = True, t
+        if attached is None and possible and (policy == "novelty" or (policy == "surprise" and stuck) or (policy == "goal" and goal_mode)):
             sc.attach(); attached = t
-    return seed, policy, bool(hist[-1] > G1 / L + 1), attached, round(hist[-1], 1)
+    return seed, policy, bool(hist[-1] > G1 / L + 1), attached, (stuck_at if policy == 'goal' else round(hist[-1], 1))
 
 
 if __name__ == "__main__":
     moves = int(sys.argv[2]) if len(sys.argv) > 2 else 600
     pols = sys.argv[1].split(",")
     with Pool(8) as p:
-        out = p.map(run, [(s, pol, moves) for pol in pols for s in range(400, 408)])
+        out = p.map(run, [(s, pol, moves) for pol in pols for s in range(int(os.environ.get('SEED0', 400)), int(os.environ.get('SEED0', 400)) + 8)])
     for pol in pols:
         rows = [o for o in out if o[1] == pol]
-        print(f"{pol:>9} (gap {'on' if GAPON else 'off'}): crossed {sum(r[2] for r in rows)}/8; attached at {[r[3] for r in rows]}; A final x {[r[4] for r in rows]}", flush=True)
+        print(f"{pol:>9} (gap {'on' if GAPON else 'off'}): crossed {sum(r[2] for r in rows)}/8; attached at {[r[3] for r in rows]}; last field (goal: stuck at; else final x) {[r[4] for r in rows]}", flush=True)
