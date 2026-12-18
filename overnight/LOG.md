@@ -293,3 +293,18 @@ model of *what the agent controls*, to direct exploration toward changes it can 
 Choices varied by game and seed (cn04 and sc25 → 4×4; lp85 and tr87 → 2×2; r11l and sb26 → raw). Result: **0.25 levels/game (2/8)**, worse than fixed 4×4 (0.50).
 **Honest note:** with 2 seeds and level counts of 0–2, differences of ±0.25 are one level in one game, i.e. noise. All variants so far (0.25–0.50) are
 statistically indistinguishable from random (0.25–0.38). Pixel-level graph search isn't getting traction on these games. A step-back review is running.
+
+## 06:05 Step-back review (Director, web) and Round 15: the agent learns what its actions do (`effect` agent)
+Review: block-size selection is tuning, not discovery, so drop it. My `clock_mask` misses moving countdown bars (it flags only cells that change on > 90% of steps).
+Published agents mask status bars, prioritise salient click targets, learn P(change | action, target) (StochasticGoose), and prune no-ops (Blind Squirrel).
+Scoring is per level min(1.15, human/agent actions)², so action efficiency is what counts.
+**effect agent:** learns online which effect classes (an action id, or a click on an object of a given colour and size) change the frame; tries the most effective first and drops learned no-ops.
+Gate (500 actions): actions that changed the frame, sb26: **0.86 vs random 0.37**. In tn36 and r11l the frame changes on every step (animation or clock), so "change" carries no information there yet.
+Dev games, 5000 actions × **4 seeds**, levels/game (games with ≥ 1 level):
+| view | effect | graph | (random earlier: 0.25–0.38, 3–4/8) |
+|---|---|---|---|
+| raw | 0.31 (2/8) | 0.34 (2/8) | |
+| 4×4 blocks | **0.59 (6/8)** | 0.47 (4/8) | |
+The first variant that makes progress on most dev games. Still very far from human play (most games stop at level 0–1 of 6–8).
+Next: (a) count only *meaningful* change (mask cells and rows that change regardless of action), so effect learning works in tn36 and r11l;
+(b) infer the goal from what changed when a level was completed, and steer the next level toward it.

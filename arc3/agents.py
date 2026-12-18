@@ -43,7 +43,7 @@ def frame_of(obs):
     return np.array(obs.frame[-1], dtype=np.int16)
 
 
-def segment(fr, max_objs=40):
+def segment(fr, max_objs=40, with_info=False):
     """Centres of 4-connected single-colour components (excluding the most common colour), small first."""
     H, W = fr.shape
     bg = int(np.bincount(fr.ravel().clip(0)).argmax())
@@ -63,9 +63,11 @@ def segment(fr, max_objs=40):
                         seen[ny, nx] = True
                         st.append((ny, nx))
             ys, xs = zip(*cells)
-            objs.append((len(cells), int(np.mean(xs)), int(np.mean(ys))))
+            objs.append((len(cells), int(np.mean(xs)), int(np.mean(ys)), int(col)))
     objs.sort()
-    return [(x, y) for _, x, y in objs[:max_objs]]
+    if with_info:
+        return [(x, y, c, n) for n, x, y, c in objs[:max_objs]]
+    return [(x, y) for _, x, y, _ in objs[:max_objs]]
 
 
 def actions_for(obs, fr):
@@ -206,7 +208,60 @@ class AutoGraphAgent(GraphAgent):
         return "raw"
 
 
-AGENTS = {"random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent}
+def size_bucket(n):
+    return 0 if n <= 4 else 1 if n <= 16 else 2 if n <= 64 else 3
+
+
+class EffectAgent(GraphAgent):
+    """Learns what its actions do. Effect classes: a plain action id, or a click on an object described by
+    (colour, size bucket). Online counts give P(frame changes | effect class) with an optimistic prior.
+    Untried actions are tried in order of predicted effect; classes that never changed anything after
+    several tries are dropped (learned no-ops)."""
+    NOOP_AFTER = 6
+
+    def __init__(self, rng):
+        super().__init__(rng)
+        self.tries, self.changes = {}, {}
+        self.cls = {}                                    # action tuple -> effect class (per frame)
+
+    def p_change(self, c):
+        return (self.changes.get(c, 0) + 1) / (self.tries.get(c, 0) + 1)     # optimistic Laplace-style prior
+
+    def _ensure(self, s, obs, fr):
+        if s in self.untried:
+            return
+        acts = []
+        for a in obs.available_actions:
+            if a == 6:
+                for x, y, c, n in segment(fr, with_info=True):
+                    acts.append((6, x, y)); self.cls[(6, x, y)] = (6, c, size_bucket(n))
+            else:
+                acts.append((a, None, None)); self.cls[(a, None, None)] = (a,)
+        self.untried[s] = acts
+        self.edges[s] = {}
+
+    def choose(self, obs, fr):
+        s = self.cur
+        self._ensure(s, obs, fr)
+        if not self.plan and self.untried[s]:
+            live = [a for a in self.untried[s]
+                    if not (self.tries.get(self.cls[a], 0) >= self.NOOP_AFTER and self.changes.get(self.cls[a], 0) == 0)]
+            self.untried[s] = live
+            if live:
+                best = max(live, key=lambda a: (self.p_change(self.cls[a]), self.rng.random()))
+                live.remove(best)
+                return best
+        return super().choose(obs, fr)
+
+    def observe(self, s, a, s2, new_level):
+        c = self.cls.get(a)
+        if c is not None:
+            self.tries[c] = self.tries.get(c, 0) + 1
+            self.changes[c] = self.changes.get(c, 0) + int(s2 != s)
+        super().observe(s, a, s2, new_level)
+
+
+AGENTS = {"random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent, "effect": EffectAgent}
 
 
 def play(args):
