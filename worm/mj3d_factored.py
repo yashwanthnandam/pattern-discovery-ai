@@ -48,8 +48,11 @@ def drive(pol, seed, n):
 
 def run(seed, n=5000):
     rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True); tried = Counter(); S, Aa, y = [], [], []
+    CUR = os.environ.get("CURR", "")                  # "2": pitch-only 40%, yaw-only 40%, all 20%; "1": 50/50 planes only
+    phases = {"1": [(0.5, (0, 1, 4, 5)), (1.0, (2, 3, 6, 7))], "2": [(0.4, (0, 1, 4, 5)), (0.8, (2, 3, 6, 7)), (1.0, tuple(range(8)))]}
     for t in range(n):
-        st = tuple(w.angles); c = [tried[(st, a)] for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
+        allowed = next((acts for f, acts in phases[CUR] if t < f * n), tuple(range(8))) if CUR else tuple(range(8))
+        st = tuple(w.angles); c = [tried[(st, a)] if a in allowed else 10**9 for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
         a = best[rng.integers(len(best))]; tried[(st, a)] += 1
         p0 = w.pts; w.act(*A[a]); p1 = w.pts
         S.append(st); Aa.append(a); y.append(float((p1.mean(0) - p0.mean(0))[:2] @ axis_xy(p0)))

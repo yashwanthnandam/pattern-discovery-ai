@@ -966,3 +966,12 @@ Stable and fast (300 moves in 0.3 s). Tabular learner over its own joint angles 
 full table 1.58 · **planes (up-down law + sideways law, added) 5.58** · planes + shrunk full correction 3.89 · **selected by test drive 6.77** (8 pairs: 0.8–10.6).
 - Combining the two simple single-plane laws gives 3.5× the full table, and test-drive selection lifts it to 4.3×. The same recipe as for the joined worms: simple structured laws, chosen by trying them.
 - Still below single-plane worms (12–13): exploring all four joints spreads 5k moves thin. Next idea, not run: a real curriculum, where it practises each plane alone first, then combines.
+
+## (actual ~16:45) Round 101: 3D curriculum (user's idea): practise each plane alone, then plan with all joints (same 5k budget)
+| babbling schedule | full | planes | selected |
+|---|---|---|---|
+| all joints from the start (Round 100) | 1.58 | 5.58 | 6.77 |
+| **pitch-only 50% then yaw-only 50% (curriculum)** | **12.37** | **12.39** | **12.39** (all 8 runs 12.3–12.5) |
+| pitch 40%, yaw 40%, then all joints 20% | 1.82 | 1.99 | 2.54 |
+- **The curriculum works here: 2.2× the best all-at-once result and 7.8× the plain table.** It reaches single-skill level (inchworm about 12.4) but doesn't exceed the best single skill (yaw-only 13.0): it doesn't yet *combine* the skills into something new.
+- Fragile: adding a final 20% of all-joint exploration collapses it (about 2). Likely cause: the plan steers into postures with only a few noisy samples. Untested.
