@@ -624,3 +624,20 @@ Steering: from the same 1500 babbling actions, also learn heading change per (po
 - **Two worms together did worse than the stronger one alone** in every setting (e.g. worms 1+3 at friction 0.1: A 0.06, B 4.58, both 2.22). They interfere (collisions, the block rotates).
 - Solo push strength is non-monotonic in friction and varies 0.08 → 8.2 body lengths between near-identical set-ups: **contact pushing in this model is chaotic**, so a "one can't, two can" threshold isn't measurable.
 Not pursued further today. What a real attempt needs: Coulomb (anchoring) ground friction instead of viscous drag, many repeats per condition, and coordination *learned* rather than a hand-written push controller. Literature (Swarm-bots) also needed physical linking between robots for reliable collective transport.
+
+## 13:20 Rounds 51–52: Director step-back + hardware stress / motor-death test (`worm/damage.py`): MIXED, the repair gate FAILS
+Director (12:40): the worm results individually reproduce prior art (Bongard–Zykov–Lipson 2006; Kwiatkowski & Lipson 2019; Cully et al. 2015; contingency-based self-recognition, e.g. Gold & Scassellati 2009; CPG snake gaits).
+What's ours is **one small law learner covering body, gait, steering, wiring recovery and self/other/object, with knowledge stored in body terms** (hence 20× cheaper rewiring recovery), cheap enough for a laptop. Stop: cooperative pushing, toy-physics variants, ARC, the scientist track.
+Test, MuJoCo, 6 worms: camera noise 0.05 segment (10 frames averaged), 20% silent servo failures, 1-step command latency; after 50 actions, one motor dies (frozen or limp). Distance in 200 actions:
+| | frozen | limp |
+|---|---|---|
+| before damage (all faults) | **7.14** | 7.14 |
+| old gait | 0.24 | 0.21 |
+| self-repair (detect by surprise + replan, no new data) | 1.55 | 0.67 |
+| self-repair + 300 practice moves | 0.47 | 0.33 |
+| relearn from scratch (1500) | **0.00: body discovery fails 6/6** | 0.00 (6/6 fail) |
+| hand-designed wave, damaged body (true wiring) | 1.66 | 1.42 |
+| dead motor correctly identified | **6/6** (after 8–59 moves) | 6/6 |
+- ✅ The learner runs fine under realistic faults (7.1 body lengths); dead-motor detection is reliable.
+- ❌ Recovery reaches about 20% of pre-damage (gate: 70%); only about equal to a hand-designed wave on the damaged body, which suggests a 3-joint worm with one dead joint has little locomotion left. A 5–6 joint worm would be a fairer damage test (untested).
+- ❌ **Relearning from scratch with a frozen joint fails**: the two segments across it look like one rigid piece, so "invariant distance = link" gives a non-chain graph and the chain assumption breaks. The body-plan law should accept a "rigid cluster", not assume a path. A real limitation.
