@@ -1,38 +1,37 @@
-# Morning checkpoint: 18 December, about 7:45 am
+# Good morning: what happened overnight (18–19 December)
 
-This is written to be listened to. The full details are in LOG.md.
+This is written to be listened to. Details and every number are in LOG.md, rounds 125 to the end.
 
-## The short version
+## The headline
 
-Overnight the work went through three phases.
+Last night's goal was yours: a task that only two or more worms can do, ideally a bridge.
 
-First, we finished the key-and-door experiments. The agent learned to invent a hidden counter by itself, and curiosity turned out to be economical but not more accurate than broad exploration.
+**A bridge made of worms works, in simulation.** Two raised platforms have a 30 cm gap between them. Two worms lie side by side across the gap and hold their bodies stiff. A third worm crawls across on their backs.
 
-Second, at your push, we moved to recognised benchmarks. On the ARC puzzles, our first solver gets 14% of the practice puzzles but only 2% of the official evaluation set. On the new ARC-AGI-3 games, our best agent clears about 0.6 levels per game, against 0.3 for random play. That is real but small, and that track is paused.
+Over two separate test runs, each with 96 tries from varied starting positions:
+- across two stiff worms, about one in five got across: 37 of 192;
+- across a single worm, almost never: 1 of 192;
+- with no bridge, never: 0 of 192;
+- with the two bridge worms relaxed instead of stiff, never: 0 of 96.
 
-Third, and this is the strongest result so far: on BabyAI, a widely used research benchmark, our law-discovering learner shows a clear advantage at learning rules that transfer to new situations.
+So the crossing really needs two worms, and they have to hold firm. Their sticky feet turned out not to matter; their stiffness did.
 
-## What exactly the BabyAI result is
+You can watch it on your visual page. It's the last section, "A bridge made of worms", and the link is in the chat.
 
-The agent plays randomly for a few minutes, seeing only four colours. From that alone it writes down short, readable rules, such as "a key opens the door of its own colour" and "what you pick up is what you now carry".
+## What's honestly not done yet
 
-Then we test it on colours it has never seen, and on five other levels it has never seen, without any retraining.
+1. **I placed the bridge worms myself.** They didn't crawl into the gap on their own.
+2. **The crossing worm's movement was found by search, not learned.** My learner tried four versions overnight, and never got across: 0 of 256 tries. It learns to crawl, but it can't learn to keep straight on a narrow bridge. The Director found why: the way it plans can't represent "steer back to the middle now, so I don't fall later." That's the first thing to fix next.
 
-On those other levels, its predictions of what happens next are near-perfect on four of the five. A decision tree and a neural network, given exactly the same inputs, are clearly worse on every level.
+## Other results from the night
 
-When it has to make a real choice, namely which key to fetch for a door of a new colour, it picks correctly every time once it has had about 40,000 steps of play. The neural network stays at chance.
+- **The joined-pair coordination got much stronger.** It used to break when 40% of motor commands failed. The fix: the worm ignores practice moves where it can see that its joint didn't actually move. Now it beats a tuned wave on 7 of 8 pairs even at 40% failure. At the normal failure rate it improved from about 13 to 16, and beat every baseline on all 8 pairs.
+- **On the realistic 3D body,** a single worm learned a crawl that beats a fairly tuned wave by about a third, even from random starting positions.
+- **What didn't work:** two joined worms in 3D lost to a tuned wave, and reading the body from camera stickers alone is still only about half as good.
+- **The Director's new rules paid off.** It caught two real mistakes of mine overnight: sticky feet grabbing the wrong worm, and a wrong conclusion about why the learner failed. Its predictions were right 6 times out of 9.
 
-## What I had to correct, honestly
+## Next, in order
 
-First, the early numbers looked too good. A fairness check showed that part of the advantage came from offering our learner the idea of "same colour", which the others did not have. Once all learners got the same inputs, the advantage shrank, but it stayed real. Our learner finds the law with about half the data the tree needs, and the neural network never finds it.
-
-Second, this is not a benchmark win. Our agent does not yet solve whole BabyAI levels by itself, and the never-seen-colours test is a split I designed. Similar ideas exist in research, for example WorldCoder from 2024.
-
-Third, on one level, KeyCorridor, it is weaker. The reason is simple: that level has ordinary doors, and in training it only ever saw locked ones. I am now measuring how quickly it picks up that new law from a little experience in the new level.
-
-## Plan for the rest of the day, until 6 pm
-
-1. Finish the quick-adaptation test.
-2. Build a full agent that uses its learned laws to solve BabyAI levels with new colours, and compare the experience it needs against standard reinforcement learning, which is known to need far more.
-3. Then return to ARC-AGI-3, using this rule learner as the agent's model of each game, with a strict stopping rule.
-4. At 6 pm, a final summary, also written for listening.
+1. Fix the learner's planning so it can learn to steer, and get it to learn the crossing itself.
+2. Let the bridge worms act: crawl into the gap and stiffen only when a partner needs them, rewarded only by the partner getting across. That's real teamwork rather than a placed bridge.
+3. A wider gap that needs three or four bridge worms.
