@@ -30,9 +30,9 @@ def concept_bits(X, Y, event, first, inc, dec, m, n_seen):
     new = {}
     for j in laws:
         cand = C.occam(Xh, Y[:, j])
-        new[j] = cand if C.dl_bits([cand], len(X), D + 2) < C.dl_bits([laws[j]], len(X), D) else laws[j]
+        new[j] = cand if C.dl_bits([cand], len(X), D + C.hw()) < C.dl_bits([laws[j]], len(X), D) else laws[j]
     cost = 2 * math.log2(n_seen + 1) + (math.log2(m) if m is not None else 0.0)
-    return C.dl_bits(new.values(), len(X), D + 2) + cost, h, sum(l[1] for l in new.values())
+    return C.dl_bits(new.values(), len(X), D + C.hw()) + cost, h, sum(l[1] for l in new.values())
 
 
 def job(seed):

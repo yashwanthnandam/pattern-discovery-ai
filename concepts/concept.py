@@ -176,9 +176,17 @@ SIZES = (2, 3)   # hidden-variable sizes to consider; None = unbounded counter
 COMPRESS_TRIGGER = True   # also look for concepts when laws have no exceptions but could be shorter
 
 
+THRESHOLDS = (1,)   # abstractions a law may use: [h >= k] for each k (default: just "h > 0")
+
+
+def hw():
+    """Number of hidden-variable columns: h itself plus one per threshold."""
+    return 1 + len(THRESHOLDS)
+
+
 def hidden_cols(h):
-    """Inputs a law may use: the hidden value itself, or the abstraction 'h > 0'."""
-    return np.stack([h, (h > 0).astype(np.int64)], 1)
+    """Inputs a law may use: the hidden value itself, or the abstractions 'h >= k'."""
+    return np.stack([h] + [(h >= k).astype(np.int64) for k in THRESHOLDS], 1)
 
 
 def invent(X, Y, event, first, laws, shortlist=8):
@@ -202,7 +210,7 @@ def invent(X, Y, event, first, laws, shortlist=8):
                 Xh = np.concatenate([X, hidden_cols(h)], 1)
                 if failing:
                     gain = sum(laws[j][1] - min(law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0]
-                                                for c in (D, D + 1)) for j in failing)
+                                                for c in range(D, D + hw())) for j in failing)
                 else:
                     # compression screen: bits saved when h replaces one input of an exact law
                     gain = 0.0
@@ -210,11 +218,11 @@ def invent(X, Y, event, first, laws, shortlist=8):
                         base = dl_bits([laws[j]], n, D)
                         best_j = 0.0
                         for drop in range(len(S)):
-                            for c in (D, D + 1):
+                            for c in range(D, D + hw()):
                                 S2 = tuple(S[:drop] + S[drop + 1:]) + (c,)
                                 e2, t2 = law_errors(Xh[:, list(S2)], Y[:, j])
                                 if e2 == 0:
-                                    best_j = max(best_j, base - dl_bits([(S2, 0, t2)], n, D + 2))
+                                    best_j = max(best_j, base - dl_bits([(S2, 0, t2)], n, D + hw()))
                         gain += best_j
                 if gain > 0:
                     screened.append((gain, inc, dec, m, h))
@@ -229,8 +237,8 @@ def invent(X, Y, event, first, laws, shortlist=8):
         new = {}
         for j in laws:                            # re-think every law with the new concept
             cand = occam(Xh, Y[:, j])
-            new[j] = cand if dl_bits([cand], n, D + 2) < dl_bits([laws[j]], n, D) else laws[j]
-        bits = dl_bits(new.values(), n, D + 2) + concept_cost
+            new[j] = cand if dl_bits([cand], n, D + hw()) < dl_bits([laws[j]], n, D) else laws[j]
+        bits = dl_bits(new.values(), n, D + hw()) + concept_cost
         if bits < best[0] - 1e-9:
             best = (bits, dict(inc=inc, dec=dec, m=m, laws=new))
     return best[1], best[0]
@@ -308,8 +316,9 @@ class Learner:
             S = self.laws[j][0]
             if X_DIM in S:
                 uses.append(f"{n} uses h")
-            if X_DIM + 1 in S:
-                uses.append(f"{n} uses [h>0]")
+            for i, k in enumerate(THRESHOLDS):
+                if X_DIM + 1 + i in S:
+                    uses.append(f"{n} uses [h>={k}]" if k > 1 else f"{n} uses [h>0]")
         size = "unbounded counter" if c["m"] is None else f"h in 0..{c['m'] - 1}"
         return (f"{size}: +1 on [{describe_event(c['inc'])}], -1 on [{describe_event(c['dec'])}]; "
                 + ", ".join(uses))

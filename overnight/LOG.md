@@ -221,3 +221,13 @@ If ahead is a door and h = 1, I walk through.* That is 17 rules in total for 3 c
 the rules lead only at 200 moves (0.938 vs 0.868). **Neural nets and nearest neighbour fail badly on unseen combinations (0.05–0.63)** even when they fit seen data at 0.99.
 Reading: generalisation comes from *structured, symbolic hypotheses* (rules and trees), not from Occam's razor specifically. The old lookup-table law form was the
 weak point (0.91), and the rule form fixes it while staying readable. Adopt rule-lists as the law form going forward.
+
+## 05:40 Round 10: a rare-situation world (keys stack, a door needs ≥ 2 keys)
+- **Gate 0** (old concept form, dense data): it finds "+key, −door" counters, but capped (0..2 or 0..3) and with raw-h lookup tables. The form lacks a
+  "need at least k" abstraction.
+- **Extension:** the abstractions a law may use are now [h ≥ k] for k = 1, 2, 3 (it was only "h > 0"), chosen by MDL like everything else.
+- **Gate 0b** (dense, 4 seeds): **3/4 find "unbounded counter, +key −door, doors use [h ≥ 2]"**, and the 4th finds the same rule with a 0..3 cap. *The AI picks the threshold itself.*
+- **Gate 0c (no regression with the new options):** the single-key world gives a switch in 3/4 (seed 3: an unbounded counter with [h > 0], which is a data tie). The stacking world with need = 1
+  gives an unbounded counter with [h > 0] in 4/4. No false thresholds.
+- (Process: 10 minutes lost to an inline multiprocessing hang. Pools now always run from script files.)
+- Curiosity screen running: `rare.py`, seeds 500–503, random vs scientist4 vs typeseek, worlds with 3 keys + 2 doors scattered.

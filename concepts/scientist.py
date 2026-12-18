@@ -36,7 +36,7 @@ def rivals(data, top=5, diverse=False, forced=False, banned=frozenset()):
             h = C.run_hidden(event, first, inc, dec, 2)
             Xh = np.concatenate([X, C.hidden_cols(h)], 1)
             gain = sum(laws[j][1] - law_err for j in failing
-                       for law_err in [min(C.law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0] for c in (D, D + 1))])
+                       for law_err in [min(C.law_errors(Xh[:, list(laws[j][0]) + [c]], Y[:, j])[0] for c in range(D, D + C.hw()))])
             if gain > 0 and (inc, dec) not in banned:
                 screened.append((gain, inc, dec, h))
     screened.sort(key=lambda c: c[0], reverse=True)
@@ -50,8 +50,8 @@ def rivals(data, top=5, diverse=False, forced=False, banned=frozenset()):
                   bits=C.dl_bits([laws[j] for j in failing], n, D))]          # "no hidden concept"
     for gain, inc, dec, h in screened[:top]:
         Xh = np.concatenate([X, C.hidden_cols(h)], 1)
-        cl = {j: (occam_forced(Xh, Y[:, j], (D, D + 1)) if forced else C.occam(Xh, Y[:, j])) for j in failing}
-        bits = C.dl_bits(cl.values(), n, D + 2) + 2 * math.log2(len(seen) + 1) + 1
+        cl = {j: (occam_forced(Xh, Y[:, j], tuple(range(D, D + C.hw()))) if forced else C.occam(Xh, Y[:, j])) for j in failing}
+        bits = C.dl_bits(cl.values(), n, D + C.hw()) + 2 * math.log2(len(seen) + 1) + 1
         cands.append(dict(inc=inc, dec=dec, laws=cl, bits=bits))
     for c in cands:
         c["errs"] = sum(l[1] for l in c["laws"].values())
@@ -80,8 +80,8 @@ def variant_rivals(data, learner, banned=frozenset(), window=20.0):
             continue
         h = C.run_hidden(event, first, c["inc"], dec, 2)
         Xh = np.concatenate([X, C.hidden_cols(h)], 1)
-        cl = {j: occam_forced(Xh, Y[:, j], (D, D + 1)) for j in outs}
-        bits = C.dl_bits(cl.values(), n, D + 2) + 2 * math.log2(len(seen) + 1) + 1
+        cl = {j: occam_forced(Xh, Y[:, j], tuple(range(D, D + C.hw()))) for j in outs}
+        bits = C.dl_bits(cl.values(), n, D + C.hw()) + 2 * math.log2(len(seen) + 1) + 1
         cands.append(dict(inc=c["inc"], dec=dec, laws=cl, bits=bits, errs=sum(l[1] for l in cl.values())))
     if not cands:
         return []
@@ -217,7 +217,7 @@ def run(args):
     world_rng = np.random.default_rng(seed + 10_000)   # same worlds for every arm
     import why_wrong as W
     test, decisive_mask, door_mask = W.decisive_test()
-    carry_mask = door_mask & np.array([d["has_key"] == 1 for d in test])
+    carry_mask = door_mask & np.array([d["has_key"] >= C.NEED for d in test])
     data, g, hk, t, ep = [], sparse_world(world_rng), 0, 0, 0
     mind, cands, hs, plan, rows, evidence, tests_run = None, [], [], [], [], 0, 0
     plan_fail, stale, prev_w = 0, 0, None
@@ -250,7 +250,7 @@ def run(args):
                 a = plan.pop(0)
                 if not plan:
                     tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
-                    ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
+                    ends["A_decisive" if (tgt0 == C.DOOR and hk >= C.NEED) else "B_undecisive"] += 1
                     ends["E_used_up"] += int(tgt0 == C.DOOR and used_up)
         if sci and cands and len(cands) > 1 and rng.random() > 0.3 and cooldown <= 0:
             if not plan:
@@ -278,7 +278,7 @@ def run(args):
                             audit_ctx.append((h, hr))
                 if not plan:                     # test finished: was it the decisive one?
                     tgt0 = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
-                    ends["A_decisive" if (tgt0 == C.DOOR and hk == 1) else "B_undecisive"] += 1
+                    ends["A_decisive" if (tgt0 == C.DOOR and hk >= C.NEED) else "B_undecisive"] += 1
                     ends["E_used_up"] += int(tgt0 == C.DOOR and used_up)
                     ends.setdefault("targets", {})
                     key = f"{C.NAMES[tgt0]}|key={hk}|rivals=" + "/".join(
@@ -315,7 +315,7 @@ def run(args):
                         c["w"] = c["w"] / z if z else 1.0 / len(cands)
                 plan = []
         tgt = g[tuple(np.add(C.find_agent(g), C.DIRS[a]))]
-        evidence += int(tgt == C.DOOR and hk == 1)
+        evidence += int(tgt == C.DOOR and hk >= C.NEED)
         data.append(dict(g=g, a=a, g2=g2, ep=ep, t=t, has_key=hk))
         x = C.encode(g, a)
         ev = x[C.AHEAD1] * C.T + np.rot90(C.window(g2, C.find_agent(g)), a).ravel()[C.AHEAD1]
