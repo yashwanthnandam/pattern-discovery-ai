@@ -1003,3 +1003,7 @@ Trained on flat ground (wheels, 5k, planes law + wariness), tested with a low bo
 | pitch only (inchworm) | 12.39 | **1.18** | 1.25 |
 | curriculum (planes law, no selection) | 7.84 | 1.13 | 1.13 |
 - Hypothesis "the lifting gait gets over steps" is **refuted** for flat-trained policies: the inchworm gets stuck. The yaw worm probably slides along the step. Climbing has to be learned or practised on uneven ground; transfer from flat ground doesn't come for free.
+
+## (actual ~17:15) Round 106: practising on the step terrain (1.2 cm) doesn't help either, BUT the test is flawed
+Trained with the step present: yaw 2.59 / pitch 1.42 / curriculum 2.59 on the 1.2 cm step (flat: 12.7 / 12.4 / 9.2).
+- **Modelling flaw found:** the wheel model gives grip only to segments at floor height (z < 0.022), so a segment on top of the step has no wheel grip, and climbing is penalised by construction. Rounds 105–106 are therefore **inconclusive**. Fix next time: detect wheel contact from MuJoCo contacts, not height.

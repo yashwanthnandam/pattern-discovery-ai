@@ -9,7 +9,7 @@ import mj3d_factored as F
 from mj3d import Worm3D
 
 def babble(seed, n, sched):
-    rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True); tried = Counter(); S, Aa, y = [], [], []
+    rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=True, step=float(os.environ.get("STEP_TRAIN", 0))); tried = Counter(); S, Aa, y = [], [], []
     for t in range(n):
         allowed = next(acts for f, acts in sched if t < f * n)
         st = tuple(w.angles); c = [tried[(st, a)] if a in allowed else 10**9 for a in range(8)]
