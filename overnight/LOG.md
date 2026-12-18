@@ -987,3 +987,10 @@ full table 1.58 · **planes (up-down law + sideways law, added) 5.58** · planes
 
 ## (actual ~16:55) Round 103: 3D curriculum + wariness at 10k babble
 full 5.54 · planes 9.41 · planes+ 9.37 · selected 11.06 (7/8 at 12.3–12.5, one at 1.4). **No combined gait beyond about 12.5** even with 2× data; the ceiling is the best single-plane skill. Combining skills into something new needs a different mechanism, e.g. composing skill *sequences* or a search over cross-plane terms, as in Rounds 82–89.
+
+## (actual ~17:05) Round 104: 3-chains, each worm picks its own neighbour law by test drive (coordinate ascent), two seed sets
+| seeds | own | shared law, selected | **per-worm selected** |
+|---|---|---|---|
+| 200–207 | 16.58 | 16.98 | 18.11 (4/8) |
+| 210–217 | 15.42 | 13.58 | 13.31 (1/8) |
+- No consistent gain: a small plus on one set, a loss on the other. With 40-turn test drives, the selection noise (4 worms × 3 alternatives) eats any benefit. **3-chain coordination remains unsolved today.**

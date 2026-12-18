@@ -60,7 +60,8 @@ def fit_policy(recs, N, law):
     for k in range(MOV(N)):
         rows = [r for r in recs if r[0] == k]
         S = np.array([r[1] for r in rows]); A = np.array([r[2] for r in rows]); y = np.array([r[3] for r in rows])
-        if law == "predict_ends": law_k = "predict" if k in (0, N - 1) else "own"
+        if isinstance(law, tuple): law_k = law[k]
+        elif law == "predict_ends": law_k = "predict" if k in (0, N - 1) else "own"
         elif law == "predict_mid": law_k = "predict" if k not in (0, N - 1) else "own"
         else: law_k = law
         nbrs = (rhythm_joints(k, N) if law_k in ("pairlaw", "predict") else
@@ -154,6 +155,11 @@ if __name__ == "__main__":
                     res[law].append(drive(pol, N, seed, 100 * N))
                     trial[law] = np.mean([drive(pol, N, seed, 40 * N, 7 + r) for r in range(3)])   # test drives (different noise)
                 res["selected"].append(res[max(trial, key=trial.get)][-1])
-                for lw in ("own", "predict"):
-                    res.setdefault("onpol_" + lw, []).append(drive(onpolicy(seed, N, per_worm, lw), N, seed, 100 * N))
+                cur = tuple(["own"] * MOV(N)); td = lambda L: np.mean([drive(fit_policy(recs, N, L), N, seed, 40 * N, 7 + r) for r in range(3)])
+                best = td(cur)
+                for k in range(MOV(N)):                      # each worm, in turn, tries alternatives; keep if the test drive improves
+                    for alt in ("pairlaw", "p0", "predict"):
+                        L = cur[:k] + (alt,) + cur[k + 1:]; sc = td(L)
+                        if sc > best: best, cur = sc, L
+                res.setdefault("perworm", []).append(drive(fit_policy(recs, N, cur), N, seed, 100 * N))
             print(f"N={N}, {per_worm}/worm: " + "  ".join(f"{k} {np.mean(v):.2f} (>own {sum(a > b for a, b in zip(v, res['own']))}/8)" for k, v in res.items()), flush=True)
