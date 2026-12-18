@@ -1135,3 +1135,14 @@ own 1.34 · hand 2.44 · discovered 1.06 · tuned wave 5.08 (same as at normal s
 ## (actual ~22:45) Round 134: 40%-failure FIX: learn only from moves that visibly took (CLEAN=1), seeds 620–627, 5k: PASS
 own 3.78 · hand 8.24 · **discovered 8.60** [11.7, 9.8, 7.7, 10.0, 11.3, 3.5, 10.4, 4.3] vs tuned wave 5.08: **beats the wave 7/8** (was 1/8), beats own 7/8.
 - The worm can see when a joint didn't move, so it discards those practice moves (moves at a joint limit are kept). The headline now passes **4/4 harsh conditions**. Check pending: does CLEAN hurt at the normal 20% failure (seeds 600–607, previous 12.87)?
+
+## (actual ~23:05) Round 135: CLEAN at the normal 20% failure (seeds 600–607, 5k): big IMPROVEMENT
+own 4.43 · hand 11.04 · **discovered 16.23** [16.1, 17.6, 17.6, 16.2, 12.2, 15.7, 18.8, 15.7] (was 12.87 without CLEAN); beats own 8/8, hand 8/8; every pair above the tuned wave's mean (8.60). Learning only from moves that visibly took is now the default ingredient.
+
+## (actual ~23:05) Round 136: bridge step 1, gap gate (`worm/mj_bridge.py`, `bridge_gate.py`; 24 random crawling waves each, no sticky ends)
+| gap | one worm: crossed / fell / stuck | joined pair: crossed / fell / stuck |
+|---|---|---|
+| 0.20 m, kp 1.5 | 0 / 7 / 17 | 1 / 7 / 16 |
+| 0.30 m, kp 1.5 | 0 / 10 / 14 | 0 / 8 / 16 |
+| 0.20 m, kp 5 | 0 / 7 / 17 | 3 / 7 / 14 |
+- Plain crawling almost never crosses a gap, and length alone barely helps (the joined pair crosses 0–3/24). As expected, a bridge needs gripping. Next: a physics gate with sticky ends, scripted, no learning. Can a worm stuck at both ends span a 0.3 m gap and carry a second worm crawling over it? If yes, define the learning task.

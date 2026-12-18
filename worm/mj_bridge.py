@@ -1,0 +1,74 @@
+"""Bridge world: flat wheeled 3D worms (as in mj3d.py, BODY=flat) on two raised platforms separated by a gap. Optional sticky ends:
+MuJoCo adhesion actuators on each worm's first and last segment, switched on/off by the controller like a joint.
+Worms are chains of segments; a "joined pair" is one chain of 2n segments whose middle joint is never commanded (rigid connector).
+Units: metres; segment length L = 0.1. Platforms: left one ends at x = 0, right one starts at x = GAP; top at z = H; trench floor at z = 0."""
+import os, numpy as np, mujoco
+
+L = 0.1; H = 0.12
+LOWF = 'friction="0.002 0.0001 0.00001"'
+
+def worm_xml(k, n, x0, y0, sticky):
+    body = ""; close = ""
+    for i in range(n):
+        joint = "" if i == 0 else f'<joint name="w{k}j{i-1}" type="hinge" axis="{"0 1 0" if i % 2 else "0 0 1"}" range="-60 60" damping="0.05"/>'
+        geom = f'<geom type="box" {LOWF} pos="{L/2} 0 0" size="{L/2 - 0.004} 0.08 0.008" mass="0.05"/>'
+        body += f'<body name="w{k}s{i}" pos="{x0 if i == 0 else L} {y0 if i == 0 else 0} {H + 0.02 if i == 0 else 0}">'
+        if i == 0: body += "<freejoint/>"
+        body += f'{joint}{geom}<site name="w{k}m{i}" pos="0 0 0"/>' + (f'<site name="w{k}m{n}" pos="{L} 0 0"/>' if i == n - 1 else "")
+        close += "</body>"
+    acts = "".join(f'<position joint="w{k}j{j}" kp="{os.environ.get("KP", "1.5")}" ctrlrange="-1.1 1.1"/>' for j in range(n - 1))
+    if sticky: acts += f'<adhesion body="w{k}s0" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/><adhesion body="w{k}s{n-1}" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/>'
+    return body + close, acts
+
+def world_xml(worms, gap, sticky):
+    """worms: list of (n_segments, x0, y0). Left platform x in [-3, 0], right x in [gap, 3]."""
+    bodies = acts = ""
+    for k, (n, x0, y0) in enumerate(worms):
+        b, a = worm_xml(k, n, x0, y0, sticky); bodies += b; acts += a
+    plat = (f'<geom name="pl" type="box" {LOWF} size="1.5 1 {H/2}" pos="-1.5 0 {H/2}"/>'
+            f'<geom name="pr" type="box" {LOWF} size="1.5 1 {H/2}" pos="{gap + 1.5} 0 {H/2}"/>')
+    return f"""<mujoco><option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+<worldbody><light pos="0 0 2"/><geom name="floor" type="plane" size="5 5 .1" {LOWF}/>{plat}{bodies}</worldbody>
+<actuator>{acts}</actuator></mujoco>"""
+
+class World:
+    def __init__(self, worms, gap, sticky=False, settle=0.4, ratio=10.0, drag=0.3):
+        self.m = mujoco.MjModel.from_xml_string(world_xml(worms, gap, sticky)); self.d = mujoco.MjData(self.m)
+        self.ns = [w[0] for w in worms]; self.gap = gap; self.sticky = sticky; self.ratio, self.drag = ratio, drag
+        self.seg = [[self.m.body(f"w{k}s{i}").id for i in range(n)] for k, n in enumerate(self.ns)]
+        self.allseg = [b for s in self.seg for b in s]
+        self.angles = [np.zeros(n - 1, int) for n in self.ns]; self.stick = [np.zeros(2, int) for _ in self.ns]
+        self.steps = int(settle / self.m.opt.timestep); self._run()
+
+    def _ctrl(self):
+        c = []
+        for k in range(len(self.ns)):
+            c += list(np.radians(25) * self.angles[k])
+            if self.sticky: c += list(self.stick[k])
+        self.d.ctrl[:] = c
+
+    def _run(self):
+        self._ctrl()
+        for _ in range(self.steps):
+            self._wheels(); mujoco.mj_step(self.m, self.d)
+
+    def _wheels(self):
+        self.d.xfrc_applied[:] = 0; touching = set()
+        for i in range(self.d.ncon):
+            c_ = self.d.contact[i]
+            for g in (c_.geom1, c_.geom2): touching.add(int(self.m.geom_bodyid[g]))
+        for b in self.allseg:
+            if b not in touching: continue
+            R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]
+            v = np.zeros(6); mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
+            vh = v[3:].copy(); vh[2] = 0; th = t.copy(); th[2] = 0; th /= np.linalg.norm(th) + 1e-9
+            vt = (vh @ th) * th; self.d.xfrc_applied[b, :3] = -self.drag * (vt + self.ratio * (vh - vt))
+
+    def act(self, k, j, sign):          # joint move for worm k
+        self.angles[k][j] = np.clip(self.angles[k][j] + sign, -2, 2); self._run()
+
+    def set_stick(self, k, end, on):    # end 0 = tail segment, 1 = head segment
+        self.stick[k][end] = int(on); self._run()
+
+    def pts(self, k):
+        return np.array([self.d.site(f"w{k}m{i}").xpos.copy() for i in range(self.ns[k] + 1)])
