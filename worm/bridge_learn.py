@@ -19,7 +19,7 @@ for a, (j, s) in enumerate(A):
     Q = P.copy(); Q[:, j] = np.clip(Q[:, j] + s, -2, 2); NXT[:, a] = (Q + 2) @ PW
 FALLPEN = float(os.environ.get("FALLPEN", 0.3)); PEN = float(os.environ.get("PEN", 0.002))
 BUDGET = int(os.environ.get("BUDGET", 12000)); EP = 150
-CENTER = float(os.environ.get("CENTER", 0))   # disclosed shaping: penalise moving away from the deck's centre line
+CENTER = float(os.environ.get("CENTER", 0)); FALLPEN2 = float(os.environ.get("FALLPEN2", 0.02))   # disclosed shaping: penalise moving away from the deck's centre line
 Z = B.H - 0.008
 
 def make(deck, x0, dy, hd):
@@ -47,13 +47,28 @@ def feats(post, st, a, law):
     if law == "post+steerXyaw": f.append(5120 + (st * 5 + (P[post, 1] + 2)) * 8 + a)  # up to 600
     return f
 
-def fit(S, St, Aa, y, law):
+def fit(S, St, Aa, y, law, Sn=None):
     nf = 5720; X = np.zeros((len(y), nf)); r = np.arange(len(y))
     for i in range(len(y)):
         for c in feats(S[i], St[i], Aa[i], law): X[i, c] = 1
     used = X.any(0); Xu = X[:, used]
     coef = np.zeros(nf); coef[used] = np.linalg.solve(Xu.T @ Xu + 1e-3 * np.eye(Xu.shape[1]), Xu.T @ y)
     cnt = np.zeros((625, 8)); np.add.at(cnt, (S, Aa), 1)
+    if os.environ.get("PLANV") == "2" and Sn is not None:     # plan jointly over (steer, posture): learned P(steer' | steer, move)
+        T = np.full((NST, 8, NST + 1), 0.1); np.add.at(T, (St, Aa, np.where(Sn < 0, NST, Sn)), 1); T /= T.sum(2, keepdims=True)
+        R = np.zeros((NST, 625, 8))
+        for st in range(NST):
+            for a in range(8):
+                R[st, :, a] = coef[np.arange(625) * 8 + a]
+                if law != "post": R[st, :, a] += coef[5000 + st * 8 + a]
+                if law == "post+steerXyaw": R[st, :, a] += coef[5120 + (st * 5 + (P[:, 1] + 2)) * 8 + a]
+        R -= PEN / np.sqrt(cnt + 1)[None]
+        R -= FALLPEN2 * T[:, :, NST][:, None, :]                  # expected fall cost of a move in this steer state
+        V = np.zeros((NST, 625))
+        for _ in range(100):
+            EV = np.einsum("tan,nsa->tsa", T[:, :, :NST], V[:, NXT])  # E over next steer of V[next steer, next posture]
+            V = (R + 0.97 * EV).max(2)
+        return (R + 0.97 * EV).argmax(2)
     pol = np.zeros((NST, 625), int); posts = np.arange(625)
     for st in range(NST):
         R = np.zeros((625, 8))
@@ -81,7 +96,7 @@ def drive(pol, deck, x0, dy, hd, n=900):
 HELD = [(-0.75, 0.035, 6), (-0.75, -0.035, -6), (-0.72, 0.0, 9), (-0.78, 0.0, -9), (-0.75, 0.02, -4), (-0.75, -0.02, 4), (-0.7, 0.045, 0), (-0.8, -0.045, 0)]
 
 def run(seed):
-    rng = np.random.default_rng(seed); tried = Counter(); S, St, Aa, y = [], [], [], []; used = 0
+    rng = np.random.default_rng(seed); tried = Counter(); S, St, Aa, y, Sn = [], [], [], [], []; used = 0
     TDS = [(0.01, 2), (-0.01, -2)] if os.environ.get("TDV") != "2" else [(0.03, 6), (-0.03, -6), (0.0, 0)]
     TDL = 600 if os.environ.get("TDV") != "2" else 900
     n_babble = BUDGET - 3 * len(TDS) * TDL
@@ -93,12 +108,12 @@ def run(seed):
             a = best[rng.integers(len(best))]; tried[(post, st, a)] += 1
             j, s = A[a]; w.act(b, j, s); p1 = w.pts(b); used += 1
             f = fell(p1); r = float(p1[:, 0].mean() - p0[:, 0].mean()) - (FALLPEN if f else 0) - CENTER * (abs(p1[:, 1].mean()) - abs(p0[:, 1].mean()))
-            S.append(post); St.append(st); Aa.append(a); y.append(r)
+            S.append(post); St.append(st); Aa.append(a); y.append(r); Sn.append(steer(p1) if not f else -1)
             if f or crossed(p1) or used >= n_babble: break
-    S, St, Aa, y = map(np.array, (S, St, Aa, y)); out = {}
+    S, St, Aa, y, Sn = map(np.array, (S, St, Aa, y, Sn)); out = {}
     trial = {}
     for law in ("post", "post+steer", "post+steerXyaw"):
-        pol = fit(S, St, Aa, y, law); out[law] = pol
+        pol = fit(S, St, Aa, y, law, Sn); out[law] = pol
         trial[law] = sum(10 * drv[0] + drv[1] for drv in (drive(pol, True, -0.75, d_, h_, TDL) for d_, h_ in TDS))   # training starts; crossing counts
     law = max(trial, key=trial.get); pol = out[law]
     ev = [drive(pol, True, *h) for h in HELD]; ev0 = [drive(pol, False, *h) for h in HELD]

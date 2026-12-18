@@ -1201,3 +1201,6 @@ The best seeds (910, 912, 914) move about 0.65 m and stop or slide; test-drive s
 
 ## (actual ~03:30) Round 157: fresh-pool bridge replication (new controller seeds 600–1199, 24 × 4 starts): REPLICATES
 2 stiff deck worms **18/96 (19%)** (10/24 controllers) · 1 worm **0/96** · none **0/96**. Director #6 predicted 18% / 2% / 0% ✔ (hit rate 6/9). Combined over both pools: 2 worms 37/192, 1 worm 1/192, none 0/192.
+
+## (actual ~03:35) Round 158 (started): learner v5, the diagnosed fix: joint planning over (steer state, posture)
+Write-ups were done by 03:30, leaving 3 h before the freeze, so I'm trying the top next step despite Director #6's "stop the learner" (that advice assumed the time was needed for writing). v5: learned steer transitions P(steer'|steer, move), including falling as an outcome; value iteration jointly over 15 × 625 states; expected fall cost 0.02 per move (about 30× per-move progress, not 400×); narrow babbling; stay-centred term 1.0; crooked test drives. My prediction: 1/8 seeds cross at least once.
