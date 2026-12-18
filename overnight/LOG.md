@@ -1046,3 +1046,6 @@ Best both-planes wave **8.93** (n=382) · best pitch-only 11.92 (n=165) · **bes
 
 ## (actual ~18:40) Round 113: can this body climb at all? Wave search with a 1.2 cm step (400 controllers): NO
 Best "distances" (5.4) came from worms turning sideways and sliding along the channel between the two steps (final x 0.04–0.23; no marker beyond a step). **Zero controllers crossed.** So the climbing failures (Rounds 105–107) are a body limit, not a learner limit. One body change allowed (Director): stronger joint servos (kp 1.5 → 5), with a crossing count; running.
+
+## (actual ~18:45) Round 114: stronger servos (kp 5): still **0 of 400** wave controllers cross the 1.2 cm step
+Climbing is dropped for this body (Director rule). Hypothesis for later hardware design: the low-friction wheels give no traction to push the body up an edge; climbing needs a body that can grip or press (e.g. a grippy front wheel or a lifting leg), not a better learner.
