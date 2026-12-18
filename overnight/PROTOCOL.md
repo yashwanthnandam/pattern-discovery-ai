@@ -43,6 +43,11 @@ Tasks that ONE worm physically cannot do, so success requires cooperation. Order
 **Task B (stretch): button and door, division of labour.** One worm must stay on a pressure pad to keep a door open while the other goes through.
 Neither can do it alone; it needs different roles. Pass: the pair gets through on ≥6/8; one worm alone gets through on 0/8.
 
+**Task C (user idea ~22:45: rolling and forming a bridge to cross a gap).** Planned as the next milestone, not tonight's main goal, because it needs
+a body that can attach (sticky or hooking ends) and climb onto another worm; tonight's bodies can't even climb a small step. Tonight only, if time
+allows: a cheap feasibility gate. Is there a gap that one worm falls into or can't cross but two joined worms can cross? Log yes or no and what body
+changes a real bridge would need.
+
 Deliverable by 08:00: plain-language result in MORNING.md and FINAL.md, plus an animation on the visual page. Report honestly; failure is fine.
 Finish and log the current 40%-failure cross test first.
 
