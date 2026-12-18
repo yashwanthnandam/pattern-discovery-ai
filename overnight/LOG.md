@@ -1192,3 +1192,9 @@ Most seeds learned to barely move (progress ≈0.02 m in 900 moves): with a larg
 
 ## (actual ~02:45) Round 155: learner v3 (as v2, fall penalty 0.3): 0/64, same as v2
 Nearly identical to v2: most seeds barely move. The posture-only law gets the same test-drive scores in v2 and v3, so the fall penalty is not the cause; the wide babbling distribution seems to degrade the posture law (v1 with narrow babbling moved about 0.6 m). Step-back: Director #6 called.
+
+## (actual ~02:55) Director #6 (step back)
+Audit: my claim "the fall penalty isn't the cause" was wrong. The penalty (0.3–1.0) is 400–1,400× the per-move progress (about 0.7 mm), and wide babbling makes falls frequent, so it swamps the posture law. A deeper flaw: value iteration holds the steer bin fixed and the reward is progress only, so the learner cannot represent "re-centre now". Held-out starts were also harder than the replication's. Hit rate 4/7. Plan: (1) learner v4, one shot: narrow babbling, no fall penalty, reward = Δx − 1.0·Δ|offset| (a *disclosed* stay-centred term), 15 steer bins, crooked test drives; also evaluated on the replication starts [prediction about 3/64, fail]; then stop the learner. (2) Fresh-pool replication: new controller seeds, 2 / 1 / 0 deck worms [18% / 2% / 0%]. (3) Animation, page, MORNING/FINAL. Deck worms acting = tomorrow.
+
+## (actual ~03:15) Round 156: learner v4 (narrow babble, no fall penalty, disclosed stay-centred reward, 15 steer bins): 0/64; replication starts 0/32. LEARNER STOPPED
+The best seeds (910, 912, 914) move about 0.65 m and stop or slide; test-drive selection mostly picks the steering-free law. Director #6 predicted about 3/64, fail ✔ (hit rate 5/8). Conclusion: our tabular posture learner did not learn to cross the bridge in 4 versions (0/256 total). Diagnosed limits: steering must be planned across steer states (value iteration held them fixed), and falls are rare, heavy events relative to mm-scale progress.

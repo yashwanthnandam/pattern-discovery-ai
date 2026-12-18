@@ -19,6 +19,7 @@ for a, (j, s) in enumerate(A):
     Q = P.copy(); Q[:, j] = np.clip(Q[:, j] + s, -2, 2); NXT[:, a] = (Q + 2) @ PW
 FALLPEN = float(os.environ.get("FALLPEN", 0.3)); PEN = float(os.environ.get("PEN", 0.002))
 BUDGET = int(os.environ.get("BUDGET", 12000)); EP = 150
+CENTER = float(os.environ.get("CENTER", 0))   # disclosed shaping: penalise moving away from the deck's centre line
 Z = B.H - 0.008
 
 def make(deck, x0, dy, hd):
@@ -91,7 +92,7 @@ def run(seed):
             c = [tried[(post, st, a)] for a in range(8)]; best = [a for a in range(8) if c[a] == min(c)]
             a = best[rng.integers(len(best))]; tried[(post, st, a)] += 1
             j, s = A[a]; w.act(b, j, s); p1 = w.pts(b); used += 1
-            f = fell(p1); r = float(p1[:, 0].mean() - p0[:, 0].mean()) - (FALLPEN if f else 0)
+            f = fell(p1); r = float(p1[:, 0].mean() - p0[:, 0].mean()) - (FALLPEN if f else 0) - CENTER * (abs(p1[:, 1].mean()) - abs(p0[:, 1].mean()))
             S.append(post); St.append(st); Aa.append(a); y.append(r)
             if f or crossed(p1) or used >= n_babble: break
     S, St, Aa, y = map(np.array, (S, St, Aa, y)); out = {}
@@ -101,6 +102,8 @@ def run(seed):
         trial[law] = sum(10 * drv[0] + drv[1] for drv in (drive(pol, True, -0.75, d_, h_, TDL) for d_, h_ in TDS))   # training starts; crossing counts
     law = max(trial, key=trial.get); pol = out[law]
     ev = [drive(pol, True, *h) for h in HELD]; ev0 = [drive(pol, False, *h) for h in HELD]
+    evr = [drive(pol, True, -0.75, d_, h_) for d_, h_ in ((0.03, 5), (-0.03, -5), (0.03, -5), (-0.03, 5))]
+    print(seed, 'replication starts crossed', sum(e[0] for e in evr), '/4', flush=True)
     if os.environ.get("SAVEPOL"):
         import pickle; pickle.dump(out, open(f"{os.environ['SAVEPOL']}_{seed}.pkl", "wb"))
     print(seed, "why:", [e[3] for e in ev], flush=True)
