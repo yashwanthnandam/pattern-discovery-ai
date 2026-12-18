@@ -18,6 +18,7 @@ if os.environ.get("REL", "colour") == "kind":   # relations between ALL same-kin
     REL_PAIRS = [p for cols in KIND.values() for p in itertools.combinations(cols, 2)]
 else:
     REL_PAIRS = list(itertools.combinations(COL, 2))
+COND_COST = float(os.environ.get("COND_COST", 2))   # description cost of one condition, in units of explained examples
 TRAIN_COLOURS, TEST_COLOURS = {0, 1, 2, 3}, {4, 5}
 SELF_OF = {0: F.index("front_type"), 1: F.index("front_colour"), 2: F.index("front_state"),
            3: F.index("carry_type"), 4: F.index("carry_colour")}
@@ -64,10 +65,10 @@ def fit_rules(X, y, self_col, relations, max_rules=40):
                 continue
             # description length: each rule costs ~ its conditions; a rule that replaces several colour-specific
             # rules wins because it fixes their points at once
-            score = (fix - 2 * len(p), -len(p))
+            score = (fix - COND_COST * len(p), -len(p))
             if best is None or score > best[0]:
                 best = (score, p, int(np.flatnonzero(ex)[0]), m)
-        if best is None:
+        if best is None or best[0][0] <= 0:                # a rule must pay for its own description
             break
         _, p, o, m = best
         rules.append(([conds[i] for i in p], outs[o]))

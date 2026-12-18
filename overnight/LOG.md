@@ -500,3 +500,12 @@ Stated prior: the carried object is **not visible in MiniGrid pixels**. The agen
 Passes the Director's bar (≥ 0.85 and within 0.05 of symbolic: symbolic Round 20 gave 0.973 / 0.930). **The central limitation is lifted for this domain: starting from pixels, discovered objects + Occam laws transfer to unseen colours.**
 Caveats: MiniGrid's clean tile-structured rendering makes perception easy (ARC-AGI-3 frames are not tile-aligned this way); not yet tested: a CNN on raw pixels, or noise and tile-size robustness.
 Next (Director step 3): the agent from egocentric RGB with partial view and learned kinematics, vs PPO on the same view at matched budgets.
+
+## 10:12 Round 34: full agent FROM PIXELS with PARTIAL view (`minigrid/pagent.py`), first results
+Sees only its egocentric RGB view; builds its own map by dead reckoning ("did I move?" read off the view shift); goal = "toggle something the model says will change" (the mission is just "open the door");
+learned laws over perceived objects; occluding shapes are estimated from data. Stated priors: turning rotates the agent; carry is inferred from "pickup made it vanish".
+Fixes: (1) **episodic memory**: the exact (features, action) → observed outcome overrides the general laws in planning, which stops infinite replanning on a wrong law (e.g. "walls can be picked up"); (2) planner search capped at 8000 states.
+Mixed exploration (30% uniform), 40k steps, 4 seeds × 6 unseen-colour levels: **0.17** (seeds 0.67, 0, 0, 0). Failing seeds learned tangles of coincidental relational rules, so no believable plan for opening the door was found.
+Tried a stronger MDL cost per condition (symbolic key choice, 20k): cost 2 → 0.70, 4 → 0.73, 8 → 0.48. **Not the fix**: the problem is scarce door evidence, not the penalty.
+Since episodic memory now catches wrong laws, I'm trying the original door-focused exploration again: seed 42 went 0 → 2/5. The full 4-seed run is in progress.
+Decided not to run PPO from pixels: symbolic-view PPO (which even sees the carried object) already solves ~0–26% at 100k frames, so a pixel PPO at matched budget can't change the conclusion.
