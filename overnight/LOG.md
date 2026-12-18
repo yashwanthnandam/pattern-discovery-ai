@@ -366,3 +366,10 @@ Next: turn the laws into an **agent**: plan with the learned model to solve Baby
 **Result:** after a few minutes of random play with 4 colours, the agent knows *why* a key opens a door ("same colour") and uses it correctly for colours it has never seen.
 Standard learners trained on the same data choose no better than chance. This is the clearest, most reproducible "discovered law → correct new decision" result so far.
 Open question (links to earlier curiosity work): with scarce evidence (20k), a curious agent could run the discriminating experiment itself (try a non-green key on its own-colour door) instead of needing 2× more data.
+
+## 06:37 Round 22: curiosity (query-by-committee) to resolve the scarce-evidence ambiguity: NEGATIVE
+`minigrid/curious.py`: a committee of 3 law-sets (2 bootstrap rule lists with relations + 1 without), refitted every 4000 steps; the agent takes the action the committee disagrees about (80%), otherwise the passive policy. Same 20k budget, 8 seeds.
+Right-key rate: **passive 0.781, curious 0.746.** Curiosity fixed seeds 2 and 4 (0.39→1.00, 0.43→0.91) but broke 3 and 7 (1.00→0.20, 1.00→0.42); seed 8 neither.
+Why: the committee disagrees about many outcomes (~6000 curious steps), most of them irrelevant to the door law, so the experiments are spread thin and change which coincidences appear.
+Consistent with the overnight verdict: **curiosity as generic disagreement-seeking is not more accurate than broad exploration**; what reliably works is more evidence (40k → 8/8).
+Roadmap for this track is exhausted, so calling the Director.
