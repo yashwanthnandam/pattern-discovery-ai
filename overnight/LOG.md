@@ -1055,3 +1055,9 @@ Climbing is dropped for this body (Director rule). Hypothesis for later hardware
 own −10.4 · own + neighbour joint sign −25.0 (beats own 1/4) · **tuned central sine 62.1** · random −9.5.
 - Both learners are at or below random. With Round 108 (Swimmer-v5), this gives a consistent scope statement: **our posture-based learner works for quasi-static bodies (each move settles; our crawling worms) and fails on dynamic ones (swimmers, where momentum and phase carry over).** That's a real limitation for the mission and for any outside claim.
 - Practical note: MaMuJoCo writes and deletes a temporary XML on creation, so creating it in parallel processes collides; one env per process, staggered.
+
+## (actual ~19:05) Round 116: the learner discovers WHAT TO WATCH on Swimmer-v5 (`worm/swimmer_feat.py`)
+Candidate features: two joint angles, two joint-velocity signs, body angular-velocity sign, forward-speed tercile, previous action. Greedy forward selection by 1000-step test drives (counted in the budget), on one 20k curious-babbling dataset, with wariness. Seeds 0–3:
+**discovered features 44.0** vs fixed posture 20.9 (better 4/4; 2.1×). Chosen sets differ: {a2, a1, v2}, {w}, {a2, v1}, {pa, vx}. Total env steps 33–42k.
+Fair baseline at 40k steps: **tuned sine 96.5**. So choosing what to watch doubles the learner, but it's still about 2× below a tuned oscillator on a dynamic task.
+- Interpretation: the right idea (discover the state variables, not just the law) and a real gain, but tabular, coarse features can't match a smooth periodic controller. A phase/oscillator concept would have to be *invented* by the learner, which is an open problem and a good long-term target.
