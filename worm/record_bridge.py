@@ -5,7 +5,7 @@ os.environ.update(FLUSH="1", D="0.018", CRACK="0.001")
 import mj_bridge as B, bridge_search as S, bridge_wide as W
 def rec(seed, nA, k=0):
     c = S.cand(seed); Am, P, phi, js, gh, gy, mb = c; z = B.H - 0.008; dy = [0.0, 0.02, -0.02][k]
-    As = {0: [], 2: [(5, -0.095, -0.085, z), (5, -0.095, 0.085, z)]}[nA]
+    As = {0: [], 2: [(5, -0.095, -0.085, z), (5, -0.095, 0.085, z)], 3: [(5, -0.095, y_, z) for y_ in (-0.17, 0.0, 0.17)]}[nA]
     w = B.World(As + [(5, -0.75, dy)], gap=0.3, sticky=True); b = len(As)
     for a in range(nA):
         for q in range(4): w.m.actuator_gainprm[6 * a + q, 0] = 10; w.m.actuator_biasprm[6 * a + q, 1] = -10
