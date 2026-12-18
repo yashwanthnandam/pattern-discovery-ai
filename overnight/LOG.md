@@ -935,3 +935,5 @@ Each worm learns P(neighbour rhythm at my next turn | now) from experience, and 
 own 10.50 · rhythm 8.18 (3/8) · p0 10.09 (3/8) · predict 11.07 (4/8) · **selected by test drive 14.47 (6/8)** · own on-policy 12.32 · predict on-policy 14.90 (7/8).
 - Which fixed law wins changes from one seed set to the next; at 8 pairs, noise dominates differences between fixed laws.
 - **What does replicate across sets is choosing the law by test drive**, here and in Rounds 84–87 (the search from solo knowledge, which is test-drive based). Retract "predict is the best law so far" (Round 94).
+
+## (actual ~16:20) User asked: "only testing in 2D?" Yes: toy physics is 2D, and MuJoCo was planar (slide x/y + hinge z, no gravity). Added to FINAL as a limitation; next step is 3D with gravity (first test: discover lifting the head over a step).
