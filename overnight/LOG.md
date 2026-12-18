@@ -895,3 +895,11 @@ Two MuJoCo worms joined rigidly (9-marker chain, joint 3 held), 20% servo failur
 - Discovered beats own-only 8/8 and hand-written 7/8, in full physics. Laws found: p0 in 5/8, (p1·p2) or (p0·p1) pair terms in 4/8; every pair added some partner term.
 - Own-only is much weaker in MuJoCo than in toy physics (3.1 vs about 9), so in real contact physics ignoring the partner hurts more.
 - The first 10k attempt timed out (MuJoCo runs about 32 moves/s); the 5k version took 8.8 minutes on 8 processes.
+
+## (actual ~16:00) Round 90: 3-worm chains with test-drive law selection (`worm/chain.py`, toy physics, seeds 200–207, 5k babble per worm)
+| N | own only | rhythm law (p1·p2) | boundary law (p0) | selected by 3 test drives |
+|---|---|---|---|---|
+| 2 | 9.80 | **13.91** (7/8) | 10.09 (5/8) | 13.16 (5/8) |
+| 3 | 16.58 | 12.00 (3/8) | 13.45 (3/8) | 17.41 (4/8) |
+- Test-drive selection protects against bad laws: 3-chains end up at own-only level instead of worse. But **no neighbour law helps a 3-chain** with this local planner.
+- Leading hypothesis: with N=3, both neighbours move between a worm's turns, so the neighbour context it planned on is stale, while a pair partner moves exactly once. Next test, not run: plan on the *predicted* neighbour posture, or let worms move simultaneously.

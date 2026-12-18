@@ -31,6 +31,14 @@ def rhythm_joints(k, N):
     return out
 
 
+def boundary_joints(k, N):
+    """each neighbour's connector-side joint (p0), encoded as a degenerate pair"""
+    out = []
+    if k > 0: out.append([4 * (k - 1) + 2] * 2)
+    if k < N - 1: out.append([4 * (k + 1)] * 2)
+    return out
+
+
 def axis_disp(p0, p1):
     ax = p0[-1] - p0[0]; ax /= np.linalg.norm(ax) + 1e-9
     return float((p1.mean(0) - p0.mean(0)) @ ax)
@@ -52,7 +60,8 @@ def fit_policy(recs, N, law):
         rows = [r for r in recs if r[0] == k]
         S = np.array([r[1] for r in rows]); A = np.array([r[2] for r in rows]); y = np.array([r[3] for r in rows])
         nbrs = (rhythm_joints(k, N) if law == "pairlaw" else
-                rhythm_joints(k, N)[-1:] if law == "onenbr" else [])      # onenbr: only the front (else back) neighbour
+                rhythm_joints(k, N)[-1:] if law == "onenbr" else
+                boundary_joints(k, N) if law == "p0" else [])      # onenbr: only the front (else back) neighbour
         nf = 750 + 150 * len(nbrs)
         X = np.zeros((len(rows), nf)); idx = np.arange(len(rows))
         X[idx, own_ix(S[:, own_joints(k)]) * 6 + A] = 1
@@ -81,8 +90,8 @@ def fit_policy(recs, N, law):
     return choose
 
 
-def drive(choose, N, seed, turns):
-    w = chain(N, seed); w.rng = np.random.default_rng(99); p0 = w.pts.copy()
+def drive(choose, N, seed, turns, rs=99):
+    w = chain(N, seed); w.rng = np.random.default_rng(rs); p0 = w.pts.copy()
     for t in range(turns):
         k = t % N; a = choose(tuple(w.angles), k); w.act(own_joints(k)[a[0]], a[1])
     return float(np.linalg.norm(w.pts.mean(0) - p0.mean(0)))
@@ -92,11 +101,12 @@ if __name__ == "__main__":
     S0 = int(os.environ.get("S0", 200))
     for N in [int(x) for x in sys.argv[1].split(",")]:
         for per_worm in [int(x) for x in sys.argv[2].split(",")]:
-            res = {"own": [], "pairlaw": [], "onenbr": []}
+            res = {"own": [], "pairlaw": [], "p0": [], "selected": []}
             for seed in range(S0, S0 + 8):
-                recs = babble(N, seed, per_worm * N)
-                for law in res:
-                    res[law].append(drive(fit_policy(recs, N, law), N, seed, 100 * N))
-            wins = sum(p > o for p, o in zip(res["pairlaw"], res["own"]))
-            print(f"N={N} worms, {per_worm} babble moves per worm: own-only {np.mean(res['own']):.2f}  "
-                  f"pair law (all neighbours) {np.mean(res['pairlaw']):.2f} (wins {wins}/8)  one neighbour {np.mean(res['onenbr']):.2f} (wins {sum(p > o for p, o in zip(res['onenbr'], res['own']))}/8)", flush=True)
+                recs = babble(N, seed, per_worm * N); trial = {}
+                for law in ("own", "pairlaw", "p0"):
+                    pol = fit_policy(recs, N, law)
+                    res[law].append(drive(pol, N, seed, 100 * N))
+                    trial[law] = np.mean([drive(pol, N, seed, 40 * N, 7 + r) for r in range(3)])   # test drives (different noise)
+                res["selected"].append(res[max(trial, key=trial.get)][-1])
+            print(f"N={N}, {per_worm}/worm: " + "  ".join(f"{k} {np.mean(v):.2f} (>own {sum(a > b for a, b in zip(v, res['own']))}/8)" for k, v in res.items()), flush=True)
