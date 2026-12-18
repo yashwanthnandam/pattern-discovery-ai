@@ -64,6 +64,19 @@ The first three bench tests are camera jitter, servo repeatability, and whether 
 
 For your long-term vision, many organisms that hang onto each other, form shapes and help each other in ways we can't imagine, add magnets at the head and tail of each worm, so they can later choose to attach and let go.
 
+## This afternoon: can the organisms find the right way of thinking about each other?
+
+With two joined worms, the right "law" matters a lot. A middle-sized law, "my own half, plus just the one joint of my partner that touches me", learned with far less practice than a big one. Three findings, two of them honest failures:
+- **Choosing between laws by prediction picked the wrong one.** Choosing by a short test drive, keeping whichever law actually crawls best, picked the right one in 15 of 16 cases. That echoes a known research point: judge a model by what it lets you do.
+- **But I had written the candidate laws myself.** When the worms had to build their law step by step, they found the right ingredient in only 5 of 8 pairs and fell short of the pass bar.
+- **A correction:** on fresh worm pairs, even my hand-written law didn't beat simply letting each worm keep its solo crawl, at 5,000 practice moves. A real benefit of learning together appeared only with about 20,000 moves.
+
+A first try at "two joined worms bridge a gap one worm can't" was confounded: without steering, the worms didn't even head toward the gap. That test needs steering on the joined body first.
+
+## About using open-weight models
+
+You asked whether we could use existing open models, for example from Hugging Face. We already use open tools: the physics engine and the benchmarks. I kept the learner itself built from scratch, because a big pretrained model already knows so much from human data that we couldn't tell whether anything was discovered. Two safe uses: open vision models as the real worm's eyes, and open models as a fair comparison. One real fork in the road is yours to decide: letting a language model propose candidate laws for the worms to test. That would likely be faster and stronger, but less self-discovered.
+
 ## Honest place in the world
 
 - **Prior work:** a robot discovering its own body was shown by Bongard and Lipson in 2006. Recovering from damage, telling self from others, and learned snake gaits all have earlier research too. Swarms that form shapes exist, such as Kilobots and M-Blocks, but there the shapes are designed by people.
@@ -73,5 +86,5 @@ For your long-term vision, many organisms that hang onto each other, form shapes
 ## Recommended next steps
 
 1. Build one worm (about ₹3,000) and run the three bench tests.
-2. In simulation: make the learner generalise across poses, so that bigger bodies and groups don't need huge amounts of practice.
+2. In simulation: make the learner generalise across poses AND discover the shape of its own laws, so bigger bodies and groups don't need huge amounts of practice. Add steering on joined bodies, then retry the gap-crossing test.
 3. Add attach-and-release magnets, and let curiosity, not my goals, drive what the organisms try together.
