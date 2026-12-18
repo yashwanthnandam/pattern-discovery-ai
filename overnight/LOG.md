@@ -1131,3 +1131,7 @@ own 1.34 · hand 2.44 · discovered 1.06 · tuned wave 5.08 (same as at normal s
 | 0.4 / 0.2 | 2.15 | 2.37 | 1.87 |
 | 0.2 / 0.4 | 2.06 | 5.55 | **10.64** |
 - **The collapse is in LEARNING, not execution**: a law learned at 20% failure executes fine at 40% (10.6, about 2× the tuned wave at 40%, 5.08). Learning from 40%-failure experience is what breaks it (both the fit and the test-drive search are polluted by no-op moves). Next: learn only from moves that visibly took (the worm can see when a joint didn't move).
+
+## (actual ~22:45) Round 134: 40%-failure FIX: learn only from moves that visibly took (CLEAN=1), seeds 620–627, 5k: PASS
+own 3.78 · hand 8.24 · **discovered 8.60** [11.7, 9.8, 7.7, 10.0, 11.3, 3.5, 10.4, 4.3] vs tuned wave 5.08: **beats the wave 7/8** (was 1/8), beats own 7/8.
+- The worm can see when a joint didn't move, so it discards those practice moves (moves at a joint limit are kept). The headline now passes **4/4 harsh conditions**. Check pending: does CLEAN hurt at the normal 20% failure (seeds 600–607, previous 12.87)?
