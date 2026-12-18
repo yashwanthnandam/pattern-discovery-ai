@@ -7,13 +7,14 @@ import mj_bridge as B, bridge_search as S, mujoco
 STARTS = [(0.03, 5), (-0.03, -5), (0.03, -5), (-0.03, 5)]
 def trial(a):
     seed, si, cond = a; Am, P, phi, js, gh, gy, mb = S.cand(seed); dy, hd = STARTS[si]; z = B.H - 0.008
-    As = {"2stuck": [(5, -0.095, -0.085, z), (5, -0.095, 0.085, z)], "2limp": [(5, -0.095, -0.085, z), (5, -0.095, 0.085, z)],
+    two = [(5, -0.095, -0.085, z), (5, -0.095, 0.085, z)]
+    As = {"2stuck": two, "2limp": two, "2stiff_nogrip": two, "2grip_soft": two,
           "1stuck": [(5, -0.095, 0, z)], "none": []}[cond]
     w = B.World(As + [(5, -0.75, dy)], gap=0.3, sticky=True); b = len(As)
-    if cond != "2limp":
-        for a_ in range(len(As)):
+    for a_ in range(len(As)):
+        if cond in ("2stuck", "1stuck", "2stiff_nogrip"):
             for q in range(4): w.m.actuator_gainprm[6 * a_ + q, 0] = 10; w.m.actuator_biasprm[6 * a_ + q, 1] = -10
-            w.stick[a_][:] = 1
+        if cond in ("2stuck", "1stuck", "2grip_soft"): w.stick[a_][:] = 1
     qa = w.m.jnt_qposadr[w.m.body_jntadr[w.m.body(f"w{b}s0").id]]; th = np.radians(hd)
     w.d.qpos[qa + 3:qa + 7] = [np.cos(th / 2), 0, 0, np.sin(th / 2)]; mujoco.mj_forward(w.m, w.d); w._run()
     for t in range(900):
@@ -27,6 +28,6 @@ def trial(a):
 if __name__ == "__main__":
     with Pool(8) as p:
         sc = p.map(S.fwd, range(600)); good = [s for s, dx, dy in sorted(sc, key=lambda x: -x[1]) if dx > 0.15 and dy < 0.1][:24]
-        for cond in ("2stuck", "none", "1stuck", "2limp"):
+        for cond in os.environ.get("CONDS", "2stuck none 1stuck 2limp").split():
             r = p.map(trial, [(s, si, cond) for s in good for si in range(4)])
             print(f"{cond:7s}: crossed {sum(r)}/{len(r)} = {100 * sum(r) / len(r):.0f}%   controllers with >=1 crossing: {sum(1 for i in range(len(good)) if sum(r[4 * i:4 * i + 4]))}/{len(good)}", flush=True)

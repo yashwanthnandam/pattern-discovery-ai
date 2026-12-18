@@ -1179,3 +1179,6 @@ Plan (predictions in brackets): (1) replication, 24 controllers × 4 fresh start
 | none | 0/96 | 0/24 | 0% ✔ |
 | **2 worms, limp (not gripping, normal servos)** | **0/96** | 0/24 | 10% ✘ |
 - Significant now (19/96 vs 0/96, p < 1e-5). Crossing needs **two** worms side by side, **and they must actively hold** (limp deck worms give 0%), so they are not mere planks. Confound: "limp" removes both grip and stiffness; separate them next. Director #5 hit rate 3/4 this round (cumulative 4/6).
+
+## (actual ~01:18) Round 151: B LEARNS to cross (Director #5 step 2, `worm/bridge_learn.py`, 12k moves, 8 seeds × 8 held-out starts): FAIL
+Crossed **0/64** with the deck (no deck 0/64). Typical progress 0.6–0.7 m (it reaches the deck/gap region, about halfway; crossing needs about 1.2 m); seed 906 learned to go backwards. Test-drive selection picked post / post+steer / post+steerXyaw about evenly. Director predicted 3/8: ✘ (hit rate 4/7). Diagnosing how runs end (fall vs stall).
