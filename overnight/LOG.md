@@ -1155,3 +1155,14 @@ What was built and learned (`worm/mj_bridge.py`, `bridge_*.py`):
 - Inchworm gaits (stick, extend, stick, pull): an up-down hump lifts the feet off the ground (wrong); the corrected anchoring order gives 1.7 cm/cycle; a sideways S-bend gives 2.8 cm/cycle; none crosses.
 - "Flush" bridge (A lying in a shallow slot, level with the platforms): no climbing needed. With a stiff bridge worm, B's head reaches the far platform (0.41 m) on 8/8 but then falls: open-loop and simple feedback steering all veer B off at an angle (up to 0.5 m sideways). No steering setting crossed (0/8 × 6 settings). B alone always falls (0/8).
 - **Honest status:** the physical ingredients now exist (gripping feet that hold a bridge; a crossing worm that gets to the far end). The missing piece is *straight travel / steering* along a narrow beam. That's what a learner sensing its offset and heading relative to A should learn, so far the scripted gate (step 2) is 0/8. (I first wrote that I was switching to the fallback at "02:20"; that was a clock misreading. It was 23:40, and the Director's switch criterion is 02:30, so the bridge continues.) Next: a random search over crawl wave + steering feedback on the flush bridge, to find whether ANY controller crosses.
+
+## (actual ~00:30) Rounds 145–149: BRIDGE PHYSICS WORKS: a 3-worm bridge (2 worms side by side as the deck, a 3rd crosses)
+- Random search over crawl + steering found 0/64 crossers. Pre-screening for forward crawlers: still 0/24 on a 1-worm bridge. **Rendered image** of the stuck moment: B's nose caught on A's segment cracks and on a 3 mm step down to the bridge, then B buckled sideways.
+- Fixes (body/terrain, not controller): segment cracks 8 mm → 2 mm (CRACK=0.001); slot depth matched so the bridge deck is level with the platforms within 1 mm (D=0.018); a wide deck from 2 bridge worms side by side.
+- **Gate (16 forward-crawling controllers × 2 starts, gap 0.3 m):**
+| deck | controllers that get B across (≥1 of 2 starts) | from both starts |
+|---|---|---|
+| no bridge | 0/16 | 0 |
+| 1 bridge worm (16 cm) | 1/16 | 0 |
+| **2 bridge worms side by side (32 cm)** | **5/16** | **2** |
+- Failing runs now reach 0.6–0.8 m (onto the far platform). **Crossing is possible only over other worms' bodies, and works best over two**: a true multi-worm structure. Caveat: the bridge worms are *placed* in the slot (they didn't build it); B's controller is a searched pattern, not yet learned.

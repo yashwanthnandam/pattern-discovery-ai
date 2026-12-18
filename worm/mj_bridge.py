@@ -11,7 +11,7 @@ def worm_xml(k, n, x0, y0, sticky, z0=None):
     body = ""; close = ""
     for i in range(n):
         joint = "" if i == 0 else f'<joint name="w{k}j{i-1}" type="hinge" axis="{"0 1 0" if i % 2 else "0 0 1"}" range="-60 60" damping="0.05"/>'
-        geom = f'<geom type="box" {LOWF} contype="1" conaffinity="3" pos="{L/2} 0 0" size="{L/2 - 0.004} 0.08 0.008" mass="0.05"/>'
+        geom = f'<geom type="box" {LOWF} contype="1" conaffinity="3" pos="{L/2} 0 0" size="{L/2 - float(os.environ.get("CRACK", 0.004))} 0.08 0.008" mass="0.05"/>'
         if os.environ.get("LIP") == "1" and i == 0:          # tapered ends: a thin sloped lip a partner can slide up
             geom += f'<geom type="box" {LOWF} contype="1" conaffinity="1" pos="-0.034 0 -0.001" euler="0 -12 0" size="0.036 0.07 0.002" mass="0.002"/>'
         if os.environ.get("LIP") == "1" and i == n - 1:
@@ -32,9 +32,9 @@ def world_xml(worms, gap, sticky):
     for k, wd in enumerate(worms):
         n, x0, y0 = wd[:3]; b, a = worm_xml(k, n, x0, y0, sticky, wd[3] if len(wd) > 3 else None); bodies += b; acts += a
     if os.environ.get("FLUSH") == "1":       # a shallow slot (ledges 2 cm lower, 0.1 m wide) at each edge: a worm lying in it is flush
-        D = 0.02; plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="-1.55 0 {H/2}"/>'
+        D = float(os.environ.get("D", 0.02)); DR = float(os.environ.get("DR", D)); plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="-1.55 0 {H/2}"/>'
             f'<geom name="ll" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-D)/2}" pos="-0.05 0 {(H-D)/2}"/>'
-            f'<geom name="lr" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-D)/2}" pos="{gap + 0.05} 0 {(H-D)/2}"/>'
+            f'<geom name="lr" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-DR)/2}" pos="{gap + 0.05} 0 {(H-DR)/2}"/>'
             f'<geom name="pr" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="{gap + 1.55} 0 {H/2}"/>')
     else: plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.5 1 {H/2}" pos="-1.5 0 {H/2}"/>'
             f'<geom name="pr" type="box" {LOWF} contype="3" conaffinity="3" size="1.5 1 {H/2}" pos="{gap + 1.5} 0 {H/2}"/>')
