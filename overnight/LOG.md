@@ -708,3 +708,14 @@ Each worm controls only its own 3 joints; turns alternate; joint 3 is a rigid co
 - Learners with the full 6-joint state (b2, c) fail: about 15,600 postures is too sparse for the tabular model even at 20k. "Central = upper bound" doesn't hold with this learner; it needs generalisation across postures (e.g. a factored/rule model), an open problem for the law learner.
 - Linking doesn't make the pair faster per body length than a single worm.
 - Not repeated in MuJoCo: 20k babbling moves on a 9-marker MuJoCo body would take about 40 min per seed.
+
+## 13:35 Round 61: a generalising (factored) central learner for the linked 6-joint body (`worm/linked_factored.py`)
+Reward model = additive (own-half posture × action) + (partner-half posture × action), least squares; transition law = the commanded joint moves one step (clipped). Vectorised value iteration over all 2 × 15,625 states. 8 seeds, segments per 200 turns:
+| | 2k curious | 20k random | **20k curious** |
+|---|---|---|---|
+| factored central | 1.24 | 13.56 (2 seeds fail: 0.5, 0.1) | **16.02** (2 seeds weak: 5.3, 4.0) |
+| (b) independent learners | 2.30 | 7.93 | 11.02 |
+| (a) solo gaits | 7.94 | 6.91 | 7.04 |
+- With enough data, **generalising across postures (a factored law) beats memorising them**: 16.0 vs the tabular central 3.75, and it beats the independent learners (11.0). Curiosity helps again (+18% over random; fewer collapsed seeds).
+- At 2k the factored model is under-determined (1,500 coefficients vs about 1,000 samples per worm) → fails. Data efficiency for big bodies remains open.
+- In body lengths the joined pair (~8 segments) still doesn't beat a single worm (~3 body lengths / 200 moves).
