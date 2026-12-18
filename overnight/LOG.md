@@ -231,3 +231,20 @@ weak point (0.91), and the rule form fixes it while staying readable. Adopt rule
   gives an unbounded counter with [h > 0] in 4/4. No false thresholds.
 - (Process: 10 minutes lost to an inline multiprocessing hang. Pools now always run from script files.)
 - Curiosity screen running: `rare.py`, seeds 500–503, random vs scientist4 vs typeseek, worlds with 3 keys + 2 doors scattered.
+
+### Round 10 result: the rare-situation screen (seeds 500–503, 2000 moves). The key/door chapter closes here.
+| arm | exact | decisive | door | evidence (door with ≥ 2 keys) | tests or trips |
+|---|---|---|---|---|---|
+| random | 1/4 | 0.631 | 0.712 | 0.8 | 0 |
+| scientist4 | 2/4 | 0.691 | 0.759 | 1.8 | 4.2 |
+| typeseek | **3/4** | **0.753** | **0.807** | 2.5 | 79 |
+Even when the decisive experiment is a sequence (two keys, then a door), broad object-visiting still beats hypothesis-driven curiosity.
+Curiosity rarely set up the sequence: 1.8 decisive events vs 2.5 for typeseek. Its tests mostly targeted single-key cases.
+**Verdict on curiosity (10 rounds):** in these worlds, cheap broad exploration ≥ targeted experiments. Curiosity is economical but not more accurate.
+
+## 06:00 PIVOT: away from the hand-made key/door world
+The user caught the loop narrowing onto one toy world, with me designing each variant and each new concept form, i.e. *me* doing the discovering.
+New rules (PROTOCOL "Outside view"): recognised external benchmarks first, plus step-back reviews. Downloaded the ARC-AGI-1 and ARC-AGI-2 public data (Apache-2.0).
+Installed the official ARC-AGI-3 toolkit (local mode, no account). A Director with an outside view is planning the ARC roadmap.
+**Lessons that carry over from key/door:** MDL/Occam as the judge; rule-lists generalise where neural nets don't (Round 9); invent hidden variables
+when compression demands it; update beliefs after every experiment; blame the right cause when a prediction fails.
