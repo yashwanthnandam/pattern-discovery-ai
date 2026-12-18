@@ -242,14 +242,14 @@ Even when the decisive experiment is a sequence (two keys, then a door), broad o
 Curiosity rarely set up the sequence: 1.8 decisive events vs 2.5 for typeseek. Its tests mostly targeted single-key cases.
 **Verdict on curiosity (10 rounds):** in these worlds, cheap broad exploration ≥ targeted experiments. Curiosity is economical but not more accurate.
 
-## 06:00 PIVOT: away from the hand-made key/door world
+## 05:38 PIVOT: away from the hand-made key/door world
 The user caught the loop narrowing onto one toy world, with me designing each variant and each new concept form, i.e. *me* doing the discovering.
 New rules (PROTOCOL "Outside view"): recognised external benchmarks first, plus step-back reviews. Downloaded the ARC-AGI-1 and ARC-AGI-2 public data (Apache-2.0).
 Installed the official ARC-AGI-3 toolkit (local mode, no account). A Director with an outside view is planning the ARC roadmap.
 **Lessons that carry over from key/door:** MDL/Occam as the judge; rule-lists generalise where neural nets don't (Round 9); invent hidden variables
 when compression demands it; update beliefs after every experiment; blame the right cause when a prediction fails.
 
-## 05:55 Round 11: ARC-AGI-1, first solver (`arc/solver.py`): DSL search + learned local rules, ranked by MDL
+## 05:43 Round 11: ARC-AGI-1, first solver (`arc/solver.py`): DSL search + learned local rules, ranked by MDL
 - 29 hand-written primitives (rotations, flips, crop, largest/smallest object, scale, tile, mirror, gravity, symmetry completion, halves), programs of depth ≤ 2,
   a learned colour map, and rule-lists over each cell's 3×3 neighbourhood plus position features (Round 9's learner, extended to 10 colours). Every candidate
   must reproduce all training pairs. The top 2 by description length are submitted (pass@2). The whole 400-task split runs in about 20 s on 8 cores.
