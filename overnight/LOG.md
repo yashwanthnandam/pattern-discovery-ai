@@ -796,3 +796,15 @@ Set-up: two separate worms in convoy (A ahead, B 5 behind), each steering with g
 | **surprise**, crude collisions (a move into the other body is blocked) | **3/8** | 3/8, and **all 3 crossed** |
 - Diagnosis: the toy physics had no worm-worm collisions, so the stuck pair ended up side by side/overlapping, not nose to tail. Crude collisions help, but in 5/8 runs the ends weren't close or aligned enough when stuck.
 - Gate (attach and cross ≥ 6/8): **FAIL**. Partial evidence: when surprise-driven exploration does attach, joining solves the gap every time. The contact rule wasn't loosened afterwards (avoids tuning to the result).
+
+## (actual ~14:20) Round 74: attachment at the gap in MuJoCo (real worm-worm collisions; `worm/mj_attach.py`)
+Two MuJoCo worms (body, gaits and steering each learned alone, hidden wiring) in convoy; gap with grip ~0; `attach` = activate a magnet-like ball joint (MuJoCo `connect` equality, tail site ↔ head site), possible only within 0.6 segment. Fresh seeds 400–407, 600 moves.
+| condition | crossed |
+|---|---|
+| flat ground, never attach (control) | 8/8 |
+| 3-segment gap, never attach | 0/8 (also 0/8 at 4 segments) |
+| 3-segment gap, **novelty** (attach at first touch) | **7/8**; attached at moves [526, 0, 49, 60, 255, 348, 24, none]: several only when they met at the gap |
+| 3-segment gap, **surprise** (attach only when stuck) | 2/8 (attached 3/8) |
+- In real physics, **two worms that attach when they touch cross a gap neither crosses alone** (7/8 vs 0/8). Attaching is tried because it's novel, not because it's known to help.
+- The stricter "attach only when stuck" rule still fails (2/8): being stuck and touching rarely coincide. A richer curiosity (e.g. remembering that an untried option exists and seeking contact) would be needed.
+- Caveats: the attach action and its condition were designed; the gap is modelled as lost grip (no gravity); the joined body steers by its whole axis (designed).

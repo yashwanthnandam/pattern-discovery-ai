@@ -71,7 +71,9 @@ With two joined worms, the right "law" matters a lot. A middle-sized law, "my ow
 - **But I had written the candidate laws myself.** When the worms had to build their law step by step, they found the right ingredient in only 5 of 8 pairs and fell short of the pass bar.
 - **A correction:** on fresh worm pairs, even my hand-written law didn't beat simply letting each worm keep its solo crawl, at 5,000 practice moves. A real benefit of learning together appeared only with about 20,000 moves.
 
-A first try at "two joined worms bridge a gap one worm can't" was confounded: without steering, the worms didn't even head toward the gap. That test needs steering on the joined body first.
+**Crossing a gap.** Once each worm could steer, two joined worms crossed a gap three-quarters of a worm long in 8 of 8 tries; a single worm never did. But be careful with what that means: in this simple physics, a longer body simply bridges a wider gap. Joining is one way to get a longer body, and I decided when they joined and how they took turns.
+
+**Discovering joining by themselves.** Then two separate worms travelled towards the gap, with an "attach" action available only when the front worm's tail and the back worm's head touched. Nobody told them attaching helps. The rule: when a worm notices it has stopped making progress (surprise), it tries something it has never tried there. It attached in only 3 of 8 runs, but every time it did, the pair crossed. In the other runs the two worms didn't meet nose to tail, partly because my simple physics barely handles worms bumping into each other. So this is a fail on the pass bar, with an encouraging hint.
 
 ## About using open-weight models
 
