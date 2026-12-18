@@ -1166,3 +1166,16 @@ What was built and learned (`worm/mj_bridge.py`, `bridge_*.py`):
 | 1 bridge worm (16 cm) | 1/16 | 0 |
 | **2 bridge worms side by side (32 cm)** | **5/16** | **2** |
 - Failing runs now reach 0.6–0.8 m (onto the far platform). **Crossing is possible only over other worms' bodies, and works best over two**: a true multi-worm structure. Caveat: the bridge worms are *placed* in the slot (they didn't build it); B's controller is a searched pattern, not yet learned.
+
+## (actual ~00:45) Director #5 (audit + plan)
+Audit of Rounds 145–149: fair comparison, but weaker than it sounds. 5/16 vs 1/16 is not significant (p≈0.17; only vs 0/16, p≈0.04); the 2 starts are nearly identical; **the deck worms are effectively planks held end to end by the slot (sticky feet untested), stiffened by code, and they never act.** Director hit rate so far 1/2.
+Plan (predictions in brackets): (1) replication, 24 controllers × 4 fresh starts × {2 stuck, 2 limp unstuck, 1, none} [20/10/4/0%]; (2) B LEARNS to cross (posture + offset/heading bins; CLEAN; value iteration; test-drive selection) vs search at equal budget, 8 held-out starts, pass ≥5/8 & 0 without deck [3/8 → fail]; (3) remove the slot end walls: stuck vs unstuck deck [5/8 vs 1/8]; (4) gap sweep [6, 3, 0 of 8]; (5) animation. Freeze 06:30. If (2) fails, keep the bridge story honest; no heavy-box fallback.
+
+## (actual ~00:57) Round 150: bridge replication (Director #5 step 1), 24 controllers × 4 fresh starts (offset ±3 cm, heading ±5°)
+| deck | crossed | controllers with ≥1 crossing | Director predicted |
+|---|---|---|---|
+| **2 worms, gripping + stiff** | **19/96 (20%)** | 10/24 | 20% ✔ |
+| 1 worm, gripping + stiff | 1/96 (1%) | 1/24 | 4% ✔ (roughly) |
+| none | 0/96 | 0/24 | 0% ✔ |
+| **2 worms, limp (not gripping, normal servos)** | **0/96** | 0/24 | 10% ✘ |
+- Significant now (19/96 vs 0/96, p < 1e-5). Crossing needs **two** worms side by side, **and they must actively hold** (limp deck worms give 0%), so they are not mere planks. Confound: "limp" removes both grip and stiffness; separate them next. Director #5 hit rate 3/4 this round (cumulative 4/6).
