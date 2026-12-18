@@ -7,28 +7,39 @@ import os, numpy as np, mujoco
 L = 0.1; H = 0.12
 LOWF = 'friction="0.002 0.0001 0.00001"'
 
-def worm_xml(k, n, x0, y0, sticky):
+def worm_xml(k, n, x0, y0, sticky, z0=None):
     body = ""; close = ""
     for i in range(n):
         joint = "" if i == 0 else f'<joint name="w{k}j{i-1}" type="hinge" axis="{"0 1 0" if i % 2 else "0 0 1"}" range="-60 60" damping="0.05"/>'
-        geom = f'<geom type="box" {LOWF} pos="{L/2} 0 0" size="{L/2 - 0.004} 0.08 0.008" mass="0.05"/>'
-        body += f'<body name="w{k}s{i}" pos="{x0 if i == 0 else L} {y0 if i == 0 else 0} {H + 0.02 if i == 0 else 0}">'
+        geom = f'<geom type="box" {LOWF} contype="1" conaffinity="3" pos="{L/2} 0 0" size="{L/2 - 0.004} 0.08 0.008" mass="0.05"/>'
+        if os.environ.get("LIP") == "1" and i == 0:          # tapered ends: a thin sloped lip a partner can slide up
+            geom += f'<geom type="box" {LOWF} contype="1" conaffinity="1" pos="-0.034 0 -0.001" euler="0 -12 0" size="0.036 0.07 0.002" mass="0.002"/>'
+        if os.environ.get("LIP") == "1" and i == n - 1:
+            geom += f'<geom type="box" {LOWF} contype="1" conaffinity="1" pos="{L + 0.034} 0 -0.001" euler="0 12 0" size="0.036 0.07 0.002" mass="0.002"/>'
+        if sticky and i in (0, n - 1):   # sticky foot: its own body (adhesion targets it alone), touches only platforms/floor
+            geom += f'<body name="w{k}f{i}" pos="{L/2} 0 -0.004"><geom type="box" {LOWF} contype="2" conaffinity="2" size="0.03 0.05 0.006" mass="0.005"/></body>'
+        body += f'<body name="w{k}s{i}" pos="{x0 if i == 0 else L} {y0 if i == 0 else 0} {(H + 0.02 if z0 is None else z0) if i == 0 else 0}">'
         if i == 0: body += "<freejoint/>"
         body += f'{joint}{geom}<site name="w{k}m{i}" pos="0 0 0"/>' + (f'<site name="w{k}m{n}" pos="{L} 0 0"/>' if i == n - 1 else "")
         close += "</body>"
     acts = "".join(f'<position joint="w{k}j{j}" kp="{os.environ.get("KP", "1.5")}" ctrlrange="-1.1 1.1"/>' for j in range(n - 1))
-    if sticky: acts += f'<adhesion body="w{k}s0" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/><adhesion body="w{k}s{n-1}" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/>'
+    if sticky: acts += f'<adhesion body="w{k}f0" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/><adhesion body="w{k}f{n-1}" ctrlrange="0 1" gain="{os.environ.get("ADH", "2")}"/>'
     return body + close, acts
 
 def world_xml(worms, gap, sticky):
     """worms: list of (n_segments, x0, y0). Left platform x in [-3, 0], right x in [gap, 3]."""
     bodies = acts = ""
-    for k, (n, x0, y0) in enumerate(worms):
-        b, a = worm_xml(k, n, x0, y0, sticky); bodies += b; acts += a
-    plat = (f'<geom name="pl" type="box" {LOWF} size="1.5 1 {H/2}" pos="-1.5 0 {H/2}"/>'
-            f'<geom name="pr" type="box" {LOWF} size="1.5 1 {H/2}" pos="{gap + 1.5} 0 {H/2}"/>')
+    for k, wd in enumerate(worms):
+        n, x0, y0 = wd[:3]; b, a = worm_xml(k, n, x0, y0, sticky, wd[3] if len(wd) > 3 else None); bodies += b; acts += a
+    if os.environ.get("FLUSH") == "1":       # a shallow slot (ledges 2 cm lower, 0.1 m wide) at each edge: a worm lying in it is flush
+        D = 0.02; plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="-1.55 0 {H/2}"/>'
+            f'<geom name="ll" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-D)/2}" pos="-0.05 0 {(H-D)/2}"/>'
+            f'<geom name="lr" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-D)/2}" pos="{gap + 0.05} 0 {(H-D)/2}"/>'
+            f'<geom name="pr" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="{gap + 1.55} 0 {H/2}"/>')
+    else: plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.5 1 {H/2}" pos="-1.5 0 {H/2}"/>'
+            f'<geom name="pr" type="box" {LOWF} contype="3" conaffinity="3" size="1.5 1 {H/2}" pos="{gap + 1.5} 0 {H/2}"/>')
     return f"""<mujoco><option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
-<worldbody><light pos="0 0 2"/><geom name="floor" type="plane" size="5 5 .1" {LOWF}/>{plat}{bodies}</worldbody>
+<worldbody><light pos="0 0 2"/><geom name="floor" type="plane" size="5 5 .1" {LOWF} contype="3" conaffinity="3"/>{plat}{bodies}</worldbody>
 <actuator>{acts}</actuator></mujoco>"""
 
 class World:
@@ -41,6 +52,10 @@ class World:
         self.steps = int(settle / self.m.opt.timestep); self._run()
 
     def _ctrl(self):
+        if self.sticky:                  # a stuck end also grips sideways (suction foot): high friction while on, wheel-like while off
+            for k, n in enumerate(self.ns):
+                for e, i in ((0, 0), (1, n - 1)):
+                    g = self.m.body_geomadr[self.m.body(f"w{k}f{i}").id]; self.m.geom_friction[g] = [1.0, 0.005, 0.0001] if self.stick[k][e] else [0.002, 0.0001, 0.00001]
         c = []
         for k in range(len(self.ns)):
             c += list(np.radians(25) * self.angles[k])
@@ -56,7 +71,8 @@ class World:
         self.d.xfrc_applied[:] = 0; touching = set()
         for i in range(self.d.ncon):
             c_ = self.d.contact[i]
-            for g in (c_.geom1, c_.geom2): touching.add(int(self.m.geom_bodyid[g]))
+            for g in (c_.geom1, c_.geom2):
+                b_ = int(self.m.geom_bodyid[g]); touching.add(b_); touching.add(int(self.m.body_parentid[b_]))
         for b in self.allseg:
             if b not in touching: continue
             R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]
