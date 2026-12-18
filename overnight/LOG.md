@@ -418,3 +418,13 @@ All errors involve doors. In the training level every toggled door is *locked* (
 which were **never seen in training**. No learner can know those laws without evidence. Door-toggle accuracy with zero KeyCorridor data: rules 0.11, tree 0.09.
 Adaptation test (add K KeyCorridor steps): first attempt timed out (rule fitting slows with mixed data); rerunning a light version (rules, 2 seeds, K = 500 and 2000).
 Process note: ~10 min lost to an unguarded long run. The next runs get a 1-seed timing gate.
+
+## 07:33 (actual clock; some earlier headings ran ~10 min ahead) Round 27: quick adaptation to the new law
+Rules learner (20k Unlock steps + K KeyCorridor steps), 2 seeds, tested on fresh KeyCorridor transitions:
+| K new-level steps | all transitions | door toggles |
+|---|---|---|
+| 0 (from Round 26) | 0.740 | 0.11 |
+| 500 | 0.953 | 0.820 |
+| 2000 | **0.995** | **0.998** |
+Never-seen door laws (ordinary doors open and close) are absorbed from **~2000 steps** of the new level; everything already known carries over unchanged.
+Next: a full planning agent on BabyAI with unseen colours vs PPO.
