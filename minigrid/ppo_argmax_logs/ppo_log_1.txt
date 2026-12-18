@@ -1,0 +1,12 @@
+seed 1 frames 2048 train success (last 200 eps) 0.00  1s
+seed 1 frames 100352 train success (last 200 eps) 0.26  68s
+seed 1 frames 200704 train success (last 200 eps) 0.52  140s
+seed 1 frames 301056 train success (last 200 eps) 0.65  214s
+seed 1 frames 401408 train success (last 200 eps) 0.81  289s
+seed 1 frames 501760 train success (last 200 eps) 0.79  363s
+seed 1 frames 600064 train success (last 200 eps) 0.86  438s
+seed 1 frames 700416 train success (last 200 eps) 0.81  513s
+seed 1 frames 800768 train success (last 200 eps) 0.90  590s
+seed 1 frames 901120 train success (last 200 eps) 0.93  667s
+seed 1 frames 1001472 train success (last 200 eps) 0.93  744s
+seed 1 FINAL: train-colour levels success 0.36 | UNSEEN-colour door levels success 0.42

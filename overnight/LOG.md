@@ -468,3 +468,17 @@ Code frozen; the **one-time held-out run** (17 HELD games × 8 seeds × 5000 act
 **Honest reading:** the effect agent's gain over random *holds on unseen games* (about 2× the levels; the CIs don't overlap) and it beats the published-style explorer.
 But on the official efficiency score all three are effectively zero (0.04–0.14%; humans = 100%). The agents clear early levels only after thousands of actions, where humans need tens.
 This is not a competitive ARC-AGI-3 result (preview leaders 3.6–12.6%), and these are the public games, not the hidden test set.
+
+## 08:45 Round 31: PPO baseline (standard model-free RL) on the same colour split (`minigrid/ppo.py`)
+PPO (small conv net over the standard 7×7×3 symbolic egocentric view, 16 envs, CPU), trained only on levels whose objects all have training colours, 4 seeds × 1M frames (~11 min each).
+Evaluation: sampled actions (the MiniGrid standard; an argmax evaluation loops and gave 0.17–0.36, kept in `ppo_argmax_logs/` for transparency).
+| agent | experience | train-colour levels | **unseen-colour door levels** |
+|---|---|---|---|
+| PPO | 1,000,000 frames | 0.90 | **0.83** (0.79, 0.91, 0.83, 0.80) |
+| PPO (training-curve success) | 100k / 200k frames | 0.02–0.26 / 0.14–0.52 | n/a |
+| our planner with learned laws | 40,000 random steps | n/a | 0.67 |
+**Honest verdict:**
+(1) With enough experience, **PPO beats our agent** (0.83 vs 0.67) and **does transfer to unseen colours**. This corrects the impression from Rounds 19–25: those showed standard learners failing at *one-step model prediction* for unseen colours, not that policies fail to transfer.
+(2) Our agent's advantage is **sample efficiency: ~25× less experience**. At that budget PPO solves almost nothing.
+(3) The caveat cuts against us: our agent was *given* full observability, the target door's position and egocentric kinematics; PPO had none of these. The comparison is not apples to apples.
+Overall BabyAI claim: **Occam laws give strong one-step transfer and far better sample efficiency, but no win in final performance over standard RL.**
