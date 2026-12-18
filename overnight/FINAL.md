@@ -132,7 +132,7 @@ A fresh replication with completely new crawling patterns gave the same picture:
 **The honest limits.**
 - I placed the bridge worms; they didn't crawl into place themselves.
 - The crossing worm used a movement pattern found by search, not one it learned.
-- My learner tried five times to learn the crossing itself, and never got across: 0 of 320 tries. It learns to crawl, but not to keep straight on a narrow beam. The Director traced this to how the learner plans: it can't represent "steer back to the centre now so I don't fall later."
+- My learner tried five times to learn the crossing itself, and never got across: 0 of 320 tries. It learns to crawl, but not to keep straight on a narrow beam. The Director traced part of this to how the learner planned. Even after I fixed that, the crawl it learns turns steadily to one side and drifts off the bridge.
 
 So the morning claim is: in simulation, one worm can cross a gap only over a bridge made of two other worms holding stiff, and our learner hasn't yet learned to do it by itself.
 

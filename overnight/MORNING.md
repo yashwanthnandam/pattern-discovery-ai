@@ -23,7 +23,7 @@ You can watch it on your visual page. It's the last section, "A bridge made of w
 ## What's honestly not done yet
 
 1. **I placed the bridge worms myself.** They didn't crawl into the gap on their own.
-2. **The crossing worm's movement was found by search, not learned.** My learner tried five versions overnight, and never got across: 0 of 320 tries. It learns to crawl, but it can't learn to keep straight on a narrow bridge. The Director found why: the way it plans can't represent "steer back to the middle now, so I don't fall later." That's the first thing to fix next.
+2. **The crossing worm's movement was found by search, not learned.** My learner tried five versions overnight, and never got across: 0 of 320 tries. It learns to crawl, but it can't learn to keep straight on a narrow bridge. The Director found one reason: the way it planned couldn't represent "steer back to the middle now, so I don't fall later." I fixed that in the fifth version, and it still failed: the crawl it learns has a built-in turn to one side, and it drifts off the bridge. The next idea is to learn the steering correction as its own small law, separate from the crawl.
 
 ## Other results from the night
 
