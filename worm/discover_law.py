@@ -13,6 +13,7 @@ import linked as Lk, linked_factored as LF
 
 P6 = LF.P                                       # (15625, 6) postures, positions: A joints 0,1,2 | B joints 3,4,5
 REL = {0: [2, 1, 0, 3, 4, 5], 1: [3, 4, 5, 2, 1, 0]}   # relative label -> position, per actor
+OWNONLY = False
 FROM_SOLO = bool(int(os.environ.get("FROM_SOLO", "0")))
 PAIRS = bool(int(os.environ.get("PAIRS", "0")))
 DRIVE, REPS = int(os.environ.get("DRIVE", 60)), int(os.environ.get("REPS", 1))
@@ -112,15 +113,15 @@ def imagined(recs, terms, turns=200):
 
 
 def candidates(terms):
-    used = {j for t in terms for j in t}; out = []
-    for j in range(6):
+    used = {j for t in terms for j in t}; out = []; NJ = 3 if OWNONLY else 6
+    for j in range(NJ):
         if j not in used: out.append(terms + [(j,)])
     if PAIRS:                                                # wider neighbourhood: a new interacting PAIR in one step
         for j, k in itertools.combinations(range(6), 2):
             if j not in used and k not in used: out.append(terms + [(j, k)])
     for i, t in enumerate(terms):
         if len(t) < 3:
-            for j in range(6):
+            for j in range(NJ):
                 if j not in t: out.append(terms[:i] + [tuple(sorted(t + (j,)))] + terms[i + 1:])
     return out
 
@@ -128,7 +129,7 @@ def candidates(terms):
 def search(seed, mode, budget=int(os.environ.get('BUDGET', 5000)), babble_n=int(os.environ.get('BABBLE', 2500))):
     if mode in ("ranking", "imagine"): babble_n = budget
     recs = babble(seed, babble_n); spent = babble_n
-    terms = [(0, 1, 2)] if FROM_SOLO else []        # start from what each worm learned ALONE: its own 3 joints interact
+    terms = [(0, 1, 2)] if FROM_SOLO and not OWNONLY else []   # OWNONLY: same search over own-joint structures only        # start from what each worm learned ALONE: its own 3 joints interact
     p0 = policy(recs, terms)
     if mode == "halving":
         score = np.mean([drive(p0, seed, 60, 7 + k) for k in range(3)]); spent += 180

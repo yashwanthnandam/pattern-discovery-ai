@@ -1013,3 +1013,20 @@ yaw 3.08 / 3.30 · pitch 1.2 cm 3.34 / 2.5 cm 1.20 · curriculum 2.44 / 1.18 (fl
 - Check: with the contact-based wheels, flat-ground learning gives the same numbers (yaw 12.34, pitch 12.34), so the 3D gait results of Rounds 98–103 stand.
 
 ## (actual 17:30, 18 Dec) User extended the loop: "take time till tomorrow morning". New end: 08:00 IST, 19 Dec.
+
+## (actual ~17:35) Director (step back + overnight roadmap)
+- For the mission: simple laws + test-drive selection (search from solo law: toy 2 sets, MuJoCo 8/8); curriculum + wariness in 3D (12.4 on 8/8); curiosity (9/10 MuJoCo); the inchworm discovered.
+- Against: fixed-law rankings don't replicate; 3-chains failed 6×; the decision to join failed 3×; 3D ceiling; no climbing; angles read directly in 3D; all worlds are our own.
+- Drop: toy 3-chain tweaks, curiosity rules for joining, block pushing, comparisons of fixed laws at 8 seeds.
+- Roadmap: (1) headline ablation: search with partner terms masked vs full search, MuJoCo, fresh seeds 610–617 (pass ≥1.2×, ≥6/8); (2) Gymnasium Swimmer-v5, an external task: our learner vs random-search-tuned sine at equal steps; (3) is 12.4 a physical ceiling? (sine-controller search using both planes); (4) can this body climb at all? (controller search with the step); (5) 3D angles from markers; (6) MaMuJoCo many-segment swimmer for chains; (7) headline under harsher physics. Step-back after 3 and 6.
+
+## (actual ~17:55) Round 108: external task, Gymnasium MuJoCo **Swimmer-v5** (`worm/swimmer.py`): our learner FAILS against a tuned sine
+Learner: posture = 2 joint angles in 5 bins (optionally + joint-velocity signs), 9 discrete torque actions held K steps, curious babbling, tabular model, average-reward value iteration. Baseline: sine controller (A, ω, φ) tuned by random search with the same env-step budget (one 1000-step episode per candidate). Score: mean 1000-step return, 3 episodes, seeds 0–3.
+| config | learner | tuned sine | random |
+|---|---|---|---|
+| 20k, K=10, angles | −4.9 | 70.8 | 5.8 |
+| 20k, K=3 / 5, angles | 20.9 / 20.9 | 70.8 | 5.8 |
+| 20k, K=3 / 5 / 10, + velocity signs | 15.9 / **25.2** / 17.3 | 70.8 | 5.8 |
+| 100k, K=5, angles / + velocity signs | 12.1 / 20.2 | 116.4 | 5.8 |
+- **Clear negative on a recognised task:** about 3–6× worse than a 3-parameter tuned oscillator, and more data doesn't help, so the state abstraction (coarse posture) is the bottleneck: momentum and phase are hidden.
+- **Implication for our worm claims:** our gait baselines were hand-written waves, not waves *tuned at equal budget*. That's a fairness gap; next round tests a tuned-sine baseline on our MuJoCo worm (2D) and the 3D wheeled worm.

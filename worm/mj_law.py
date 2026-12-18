@@ -26,7 +26,8 @@ def go(seed):
 
 if __name__ == "__main__":
     with Pool(8) as p:
-        out = p.map(go, range(600, 608))
+        out = p.map(go, range(int(os.environ.get('S0', 600)), int(os.environ.get('S0', 600)) + 8))
     for k, name in ((1, "own joints only"), (2, "hand-written (+p0)"), (3, "discovered (search from solo)")):
         v = [o[k] for o in out]; print(f"{name:>30}: {np.mean(v):.2f}  {np.round(v, 1).tolist()}")
+    print("discovered > own:", sum(o[3] > o[1] for o in out), "/8;  discovered > hand:", sum(o[3] > o[2] for o in out), "/8")
     print("discovered laws:", [" + ".join("x".join(D.NAMES[j] for j in t) for t in o[4]) for o in out])
