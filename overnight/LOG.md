@@ -821,3 +821,6 @@ Goal-directed arm: remember the situation in which `attach` was first offered (u
 - **Joining itself solves the gap** (8/8 vs 0/8). Every curiosity rule tried for *deciding* to join failed (surprise 2/8, goal-directed 1/8), and novelty's 7/8 was seed-specific (3/8 on fresh seeds).
 - Why goal-directed failed: in 4/8 runs the stuck state wasn't detected with an offer remembered; when it was, the back worm reached the tail and attached in 2 of 4.
 Stopping this line (Director rule). From 16:30 only FINAL edits.
+
+## (actual ~14:25) User decision: no language model
+The user asked why an LLM would be needed; on reflection it isn't. Decision: **stay fully self-discovered**. Fix law-structure search with better search, longer or repeated test drives, and curiosity that targets experiments distinguishing candidate laws.

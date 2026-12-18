@@ -79,7 +79,7 @@ I then repeated this in the full physics engine, MuJoCo, where worms properly bu
 
 ## About using open-weight models
 
-You asked whether we could use existing open models, for example from Hugging Face. We already use open tools: the physics engine and the benchmarks. I kept the learner itself built from scratch, because a big pretrained model already knows so much from human data that we couldn't tell whether anything was discovered. Two safe uses: open vision models as the real worm's eyes, and open models as a fair comparison. One real fork in the road is yours to decide: letting a language model propose candidate laws for the worms to test. That would likely be faster and stronger, but less self-discovered.
+You asked whether we could use existing open models, for example from Hugging Face. We already use open tools: the physics engine and the benchmarks. I kept the learner itself built from scratch, because a big pretrained model already knows so much from human data that we couldn't tell whether anything was discovered. Two safe uses: open vision models as the real worm's eyes, and open models as a fair comparison. I raised one option: letting a language model propose candidate laws for the worms to test. You asked why we'd need that, and the honest answer is that we don't. It would bring in human knowledge and blur what the worms discover themselves. The weakness it would patch, finding the right shape of law, has ordinary fixes within our own approach: better search, longer test drives, and curiosity aimed at the experiments that tell candidate laws apart. Decision: stay fully self-discovered.
 
 ## Honest place in the world
 
