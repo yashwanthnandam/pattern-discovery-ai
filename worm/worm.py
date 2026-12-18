@@ -5,14 +5,15 @@ marker is the head nor which motor bends which joint, nor that it is a chain.
 Locomotion: anisotropic friction (sliding sideways costs much more than sliding along the body, like a snake on scales);
 the body translates by the weighted-least-squares solution of the friction balance. Observation: marker positions (+ noise).
 Actions: (motor k, +1 or -1)."""
-import numpy as np
+import numpy as np, os
+AVG = int(os.environ.get('AVG', 1))   # frames averaged per observation (camera ~30 fps vs ~2 servo moves/s)
 
 STEP = np.deg2rad(25)
 
 
 class Worm:
-    def __init__(self, n=5, seed=0, noise=0.02, ratio=10.0):
-        self.n, self.rng, self.noise, self.ratio = n, np.random.default_rng(seed), noise, ratio
+    def __init__(self, n=5, seed=0, noise=0.02, ratio=10.0, fail=0.0):
+        self.n, self.rng, self.noise, self.ratio, self.fail = n, np.random.default_rng(seed), noise, ratio, fail
         self.motor_to_joint = self.rng.permutation(n - 2)          # hidden wiring (n-2 bendable interior joints)
         self.colour_of_marker = self.rng.permutation(n)            # hidden: which colour sits at which chain position
         self.angles = np.zeros(n - 2, int)
@@ -40,7 +41,9 @@ class Worm:
 
     def act(self, motor, sign):
         j = self.motor_to_joint[motor]
-        new = self.angles.copy(); new[j] = np.clip(new[j] + sign, -2, 2)
+        new = self.angles.copy()
+        if self.rng.random() >= self.fail:                       # servo error: sometimes the command does nothing
+            new[j] = np.clip(new[j] + sign, -2, 2)
         old_pts = self._shape_with(self.angles, self.base, self.heading)
         new_pts = self._shape_with(new, self.base, self.heading)
         d = new_pts - old_pts                                        # motion if the body did not slide
@@ -69,5 +72,5 @@ class Worm:
         """marker positions indexed by COLOUR (the agent's only view)."""
         obs = np.zeros((self.n, 2))
         for chain_pos, colour in enumerate(self.colour_of_marker):
-            obs[colour] = self.pts[chain_pos] + self.rng.normal(0, self.noise, 2)
+            obs[colour] = self.pts[chain_pos] + self.rng.normal(0, self.noise, (AVG, 2)).mean(0)   # AVG camera frames averaged
         return obs

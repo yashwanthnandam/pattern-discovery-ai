@@ -591,3 +591,17 @@ on *my action one step ago* (→ an agent that responds to me); otherwise an ind
 | responsive | 0.986 | 17/20 | 17/20 |
 **Without labels, a worm discovers the categories "me", "another agent with a body like mine", "an agent that responds to me" and "an inanimate object"** from contingency and invariance laws alone.
 Caveats: simple contingency (lag 0/1), idealised physics; no physical interaction or cooperation yet (needs contact physics).
+
+## 12:45 Round 47: worm robustness to camera noise and servo failure
+Added: camera noise (std, in segment lengths), servo failure (the command silently does nothing), averaging AVG camera frames per observation (physically fair: camera ~30 fps vs ~2 servo moves/s).
+Links are now found by the largest gap in sorted distance-spreads (no fixed threshold).
+| noise / failure / frames averaged | body plan right (300 actions) | learned gait vs hand-designed wave (body lengths / 200 actions) |
+|---|---|---|
+| 0.02 / 0 / 1 | 20/20 (at 100) | 17.0 vs 9.6 |
+| 0.02 / 0.2 / 1 | 20/20 | 7.6 vs 5.4 (before the gait fix) |
+| **0.05 / 0 / 1** | **0–2/20: FAILS** | n/a |
+| 0.05 / 0.2 / 10 | 20/20 (at 100) | **14.6 vs 4.7** |
+| 0.1 / 0.2 / 15 | 17/20 | n/a |
+Why noise breaks it: the distance between markers two apart changes ≤ 10% with bending, so noise makes it look rigid. Looking several times before deciding fixes it.
+Gait fix: the transition model stores the **most common** outcome of a move, not the last one (failures had corrupted it).
+Hardware implication: the camera must track markers to about ≤ 5% of a segment after averaging (about 2–3 mm on 5 cm segments). A phone at 30 fps with bright stickers should manage this; it's the first thing to verify on the real build.

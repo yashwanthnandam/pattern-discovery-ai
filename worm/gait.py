@@ -34,8 +34,10 @@ def learn_and_plan(w, n_babble, rng):
     for t, (m, s) in enumerate(acts):
         p, p2 = posture(obs[t], nb, mids), posture(obs[t + 1], nb, mids)
         c, c2 = obs[t].mean(0), obs[t + 1].mean(0)
-        model_next[(p, m, s)] = p2
+        model_next.setdefault((p, m, s), []).append(p2)
         model_disp.setdefault((p, m, s), []).append(float((c2 - c) @ axis(obs[t])))
+    from collections import Counter
+    model_next = {k: Counter(v).most_common(1)[0][0] for k, v in model_next.items()}   # most common outcome, not the last one
     R = {k: np.mean(v) for k, v in model_disp.items()}
     states = sorted({k[0] for k in R} | set(model_next.values()))
     A = [(m, s) for m in range(w.n_motors) for s in (-1, 1)]
@@ -64,6 +66,10 @@ def run_policy(w, choose, steps):
 
 
 if __name__ == "__main__":
+    import os
+    NOISE, FAIL = float(os.environ.get("NOISE", 0.02)), float(os.environ.get("FAIL", 0))
+    _W = Worm
+    Worm = lambda n=5, seed=0: _W(n=n, seed=seed, noise=NOISE, fail=FAIL)
     res = {"learned gait": [], "random wriggling": [], "hand-designed wave": []}
     for seed in range(10):
         rng = np.random.default_rng(500 + seed)
