@@ -854,3 +854,15 @@ Also: least squares → ridge on observed features (SVD failure at 20k). Fresh s
 ## (actual ~15:20) Round 85: REPLICATION of the discovered coordination law on fresh seeds 210–217 (20k budget)
 discovered law (search from the solo law) **21.10** (p0 found 0/8) · hand-written law 15.20 · solo gaits 7.62.
 → Replicates Round 84 (21.27 / 15.08 / 9.80). Two independent sets of 8 fresh pairs agree. (Per-seed wins weren't printed for this set; means only.)
+
+## (actual ~15:35) Round 86–87: data-efficiency curve for the discovered coordination law (ridge fit throughout)
+Distance (segments / 200 turns); test-drive moves count toward the budget.
+| budget | seeds | discovered law (from solo) | hand-written law | solo gaits |
+|---|---|---|---|---|
+| 5k | 200–207 | **13.73** | 8.93 | 9.10 |
+| 5k | 210–217 | **12.00** (beats solo 6/8) | 10.35 | 8.62 |
+| 10k | 200–207 | **18.17** | 16.29 | 9.60 |
+| 20k | 200–207 | **21.27** | 15.08 | 9.80 |
+| 20k | 210–217 | **21.10** | 15.20 | 7.62 |
+- The discovered law is best at every budget and on both seed sets. At 5k the gain over solo gaits is +32–51%, which corrects the Round 82–84 statement "no benefit at 5k". That statement came from the old least-squares fit; the hand-law 5k numbers barely changed with ridge (8.87 → 8.93), but the search improved a lot.
+- Per-pair variance at 5k is large (2.1–21.2): pairs whose search adds no partner term stay at solo level.
