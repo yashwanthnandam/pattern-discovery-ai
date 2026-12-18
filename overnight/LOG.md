@@ -263,3 +263,19 @@ when compression demands it; update beliefs after every experiment; blame the ri
   Hand-written primitives are again *me* doing the discovering. For calibration (from memory): strong hand-built DSL searches reach ~20%. We are far below.
 - The path consistent with our thesis: the AI should **discover its own primitives**. Compress the solutions it finds into reusable abstractions
   (library learning by MDL, in the spirit of DreamCoder), and form object-level concepts instead of only cell-level ones.
+
+## 05:50 Round 12: switch to ARC-AGI-3 (Director, web-calibrated). Harness and baselines.
+Director's calibration (web): on ARC-1 public eval, icecuber's DSL gets 39% and the MADIL MDL solver 14.8%. Ferré's 2021 MDL solver got 1.5%, close to our 2.0%.
+ARC-AGI-3 preview winners: 12.6% (CNN + RL), 6.7% (state graph + ResNet), 3.6% (training-free frame-graph exploration). Frontier LLMs at launch: 0.26%.
+Decision: about 85% of the effort goes to ARC-AGI-3, because it tests the thesis directly (explore, infer laws and goals, hidden state). ARC-1 drops to a background track.
+Fixed split (seeded): **DEV** = ar25, cn04, lp85, r11l, sb26, sc25, tn36, tr87; **HELD-OUT** = the other 17 (used once at the end).
+`arc3/agents.py`: the official toolkit in local mode runs at about 3,000–7,000 actions/s.
+| budget | random: mean levels/game, games with ≥ 1 level | graph explorer (Rudakov-style) |
+|---|---|---|
+| 2,000 actions × 4 seeds | 0.25, 4/8 | 0.31, 2/8 |
+| 10,000 actions × 2 seeds | 0.38, 3/8 | 0.31, 2/8 |
+**The graph explorer is no better than random here** (the Director's success bar is not met). Diagnosis: frames are almost never repeated (unique frames 282–495 per 500 random steps
+in 6/8 games), so a hash graph almost never revisits a state and can't do systematic search. Some games have a step counter (tn36 row 1),
+and several have large state spaces. These 2026 games are harder than the preview games the published 3.6% explorer was tuned on.
+Next (roadmap step 2): **discover which parts of the frame each action controls** (a learned world model over frame changes), and use it to abstract
+states (ignore clocks and decoration) so that exploration becomes systematic. This is law discovery applied to ARC-AGI-3.

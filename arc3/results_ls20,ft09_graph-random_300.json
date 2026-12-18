@@ -1,0 +1,42 @@
+[
+ {
+  "agent": "graph",
+  "game": "ls20",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "level_at": [],
+  "steps": 300,
+  "secs": 0.1
+ },
+ {
+  "agent": "graph",
+  "game": "ft09",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 300,
+  "secs": 0.1
+ },
+ {
+  "agent": "random",
+  "game": "ls20",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "level_at": [],
+  "steps": 300,
+  "secs": 0.1
+ },
+ {
+  "agent": "random",
+  "game": "ft09",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "level_at": [],
+  "steps": 300,
+  "secs": 0.1
+ }
+]
