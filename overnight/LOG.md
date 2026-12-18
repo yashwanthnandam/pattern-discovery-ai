@@ -287,3 +287,9 @@ Graph explorer, 5000 actions × 2 seeds, levels per game (games with ≥ 1 level
 A coarser view helps exploration somewhat, but this is still far from useful play (the best is 2/6 levels on one game).
 Next: choose the abstraction *per game* from the agent's own experience (an MDL criterion: compact + deterministic + not collapsed), and then a learned
 model of *what the agent controls*, to direct exploration toward changes it can cause.
+
+## 05:55 Round 14: the agent picks its own abstraction per game (`auto` agent)
+400 random probe steps, then the coarsest view (raw / 2×2 / 4×4) that keeps determinism within 0.05 of raw and ≥ 10 states, then graph exploration.
+Choices varied by game and seed (cn04 and sc25 → 4×4; lp85 and tr87 → 2×2; r11l and sb26 → raw). Result: **0.25 levels/game (2/8)**, worse than fixed 4×4 (0.50).
+**Honest note:** with 2 seeds and level counts of 0–2, differences of ±0.25 are one level in one game, i.e. noise. All variants so far (0.25–0.50) are
+statistically indistinguishable from random (0.25–0.38). Pixel-level graph search isn't getting traction on these games. A step-back review is running.

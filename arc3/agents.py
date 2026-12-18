@@ -81,11 +81,12 @@ def actions_for(obs, fr):
 KEY_MODE = os.environ.get("KEY_MODE", "raw")
 
 
-def key_of(fr, level):
-    if KEY_MODE == "blocks4":
+def key_of(fr, level, mode=None):
+    mode = mode or KEY_MODE
+    if mode == "blocks4":
         b = fr.reshape(16, 4, 16, 4).transpose(0, 2, 1, 3).reshape(16, 16, 16)
         f = np.array([[np.bincount(c.ravel().clip(0, 15), minlength=16).argmax() for c in row] for row in b], np.int16)
-    elif KEY_MODE == "blocks2":
+    elif mode == "blocks2":
         b = fr.reshape(32, 2, 32, 2).transpose(0, 2, 1, 3).reshape(32, 32, 4)
         f = b.max(2).astype(np.int16)
     else:
@@ -164,7 +165,48 @@ class GraphAgent:
         return self.edges.get(s, {}).get(a)
 
 
-AGENTS = {"random": RandomAgent, "graph": GraphAgent}
+class AutoGraphAgent(GraphAgent):
+    """Explores randomly for PROBE steps, then picks its own state abstraction from that experience:
+    the coarsest view whose dynamics stay about as deterministic as the raw view and that does not collapse
+    (>= 10 states). Then explores the graph under that view."""
+    PROBE = 400
+
+    def __init__(self, rng):
+        super().__init__(rng)
+        self.mode, self.hist = "raw", []
+
+    def choose(self, obs, fr):
+        if len(self.hist) < self.PROBE:
+            return self.choose_random(obs)
+        return super().choose(obs, fr)
+
+    def record(self, fr, a, level):
+        if len(self.hist) < self.PROBE:
+            self.hist.append((fr, a, level))
+            if len(self.hist) == self.PROBE:
+                self.mode = self.pick_mode()
+                self.edges, self.untried, self.plan = {}, {}, []
+
+    def pick_mode(self):
+        stats = {}
+        for m in ("raw", "blocks2", "blocks4"):
+            ks = [key_of(f, l, m) for f, _, l in self.hist]
+            trans, cnt = {}, {}
+            for s, (_, a, _), s2 in zip(ks[:-1], self.hist[:-1], ks[1:]):
+                trans.setdefault((s, a), set()).add(s2)
+                cnt[(s, a)] = cnt.get((s, a), 0) + 1
+            rep = [k for k, c in cnt.items() if c >= 2]
+            det = np.mean([len(trans[k]) == 1 for k in rep]) if rep else 1.0
+            stats[m] = (len(set(ks)), det)
+        raw_det = stats["raw"][1]
+        for m in ("blocks4", "blocks2"):
+            n, det = stats[m]
+            if n >= 10 and det >= raw_det - 0.05:
+                return m
+        return "raw"
+
+
+AGENTS = {"random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent}
 
 
 def play(args):
@@ -175,7 +217,8 @@ def play(args):
     agent = AGENTS[agent_name](rng)
     fr = frame_of(obs)
     level = obs.levels_completed
-    agent.cur = key_of(fr, level)
+    keyf = lambda f, l: key_of(f, l, getattr(agent, "mode", None))
+    agent.cur = keyf(fr, level)
     level_at, t0 = [], time.time()
     for n in range(1, budget + 1):
         a = agent.choose(obs, fr)
@@ -190,12 +233,14 @@ def play(args):
         if new_level:
             level_at.append(n)
         level = max(level, obs2.levels_completed)
-        s2 = key_of(fr2, level)
+        if hasattr(agent, "record"):
+            agent.record(fr2, a, level)
+        s2 = keyf(fr2, level)
         agent.observe(agent.cur, a, s2, new_level)
         agent.cur, obs, fr = s2, obs2, fr2
         if obs.state.name == "WIN":
             break
-    return dict(agent=agent_name, game=game, seed=seed, levels=level, win_levels=obs.win_levels,
+    return dict(agent=agent_name, game=game, seed=seed, levels=level, win_levels=obs.win_levels, mode=getattr(agent, "mode", KEY_MODE),
                 level_at=level_at, steps=n, secs=round(time.time() - t0, 1))
 
 
