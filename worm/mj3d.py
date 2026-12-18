@@ -16,13 +16,32 @@ def xml(n=5, L=0.1):
 <actuator>{acts}</actuator></mujoco>"""
 
 class Worm3D:
-    def __init__(self, n=5, seed=0, settle=0.4):
-        self.m = mujoco.MjModel.from_xml_string(xml(n)); self.d = mujoco.MjData(self.m); self.n = n
+    def __init__(self, n=5, seed=0, settle=0.4, wheels=False, ratio=10.0, drag=0.3):
+        x = xml(n)
+        if wheels:                     # MuJoCo takes the MAX friction of the two geoms: lower both floor and body
+            x = x.replace('friction="0.6 0.005 0.0001"', 'friction="0.002 0.0001 0.00001"')
+            x = x.replace('<geom type="capsule"', '<geom type="capsule" friction="0.002 0.0001 0.00001"')
+        self.m = mujoco.MjModel.from_xml_string(x); self.d = mujoco.MjData(self.m); self.n = n
+        self.wheels, self.ratio, self.drag = wheels, ratio, drag
+        self.seg = [self.m.body(f"s{i}").id if i else self.m.body("root").id for i in range(n)]
         self.angles = np.zeros(n - 1, int); self.steps = int(settle / self.m.opt.timestep); self.rng = np.random.default_rng(seed)
         self._run()
     def _run(self):
         self.d.ctrl[:] = np.radians(25) * self.angles
-        for _ in range(self.steps): mujoco.mj_step(self.m, self.d)
+        for _ in range(self.steps):
+            if self.wheels: self._wheels()
+            mujoco.mj_step(self.m, self.d)
+
+    def _wheels(self):
+        """passive wheels: a segment ON the floor rolls along its axis but resists sideways sliding; a lifted one feels nothing"""
+        self.d.xfrc_applied[:] = 0
+        for b in self.seg:
+            R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]; c = self.d.xpos[b] + t * 0.05
+            if c[2] - abs(t[2]) * 0.05 > 0.022: continue
+            v = np.zeros(6); mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
+            vh = v[3:].copy(); vh[2] = 0; th = t.copy(); th[2] = 0; th /= np.linalg.norm(th) + 1e-9
+            vt = (vh @ th) * th; vn = vh - vt
+            self.d.xfrc_applied[b, :3] = -self.drag * (vt + self.ratio * vn)
     def act(self, j, sign):
         self.angles[j] = np.clip(self.angles[j] + sign, -2, 2); self._run()
     @property

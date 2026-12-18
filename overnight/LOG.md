@@ -947,3 +947,17 @@ Stable and fast (300 moves in 0.3 s). Tabular learner over its own joint angles 
 | up-down: pitch only | 0.52 | 0.51 | 0.52 | about 1.4 |
 - As predicted, flat bending can't crawl with isotropic friction. Using the third dimension, **3 of 8 worms discovered a gait reaching 5–9 segments** at 20k; the rest failed. Preliminary: a 625-posture table learns slowly, and "random" is a random walk, not directed travel.
 - Next in 3D: the anisotropic version (passive wheels, as in the hardware plan) plus gravity, and the head-over-step task.
+
+## (actual ~16:50) Rounds 98–99: 3D worm with passive wheels + gravity: an inchworm gait DISCOVERED
+- Bug found and fixed: MuJoCo uses the max friction of the two geoms, so the capsule default (1.0) cancelled the low-friction "wheels". Fixed by lowering both. (Round 97's isotropic run is unaffected: still isotropic, friction 1.0.)
+- Wheels: a segment touching the floor gets drag 0.3·(v_axial + 10·v_sideways); a lifted segment gets none.
+- Hand-written sideways wave (yaw joints only): 8.88 segments / 200 moves; with all joints: 4.58.
+- Learned (5k curious babbling, tabular over own angles, 8 runs, seeds 700–707):
+| joints | learned | random |
+|---|---|---|
+| yaw only (flat bending) | **13.02** | 0.40 |
+| **pitch only (up-down)** | **12.41** | 0.47 |
+| all 4 (625 postures) | 1.58 | 0.56 |
+- **With up-down joints only, the worm discovered an inchworm-like gait that beats my hand-written wave**, using lifting: a lifted segment escapes the wheel drag. That's a genuinely 3D behaviour, found without instructions.
+- All-joints learning fails at 5k: the posture table is 25× bigger (the data curse). The fix to try: the factored/law-search approach from Rounds 82–89, on top of the single-plane solo laws (the curriculum idea: learn each plane, then combine).
+- Caveats: joint angles read directly (no 3D body discovery yet); deterministic physics (the 8 runs differ only in babbling order).

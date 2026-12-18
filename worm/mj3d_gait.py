@@ -7,13 +7,14 @@ import numpy as np
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 from mj3d import Worm3D
+WH = os.environ.get('WHEELS') == '1'
 
 def axis_xy(p):
     a = (p[-1] - p[0])[:2]; return a / (np.linalg.norm(a) + 1e-9)
 
 def run(args):
     seed, joints, n = args
-    rng = np.random.default_rng(seed); w = Worm3D(seed=seed)
+    rng = np.random.default_rng(seed); w = Worm3D(seed=seed, wheels=WH)
     A = [(j, s) for j in joints for s in (-1, 1)]; tried = Counter(); R = defaultdict(list); NX = {}
     for t in range(n):
         st = tuple(w.angles); c = [tried[(st, a)] for a in A]; best = [a for a, v in zip(A, c) if v == min(c)]
@@ -25,12 +26,12 @@ def run(args):
     for _ in range(200):
         V2 = {s: max([Rm[(s, a)] + V.get(NX[(s, a)], 0) for a in A if (s, a) in Rm] or [0]) for s in states}
         r0 = V2[states[0]]; V = {s: v - r0 for s, v in V2.items()}
-    w = Worm3D(seed=seed + 1000); c0 = w.pts.mean(0)
+    w = Worm3D(seed=seed + 1000, wheels=WH); c0 = w.pts.mean(0)
     for t in range(200):
         st = tuple(w.angles); q = [(Rm[(st, a)] + V.get(NX[(st, a)], 0), a) for a in A if (st, a) in Rm]
         a = max(q)[1] if q else A[rng.integers(len(A))]; w.act(*a)
     learned = np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1
-    w = Worm3D(seed=seed + 2000); c0 = w.pts.mean(0)
+    w = Worm3D(seed=seed + 2000, wheels=WH); c0 = w.pts.mean(0)
     for t in range(200): w.act(*A[rng.integers(len(A))])
     rand = np.linalg.norm((w.pts.mean(0) - c0)[:2]) / 0.1
     return learned, rand
