@@ -937,3 +937,13 @@ own 10.50 · rhythm 8.18 (3/8) · p0 10.09 (3/8) · predict 11.07 (4/8) · **sel
 - **What does replicate across sets is choosing the law by test drive**, here and in Rounds 84–87 (the search from solo knowledge, which is test-drive based). Retract "predict is the best law so far" (Round 94).
 
 ## (actual ~16:20) User asked: "only testing in 2D?" Yes: toy physics is 2D, and MuJoCo was planar (slide x/y + hinge z, no gravity). Added to FINAL as a limitation; next step is 3D with gravity (first test: discover lifting the head over a step).
+
+## (actual ~16:35) Round 97: first 3D step (`worm/mj3d.py`, `worm/mj3d_gait.py`): a MuJoCo worm with gravity, free base, floor contact with ISOTROPIC friction, 4 joints alternating pitch/yaw
+Stable and fast (300 moves in 0.3 s). Tabular learner over its own joint angles (read directly), curious babbling, value iteration; 8 worms (seeds 700–707); distance in segments over 200 moves.
+| joints | 3k | 10k | 20k babble | random |
+|---|---|---|---|---|
+| 3D: all 4 | 2.18 | 1.90 | **3.76** (5.5, 9.0, 9.4 on 3 worms; under 1 on 3) | about 2 |
+| flat: yaw only | 0.53 | 0.56 | 0.56 | about 0.8 |
+| up-down: pitch only | 0.52 | 0.51 | 0.52 | about 1.4 |
+- As predicted, flat bending can't crawl with isotropic friction. Using the third dimension, **3 of 8 worms discovered a gait reaching 5–9 segments** at 20k; the rest failed. Preliminary: a 625-posture table learns slowly, and "random" is a random walk, not directed travel.
+- Next in 3D: the anisotropic version (passive wheels, as in the hardware plan) plus gravity, and the head-over-step task.
