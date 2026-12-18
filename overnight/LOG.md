@@ -612,3 +612,8 @@ Model: 4 capsule segments, 3 position servos (kp 2), planar base, snake-scale an
 Same learner, unchanged, 6 scrambled worms: **body plan right 6/6 from 150 actions**. Distance in 200 actions: **learned gait 10.9**, hand-designed wave 6.5, random 0.6 (body lengths).
 → the toy-physics results hold in a real physics engine.
 Next: a cooperation task with contact (a block with Coulomb friction too heavy for one worm).
+
+## 12:50 Round 49: learned steering (MuJoCo; `worm/steer.py`) + first cooperation attempt
+Cooperation attempt (`worm/coop.py`, a block with dry friction via frictionloss): no clean "one can't, two can" threshold. Worms interfered, and **each learned gait curves**: on hitting a wall the worm slides off sideways. The missing skill is steering.
+Steering: from the same 1500 babbling actions, also learn heading change per (posture, action); plan 3 cyclic gaits maximising forward + k·turn (k = −1, 0, +1); switch by the target's bearing.
+6 worms × 4 random targets 8 body lengths away (success = within 1.5, 400 actions): **steering 21/24** vs straight gait only 2/24.
