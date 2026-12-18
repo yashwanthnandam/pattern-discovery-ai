@@ -719,3 +719,8 @@ Reward model = additive (own-half posture × action) + (partner-half posture × 
 - With enough data, **generalising across postures (a factored law) beats memorising them**: 16.0 vs the tabular central 3.75, and it beats the independent learners (11.0). Curiosity helps again (+18% over random; fewer collapsed seeds).
 - At 2k the factored model is under-determined (1,500 coefficients vs about 1,000 samples per worm) → fails. Data efficiency for big bodies remains open.
 - In body lengths the joined pair (~8 segments) still doesn't beat a single worm (~3 body lengths / 200 moves).
+
+## (13:30) User's long-term vision for the embodiment track
+"Many such organisms should hang, form into shapes and help each other in ways even we can't imagine."
+Roadmap implications: attach/detach hardware (magnets at the head and tail, about ₹200); learners that scale with the number of organisms (factored "my part + your part" laws, Round 61); curiosity as the open-ended drive rather than fixed goals.
+Prior art (designed, not discovered, coordination): Kilobots, M-Blocks, Swarm-bots, particle robots (Nature 2019).
