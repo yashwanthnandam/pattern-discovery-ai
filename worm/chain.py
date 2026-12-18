@@ -11,6 +11,7 @@ import numpy as np
 from collections import Counter
 from worm import Worm
 
+MOV = lambda N: int(os.environ.get("MOVERS", N))
 ACTS = [(j, s) for j in range(3) for s in (-1, 1)]
 OWN = np.array(list(itertools.product(range(-2, 3), repeat=3)))              # 125 own postures
 own_ix = lambda a3: np.dot(np.asarray(a3) + 2, [25, 5, 1])
@@ -47,7 +48,7 @@ def axis_disp(p0, p1):
 def babble(N, seed, n):
     rng = np.random.default_rng(seed); w = chain(N, seed); recs = []; tried = Counter()
     for t in range(n):
-        k = t % N; J = own_joints(k); s = tuple(w.angles); so = tuple(s[j] for j in J)
+        k = t % MOV(N); J = own_joints(k); s = tuple(w.angles); so = tuple(s[j] for j in J)
         c = [tried[(k, so, x)] for x in ACTS]; best = [x for x, v in zip(ACTS, c) if v == min(c)]
         a = best[rng.integers(len(best))]; tried[(k, so, a)] += 1
         p0 = w.pts.copy(); w.act(J[a[0]], a[1]); recs.append((k, np.array(s), ACTS.index(a), axis_disp(p0, w.pts)))
@@ -56,7 +57,7 @@ def babble(N, seed, n):
 
 def fit_policy(recs, N, law):
     pols = {}
-    for k in range(N):
+    for k in range(MOV(N)):
         rows = [r for r in recs if r[0] == k]
         S = np.array([r[1] for r in rows]); A = np.array([r[2] for r in rows]); y = np.array([r[3] for r in rows])
         nbrs = (rhythm_joints(k, N) if law == "pairlaw" else
@@ -79,7 +80,7 @@ def fit_policy(recs, N, law):
             R = np.stack([coef[np.arange(125) * 6 + a] + sum(coef[750 + 150 * i + c * 6 + a] for i, c in enumerate(ctx))
                           for a in range(6)], 1)
             V = np.zeros(125)
-            for _ in range(100):
+            for _ in range(int(os.environ.get("VI", 100))):
                 V2 = (R + V[nxt]).max(1); V = V2 - V2[0]
             table[ctx] = (R + V[nxt]).argmax(1)
         pols[k] = (table, nbrs)
@@ -93,7 +94,7 @@ def fit_policy(recs, N, law):
 def drive(choose, N, seed, turns, rs=99):
     w = chain(N, seed); w.rng = np.random.default_rng(rs); p0 = w.pts.copy()
     for t in range(turns):
-        k = t % N; a = choose(tuple(w.angles), k); w.act(own_joints(k)[a[0]], a[1])
+        k = t % MOV(N); a = choose(tuple(w.angles), k); w.act(own_joints(k)[a[0]], a[1])
     return float(np.linalg.norm(w.pts.mean(0) - p0.mean(0)))
 
 

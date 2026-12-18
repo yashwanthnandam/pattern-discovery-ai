@@ -903,3 +903,8 @@ Two MuJoCo worms joined rigidly (9-marker chain, joint 3 held), 20% servo failur
 | 3 | 16.58 | 12.00 (3/8) | 13.45 (3/8) | 17.41 (4/8) |
 - Test-drive selection protects against bad laws: 3-chains end up at own-only level instead of worse. But **no neighbour law helps a 3-chain** with this local planner.
 - Leading hypothesis: with N=3, both neighbours move between a worm's turns, so the neighbour context it planned on is stale, while a pair partner moves exactly once. Next test, not run: plan on the *predicted* neighbour posture, or let worms move simultaneously.
+
+## (actual ~16:05) Rounds 91–92: diagnosing the 3-chain failure (toy physics, seeds 200–207)
+- **Greedy (no lookahead), VI=0:** everything gets worse: N=2 own 7.23, rhythm 1.81, p0 5.47; N=3 own 6.24, rhythm 3.08, p0 2.00. Planning ahead matters, and neighbour laws are worse without it even for pairs. This doesn't support the stale-plan hypothesis.
+- **3 worms, only the first 2 move (third is a passive tail; 7.5k babble each):** own 24.60, rhythm 22.45 (beats own **6/8** but lower mean), p0 24.57 (4/8), selected 28.05 (4/8). Mixed, but closer to the pair picture than the three-mover chain (3/8). Weak evidence that **three simultaneous learners** is the problem, rather than the extra body.
+- Next idea (not run): learn the neighbour's *policy* (what it will do next) and plan on the predicted neighbour posture, i.e. a simple theory of mind for each neighbour.
