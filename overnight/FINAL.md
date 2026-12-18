@@ -1,0 +1,77 @@
+# Final summary: 17–18 December 2026
+
+This is written to be listened to. Every number has a matching entry in LOG.md, with the code beside it in the repository.
+
+## The one-minute version
+
+We built a small learner that writes down short, readable laws from its own experience, preferring the simplest law that fits. We tested it in three worlds.
+
+In puzzle and game benchmarks, the results were real but small, and we paused that work.
+
+In a grid-world benchmark called BabyAI, the laws it found transferred to colours and levels it had never seen, better than a decision tree or a neural network given the same inputs.
+
+The most promising work came today, with a simulated worm. It doesn't know its own body: its motors are wired in a secret order. It works out its own body, invents its own way of crawling that beats one I designed by hand, re-learns after damage, and tells apart "me", "another creature" and "a thing". It does this in a real physics engine with realistic faults, and it learns faster when it's curious.
+
+None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
+
+## Part 1: overnight, the key-and-door world
+
+In a small world of keys and doors that I made myself, the learner invented a hidden concept by itself: a counter for how many keys it holds. A curious "scientist" agent saved experience but wasn't more accurate than broad exploration.
+
+You then asked whether we were stuck on a toy, and pushed us to recognised benchmarks. That was the right call.
+
+## Part 2: recognised benchmarks
+
+**ARC puzzles.** Our first solver got 14% of the practice puzzles but only 2% of the official evaluation set. That's weak.
+
+**ARC-AGI-3**, the new interactive game benchmark and a real open challenge. On 17 games it had never seen, our best agent cleared about 0.41 levels per game, against 0.21 for random play. Its efficiency score against humans is close to zero, as it is for almost every AI system today. We paused this track when a planned check failed.
+
+**BabyAI**, a widely used grid world with keys, doors and boxes. This is where the law learner shone:
+- After random play with four colours, it wrote rules such as "a key opens the door of its own colour" and "what you pick up is what you carry". On never-seen colours, its predictions were 95–100% correct. A tree and a neural network given the same inputs got 69–84%.
+- Frozen and tested on five other levels it had never seen, it was near-perfect on four. It was weaker on one, KeyCorridor, because training never showed it an unlocked door. About 2,000 steps in the new level fixed that.
+- It does the same from **raw pixels**: it found the objects in the image without labels, then learned the same transferable laws.
+- A standard reinforcement learning method, PPO, also transfers to the new colours (0.83) but needs about 25 times more experience.
+- The honest limits: this isn't a benchmark win. Our complete agent solves only about 38% of the new-colour levels from pixels. And the test with never-seen colours is a split I designed.
+
+**Fighting coincidences.** The learner sometimes believes a coincidence, such as "keys open doors when the door is next to a wall". An agent that deliberately tests its weakest beliefs fixed about half of those cases, where the same amount of ordinary play fixed none. The remaining failures stay unexplained.
+
+## Part 3: today, the worm
+
+You asked to bring this into the physical world with ₹10,000 and a laptop. We chose a worm made of a few segments with small motors and coloured stickers, and simulated it before buying anything.
+
+What the simulated worm does by itself, with no labels, and without knowing which motor does what:
+1. **Discovers its body.** From about 100 random wriggles it finds which stickers are joined, which two are the ends, and which motor bends which joint. It got this right in 20 of 20 worms, and 6 of 6 in the real physics engine, MuJoCo.
+2. **Invents a way to crawl.** In the physics engine, its own crawl went 10.9 body lengths in 200 moves, against 6.5 for a wave I designed by hand.
+3. **Learns to steer.** From the same practice it learns to curve left and right, and reached 21 of 24 random targets, against 2 of 24 without steering.
+4. **Survives rewiring.** Its knowledge is stored about its body, not its motors, so after the wires were swapped it recovered with 20 times less practice.
+5. **Handles real-world messiness:** a shaky camera (looking several times and averaging), motors that ignore one command in five, and a short delay.
+6. **Notices a dead motor** from its own surprise, correct in 12 of 12 tests. After a better body law, it relearned a new crawl that reached 99% of its old distance. My hand-designed crawl manages a quarter of that on the damaged body. Quick fixes without relearning recovered only 20–50%.
+7. **Tells "me", "another creature" and "a thing" apart:** about 98% of stickers labelled correctly, also in real physics with camera noise. It notices when the other creature responds to it, and can then learn to steer that other creature through its own actions.
+8. **Curiosity helps.** Here curiosity means trying the move it has tried least in its current pose, which is novelty-seeking more than deep curiosity. In the real physics engine, on 10 fresh worms, curious practice learned a better crawl than random practice on 9 of 10 worms, about 1.3 times better at 1,000 practice moves.
+9. **Two worms joined end to end** learned to move together without any coordination rule: 57% better than each running its solo crawl, with curious practice. A "my half plus your half" way of thinking worked better still. But this is coordination without communication, not yet useful teamwork: the joined pair is no faster for its length than a single worm. It worked only with lots of practice, and only in the simpler physics.
+
+What failed with the worms: pushing a heavy block together. The contact physics was chaotic, and the two worms mostly got in each other's way.
+
+## What this means for building it
+
+The simulations produced a concrete shopping and testing list, in worm/HARDWARE.md:
+- about ₹3,000 per worm;
+- small wheels under each segment, because the worm needs sideways sliding at least 5 times harder than forward sliding;
+- a phone camera tracking bright stickers to within about 2–3 millimetres;
+- about 15 minutes of motor time to learn.
+
+The first three bench tests are camera jitter, servo repeatability, and whether the real worm discovers its own body.
+
+For your long-term vision, many organisms that hang onto each other, form shapes and help each other in ways we can't imagine, add magnets at the head and tail of each worm, so they can later choose to attach and let go.
+
+## Honest place in the world
+
+- **Prior work:** a robot discovering its own body was shown by Bongard and Lipson in 2006. Recovering from damage, telling self from others, and learned snake gaits all have earlier research too. Swarms that form shapes exist, such as Kilobots and M-Blocks, but there the shapes are designed by people.
+- **What's ours:** one small learner covering all of these with readable laws; knowledge stored about the body, which makes re-wiring cheap; and the result that curiosity speeds up learning a body in real physics.
+- **What's not solved:** learning big bodies from little data. With 6 joints there are about 15,000 poses, and our learner needed 20,000 practice moves. Real cooperation, and open-ended goals that the organisms choose themselves, are also unsolved.
+
+## Recommended next steps
+
+1. Build one worm (about ₹3,000) and run the three bench tests.
+2. In simulation: make the learner generalise across poses, so that bigger bodies and groups don't need huge amounts of practice.
+3. Add attach-and-release magnets, and let curiosity, not my goals, drive what the organisms try together.
