@@ -1078,3 +1078,7 @@ Roadmap: (1) gate: is the action set the cap? (quantised tuned sine); (2) oracle
 | 40% servo failures | 1.61 | 2.23 | 1.61 | **5.09** | 4/8 | 1/8 |
 | anisotropy 5× (vs 10×) | 2.16 | 5.79 | **9.85** | 5.19 | 8/8 | 8/8 |
 **PASS (3 of 4 conditions)**, with one clear failure mode: at 40% failures every learned law collapses while the open-loop wave survives. Diagnosis: the planner assumes every command succeeds (deterministic next posture); the wave just keeps retrying. Fix running: the worm learns its own command reliability from experience (fraction of commands that moved the joint) and plans with stochastic transitions (`STOCH=1`).
+
+## (actual ~20:10) Rounds 120–121: the 40%-failure collapse
+- MuJoCo, STOCH=1 (planner learns its command reliability, p ≈ 0.6): own 1.64 · hand 2.74 · discovered 2.05 (was 1.61). **No real fix.**
+- Toy physics, rhythm law (own3 + p1·p2): learn 0.2 / run 0.2 → 3.65; learn 0.4 / run 0.4 → **5.07**; learn 0.2 / run 0.4 → 3.46. **No collapse in the toy physics**, so it's MuJoCo-specific. Hypothesis (untested): MuJoCo gaits exploit timing and momentum during the settle period, and a failed command breaks that timing; the open-loop wave is more forgiving. Open problem; noted as a limitation.
