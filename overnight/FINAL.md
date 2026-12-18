@@ -127,7 +127,7 @@ Before you slept you set one goal: a task that only two or more worms can do, id
 
 A fresh replication with completely new crawling patterns gave the same picture: 19% across two worms, 0% across one, 0% with none. So crossing really needs two worms, and they must hold their bodies stiff.
 
-**More worms, more capability.** In the last experiment of the night, I widened the bridge. With 0 or 1 worm, nobody crossed; with 2, 19% crossed; with 3, 48%; with 4, 44%. So capability climbs steeply as helpers join, then levels off once the bridge is wide enough for the crawler's side-to-side wobble. That's the first direct evidence for your intuition that more organisms multiply what's possible, with an honest ceiling. Surprisingly, their sticky feet didn't matter, only their stiffness.
+**More worms, more capability.** In the last experiment of the night, I widened the bridge. With 0 or 1 worm, nobody crossed; with 2, 19% crossed; with 3, 48%, confirmed at 41% on a second set of crawling patterns; with 4, 44%. So capability climbs steeply as helpers join, then levels off once the bridge is wide enough for the crawler's side-to-side wobble. That's the first direct evidence for your intuition that more organisms multiply what's possible, with an honest ceiling. Surprisingly, their sticky feet didn't matter, only their stiffness.
 
 **The honest limits.**
 - I placed the bridge worms; they didn't crawl into place themselves.

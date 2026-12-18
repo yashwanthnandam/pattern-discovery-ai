@@ -1215,3 +1215,7 @@ Now (last experiment before the freeze): **does crossing improve with MORE deck 
 | crossed | 0/96 | 0/96 | 18/96 (19%) | **46/96 (48%)** | 42/96 (44%) |
 | controllers with ≥1 crossing | 0/24 | 0/24 | 10/24 | 17/24 | 16/24 |
 - Capability rises steeply with helpers (0 → 19% → 48%) and saturates at 3 (a 48 cm deck covers the crawler's side-to-side wobble; the remaining failures are elsewhere). First direct evidence in this project for the user's intuition that more organisms multiply what's possible, with an honest ceiling.
+
+## (actual ~05:18) Round 160: 3-worm deck on the ORIGINAL controller pool: replicates
+3 stiff deck worms: **39/96 (41%)**, 18/24 controllers (the same pool gave 19/96 over 2 worms). Combined over both pools: 3 worms 85/192 (44%), 2 worms 37/192 (19%), 1 worm 1/192, none 0/192.
+Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the visual page are up to date.

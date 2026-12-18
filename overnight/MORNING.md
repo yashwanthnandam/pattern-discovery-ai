@@ -16,7 +16,7 @@ Over two separate test runs, each with 96 tries from varied starting positions:
 
 So the crossing really needs two worms, and they have to hold firm. Their sticky feet turned out not to matter; their stiffness did.
 
-**More worms help more.** With three worms in the bridge, 48% got across, almost one in two. With four it was 44%, so it levels off once the bridge is wide enough. That's the first real evidence for your idea that more organisms multiply what's possible.
+**More worms help more.** With three worms in the bridge, 48% got across, almost one in two, and 41% on a second set of crawling patterns. With four it was 44%, so it levels off once the bridge is wide enough. That's the first real evidence for your idea that more organisms multiply what's possible.
 
 You can watch it on your visual page. It's the last section, "A bridge made of worms", and the link is in the chat.
 
