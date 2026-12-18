@@ -62,6 +62,10 @@ def experiment(env, rules, sup, X, Y, rng, max_steps=60):
                 x[F.index("front_state")] = 2 if front[0] == 4 else 0
                 x[F.index("carry_type")], x[F.index("carry_colour")], x[F.index("action")] = carry[0], carry[1], a
                 s = min(firing_support(rules[j], sup[j], x, G.SELF_OF[j]) for j in (2, 3, 4))
+                seen_n = int(((X[:, F.index("front_type")] == front[0]) & (X[:, F.index("front_colour")] == front[1]) &
+                              (X[:, F.index("carry_type")] == carry[0]) & (X[:, F.index("carry_colour")] == carry[1]) &
+                              (X[:, F.index("action")] == a)).sum())
+                s = min(s, seen_n)                               # never-tried situations are the least certain of all
                 combos.append((s, rng.random(), front, carry, a))
     combos.sort()
     s, _, front, carry, a = combos[0]

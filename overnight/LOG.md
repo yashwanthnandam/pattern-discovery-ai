@@ -548,3 +548,13 @@ The coincidence "carrying green → door opens" now has support **3** (it was 41
 **2 of 4 coincidence seeds fixed** (0.39 → 1.0, 0.43 → 1.0) with ~160 steps of *chosen* experience, where the same amount of random experience changes nothing.
 One regression (seed 7: 1.0 → 0.76) and 2 failing seeds unchanged, so it's not yet reliable. Mechanism confirmed: **curiosity helps when aimed at laws with little difference-making evidence** (contrast Round 22's undirected disagreement-seeking: negative).
 This is the first time "the scientist" beat passive learning on a recognised benchmark task.
+
+## 12:15 Round 41: scientist diagnosis and the "never tried" fix
+Diagnosis (seeds 4, 6, 7): seeds 4 and 6 had **no door rule at all** (too few unlocks), and the scientist only probed *existing* weak rules, so it never tried "carry a key to its own-colour door and toggle".
+Seed 7's regression: experiments produced an over-specific variant of the true law (an extra irrelevant condition, "front colour ≠ front2 colour"), which the test query happened to violate.
+Fix: never-tried situations (front object, carried object, action) count as zero evidence, so they're tested first.
+| run | passive | scientist | same-steps control |
+|---|---|---|---|
+| 8 seeds, 30 experiments (~206 steps) | 0.712 | **0.788** (seed 2 fixed, no regressions) | 0.712 |
+| seeds 4, 6, 8, 80 experiments (~637 steps) | 0.435 | 0.623 (seed 8 fixed; 4 and 6 still stuck) | 0.435 |
+Overall: targeted experiments fix 2–3 of 4 coincidence seeds where equal passive experience fixes none. Seeds 4 and 6 remain unexplained (next diagnosis if time permits).
