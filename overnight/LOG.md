@@ -724,3 +724,17 @@ Reward model = additive (own-half posture × action) + (partner-half posture × 
 "Many such organisms should hang, form into shapes and help each other in ways even we can't imagine."
 Roadmap implications: attach/detach hardware (magnets at the head and tail, about ₹200); learners that scale with the number of organisms (factored "my part + your part" laws, Round 61); curiosity as the open-ended drive rather than fixed goals.
 Prior art (designed, not discovered, coordination): Kilobots, M-Blocks, Swarm-bots, particle robots (Nature 2019).
+
+## (13:45) Rounds 62–63: Director step-back + curiosity in MuJoCo (`worm/mj_curious.py`): PASS
+Director corrections, adopted for FINAL:
+- "curiosity" here = **closed-loop novelty-seeking (least-tried command in the current posture)**; it IS a form of coverage. My sweep baseline was a weak straw man.
+- The 48-worm toy result overlapped the earlier seeds; "~2×" rests on one comparison.
+- Linked worms: thin (passes in 1 of 4 conditions, 8 seeds, toy physics, posture read directly). The factored learner was *given* the motion law and the two-half split.
+- Call it **"coordination without communication"**, not useful cooperation (no per-body-length payoff).
+Test: MuJoCo, all faults (noise 0.05 segment, 10-frame average, 20% failures), **10 fresh worms (seeds 100–109)**:
+| budget | random | curious | ratio | curious wins |
+|---|---|---|---|---|
+| 500 | 6.02 | 7.06 | 1.17 | 6/10 |
+| **1000** | 8.30 | **10.92** | **1.32** | **9/10** |
+Gate (≥ 1.2× at 1000 and ≥ 7/10 wins): **PASS**. Novelty-seeking babbling transfers to real physics.
+Experiments stop here; writing FINAL.md.
