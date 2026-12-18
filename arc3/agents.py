@@ -31,7 +31,8 @@ def make(game):
     from arc_agi import Arcade
     import logging
     logging.disable(logging.INFO)
-    return Arcade(environments_dir=GAMES_DIR).make(game)
+    from arc_agi import OperationMode
+    return Arcade(environments_dir=GAMES_DIR, operation_mode=OperationMode.OFFLINE).make(game)
 
 
 def act(env, a, data=None):
@@ -350,7 +351,45 @@ class GoalAgent(EffectMaskAgent):
         super().observe(s, a, s2, new_level)
 
 
-AGENTS = {"goal": GoalAgent, "random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent, "effect": EffectAgent,
+class ObjectAgent(EffectAgent):
+    """Discovers which objects it controls (objects.discover) from a short random probe, then names states by
+    the positions of controlled objects + a coarse colour inventory (+ level), instead of by pixels.
+    If nothing controllable is found (click-only games), it falls back to the 4x4-block view."""
+    PROBE = 300
+
+    def __init__(self, rng):
+        super().__init__(rng)
+        self.trans, self.controlled, self.prev_fr = [], None, None
+
+    def see(self, fr, fr2):
+        if self.controlled is None:
+            self.trans.append((fr, self._last_a, fr2))
+            if len(self.trans) >= self.PROBE:
+                import objects as O
+                self.controlled = O.discover(self.trans)
+                self.edges, self.untried, self.plan = {}, {}, []
+
+    def choose(self, obs, fr):
+        if self.controlled is None:
+            acts = [a for a in obs.available_actions if a != 6] or [6]
+            a = int(self.rng.choice(acts))
+            out = (a, int(self.rng.integers(64)), int(self.rng.integers(64))) if a == 6 else (a, None, None)
+        else:
+            out = super().choose(obs, fr)
+        self._last_a = out[0]
+        return out
+
+    def key(self, fr, level):
+        if not self.controlled:
+            return key_of(fr, level, "blocks4")
+        import objects as O
+        cents = O.centroids(fr)
+        pos = tuple((c, round(cents[c][0]), round(cents[c][1])) if c in cents else (c, -1, -1) for c in sorted(self.controlled))
+        inv = tuple((np.bincount(fr.ravel().clip(0, 15), minlength=16) // 8).tolist())
+        return hashlib.md5(str((pos, inv, level)).encode()).hexdigest()
+
+
+AGENTS = {"object": ObjectAgent, "goal": GoalAgent, "random": RandomAgent, "graph": GraphAgent, "auto": AutoGraphAgent, "effect": EffectAgent,
           "effect-mask": EffectMaskAgent}
 
 
@@ -362,7 +401,8 @@ def play(args):
     agent = AGENTS[agent_name](rng)
     fr = frame_of(obs)
     level = obs.levels_completed
-    keyf = lambda f, l: key_of(agent.view(f) if hasattr(agent, "view") else f, l, getattr(agent, "mode", None))
+    keyf = (agent.key if hasattr(agent, "key") else
+            lambda f, l: key_of(agent.view(f) if hasattr(agent, "view") else f, l, getattr(agent, "mode", None)))
     agent.cur = keyf(fr, level)
     level_at, t0 = [], time.time()
     for n in range(1, budget + 1):

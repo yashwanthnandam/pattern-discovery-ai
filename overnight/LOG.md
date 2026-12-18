@@ -317,3 +317,13 @@ Next: (a) count only *meaningful* change (mask cells and rows that change regard
   learned on level 1 seldom gets used. The real bottleneck is **solving level 1 at all**: most dev games stay at 0–1 levels.
 **Step-back:** after 6 ARC-AGI-3 rounds we are at about 0.6 levels/game against random's ~0.3. That is real but small. Generic search plus action-effect statistics is not
 "understanding" these games. Re-planning with the Director.
+
+## 06:08 Round 18: object-level state from the discovered sprite. KILL criterion met, so ARC-AGI-3 is paused.
+- Gate ✅: from 300 random actions, `objects.discover` found the controlled object in **4/4 arrow-key dev games**, with per-action displacements (e.g. tr87: left/right = ∓7 px; cn04: 3 px steps).
+  Click-only games have no sprite (expected).
+- Process fix: games are now cached locally and the toolkit runs in OFFLINE mode (the ARC server reset connections from parallel workers). The game files include human `baseline_actions`, usable for official efficiency scoring later.
+- Screen (4 seeds × 5000 actions): **object 0.31 levels/game (4/8) vs effect-4×4 0.59 (6/8)**. Worse, and far below the pre-set +0.2 bar, so **kill**.
+  Naming states by sprite position plus a coarse colour inventory loses information that the 4×4 view kept (e.g. ar25 1.00 → 0.25).
+**ARC-AGI-3 status:** best is the effect agent at 0.59 levels/game vs random ~0.3, on dev only (no held-out run: nothing is worth claiming yet).
+Per the Director's plan: **pivot to consolidation**, i.e. port the Round 9 generalisation test (Occam rule-list vs decision tree vs MLP on unseen object combinations)
+and concept invention to **MiniGrid**, a recognised benchmark.

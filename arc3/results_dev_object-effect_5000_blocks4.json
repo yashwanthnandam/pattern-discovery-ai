@@ -1,0 +1,763 @@
+[
+ {
+  "agent": "object",
+  "game": "ar25",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   885
+  ],
+  "steps": 5000,
+  "secs": 6.5
+ },
+ {
+  "agent": "object",
+  "game": "ar25",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.0
+ },
+ {
+  "agent": "object",
+  "game": "ar25",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.0
+ },
+ {
+  "agent": "object",
+  "game": "ar25",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.3
+ },
+ {
+  "agent": "object",
+  "game": "cn04",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   119
+  ],
+  "steps": 5000,
+  "secs": 7.3
+ },
+ {
+  "agent": "object",
+  "game": "cn04",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.5
+ },
+ {
+  "agent": "object",
+  "game": "cn04",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.2
+ },
+ {
+  "agent": "object",
+  "game": "cn04",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.2
+ },
+ {
+  "agent": "object",
+  "game": "lp85",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   312
+  ],
+  "steps": 5000,
+  "secs": 7.0
+ },
+ {
+  "agent": "object",
+  "game": "lp85",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   370
+  ],
+  "steps": 5000,
+  "secs": 7.4
+ },
+ {
+  "agent": "object",
+  "game": "lp85",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   316
+  ],
+  "steps": 5000,
+  "secs": 7.5
+ },
+ {
+  "agent": "object",
+  "game": "lp85",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   664
+  ],
+  "steps": 5000,
+  "secs": 7.2
+ },
+ {
+  "agent": "object",
+  "game": "r11l",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   312
+  ],
+  "steps": 5000,
+  "secs": 15.1
+ },
+ {
+  "agent": "object",
+  "game": "r11l",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   97
+  ],
+  "steps": 5000,
+  "secs": 15.5
+ },
+ {
+  "agent": "object",
+  "game": "r11l",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   78
+  ],
+  "steps": 5000,
+  "secs": 15.3
+ },
+ {
+  "agent": "object",
+  "game": "r11l",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   680
+  ],
+  "steps": 5000,
+  "secs": 15.4
+ },
+ {
+  "agent": "object",
+  "game": "sb26",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.0
+ },
+ {
+  "agent": "object",
+  "game": "sb26",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.5
+ },
+ {
+  "agent": "object",
+  "game": "sb26",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.2
+ },
+ {
+  "agent": "object",
+  "game": "sb26",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.3
+ },
+ {
+  "agent": "object",
+  "game": "sc25",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.1
+ },
+ {
+  "agent": "object",
+  "game": "sc25",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.3
+ },
+ {
+  "agent": "object",
+  "game": "sc25",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.3
+ },
+ {
+  "agent": "object",
+  "game": "sc25",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 5.4
+ },
+ {
+  "agent": "object",
+  "game": "tn36",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 7.6
+ },
+ {
+  "agent": "object",
+  "game": "tn36",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 7.6
+ },
+ {
+  "agent": "object",
+  "game": "tn36",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 7.9
+ },
+ {
+  "agent": "object",
+  "game": "tn36",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.0
+ },
+ {
+  "agent": "object",
+  "game": "tr87",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "object",
+  "game": "tr87",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 3.9
+ },
+ {
+  "agent": "object",
+  "game": "tr87",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "object",
+  "game": "tr87",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 4.0
+ },
+ {
+  "agent": "effect",
+  "game": "ar25",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   1425
+  ],
+  "steps": 5000,
+  "secs": 10.0
+ },
+ {
+  "agent": "effect",
+  "game": "ar25",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   1777
+  ],
+  "steps": 5000,
+  "secs": 10.1
+ },
+ {
+  "agent": "effect",
+  "game": "ar25",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   1557
+  ],
+  "steps": 5000,
+  "secs": 9.9
+ },
+ {
+  "agent": "effect",
+  "game": "ar25",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   1812
+  ],
+  "steps": 5000,
+  "secs": 9.9
+ },
+ {
+  "agent": "effect",
+  "game": "cn04",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "effect",
+  "game": "cn04",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.1
+ },
+ {
+  "agent": "effect",
+  "game": "cn04",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   4267
+  ],
+  "steps": 5000,
+  "secs": 11.8
+ },
+ {
+  "agent": "effect",
+  "game": "cn04",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.9
+ },
+ {
+  "agent": "effect",
+  "game": "lp85",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   21
+  ],
+  "steps": 5000,
+  "secs": 8.5
+ },
+ {
+  "agent": "effect",
+  "game": "lp85",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   17
+  ],
+  "steps": 5000,
+  "secs": 8.7
+ },
+ {
+  "agent": "effect",
+  "game": "lp85",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   19
+  ],
+  "steps": 5000,
+  "secs": 8.6
+ },
+ {
+  "agent": "effect",
+  "game": "lp85",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [
+   26
+  ],
+  "steps": 5000,
+  "secs": 8.1
+ },
+ {
+  "agent": "effect",
+  "game": "r11l",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   27
+  ],
+  "steps": 5000,
+  "secs": 17.7
+ },
+ {
+  "agent": "effect",
+  "game": "r11l",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   33
+  ],
+  "steps": 5000,
+  "secs": 16.9
+ },
+ {
+  "agent": "effect",
+  "game": "r11l",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   405
+  ],
+  "steps": 5000,
+  "secs": 17.3
+ },
+ {
+  "agent": "effect",
+  "game": "r11l",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   21
+  ],
+  "steps": 5000,
+  "secs": 17.7
+ },
+ {
+  "agent": "effect",
+  "game": "sb26",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.0
+ },
+ {
+  "agent": "effect",
+  "game": "sb26",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.1
+ },
+ {
+  "agent": "effect",
+  "game": "sb26",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.9
+ },
+ {
+  "agent": "effect",
+  "game": "sb26",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 8,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 9.8
+ },
+ {
+  "agent": "effect",
+  "game": "sc25",
+  "seed": 0,
+  "levels": 2,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   211,
+   776
+  ],
+  "steps": 5000,
+  "secs": 11.6
+ },
+ {
+  "agent": "effect",
+  "game": "sc25",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.5
+ },
+ {
+  "agent": "effect",
+  "game": "sc25",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 10.7
+ },
+ {
+  "agent": "effect",
+  "game": "sc25",
+  "seed": 3,
+  "levels": 1,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [
+   340
+  ],
+  "steps": 5000,
+  "secs": 11.7
+ },
+ {
+  "agent": "effect",
+  "game": "tn36",
+  "seed": 0,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [
+   29
+  ],
+  "steps": 5000,
+  "secs": 11.3
+ },
+ {
+  "agent": "effect",
+  "game": "tn36",
+  "seed": 1,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [
+   21
+  ],
+  "steps": 5000,
+  "secs": 11.8
+ },
+ {
+  "agent": "effect",
+  "game": "tn36",
+  "seed": 2,
+  "levels": 1,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [
+   18
+  ],
+  "steps": 5000,
+  "secs": 11.5
+ },
+ {
+  "agent": "effect",
+  "game": "tn36",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 7,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 8.7
+ },
+ {
+  "agent": "effect",
+  "game": "tr87",
+  "seed": 0,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 6.9
+ },
+ {
+  "agent": "effect",
+  "game": "tr87",
+  "seed": 1,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 6.8
+ },
+ {
+  "agent": "effect",
+  "game": "tr87",
+  "seed": 2,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 6.8
+ },
+ {
+  "agent": "effect",
+  "game": "tr87",
+  "seed": 3,
+  "levels": 0,
+  "win_levels": 6,
+  "mode": "blocks4",
+  "level_at": [],
+  "steps": 5000,
+  "secs": 6.6
+ }
+]
