@@ -15,6 +15,7 @@ import choose_key as C
 import agent as A
 
 F = M.FEATS
+REPL = bool(os.environ.get('REPLICATE'))
 
 
 def support(rules, X, y, self_col):
@@ -45,7 +46,7 @@ def seen_level(env, rng):
             return
 
 
-def experiment(env, rules, sup, X, Y, rng, max_steps=60):
+def experiment(env, rules, sup, X, Y, rng, max_steps=60, replicate=None):
     """pick the weakest-evidence (action, front obj, carry) combo available in a fresh seen-colour level; plan to it; do it."""
     seen_level(env, rng)
     u = env.unwrapped
@@ -68,6 +69,10 @@ def experiment(env, rules, sup, X, Y, rng, max_steps=60):
                 s = min(s, seen_n)                               # never-tried situations are the least certain of all
                 combos.append((s, rng.random(), front, carry, a))
     combos.sort()
+    if replicate:                                            # replicate a surprising result if this level allows it
+        for c in combos:
+            if (c[2], c[3], c[4]) in replicate:
+                combos.insert(0, c); break
     s, _, front, carry, a = combos[0]
     predict = lambda Q: np.stack([G.apply_rules(rules[j], Q, G.SELF_OF[j]) for j in range(5)], 1)
 
@@ -102,7 +107,12 @@ def experiment(env, rules, sup, X, Y, rng, max_steps=60):
         newX.append(x); newY.append([int(v) for v in obs["image"][3, 5]] + list(M.carried(env)))
         if term or trunc:
             break
-    return newX, newY, s, bool(goal)
+    surprised = None
+    if goal and newX:
+        pred = predict(np.array([newX[-1]]))[0]
+        if (pred != np.array(newY[-1])).any():
+            surprised = (front, carry, a)
+    return newX, newY, s, bool(goal), surprised
 
 
 def keychoice(rules2, seed):
@@ -120,9 +130,13 @@ def run(args):
     rules = fit(X, Y); base = keychoice(rules[2], seed)
     env = gym.make("BabyAI-UnlockLocalDist-v0"); rng = np.random.default_rng(seed + 77)
     Xs, Ys, steps, reached = X, Y, 0, 0
+    replicate = {}
     for e in range(n_exp):
         sup = [support(rules[j], Xs, Ys[:, j], G.SELF_OF[j]) for j in range(5)]
-        nx, ny, s, ok = experiment(env, rules, sup, Xs, Ys, rng)
+        nx, ny, s, ok, surprised = experiment(env, rules, sup, Xs, Ys, rng, replicate=replicate if REPL else None)
+        if surprised:
+            replicate[surprised] = replicate.get(surprised, 0) + 1
+        replicate = {k: v for k, v in replicate.items() if v <= 6}
         reached += ok; steps += len(nx)
         if nx:
             Xs = np.concatenate([Xs, np.array(nx)]); Ys = np.concatenate([Ys, np.array(ny)])

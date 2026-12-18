@@ -558,3 +558,9 @@ Fix: never-tried situations (front object, carried object, action) count as zero
 | 8 seeds, 30 experiments (~206 steps) | 0.712 | **0.788** (seed 2 fixed, no regressions) | 0.712 |
 | seeds 4, 6, 8, 80 experiments (~637 steps) | 0.435 | 0.623 (seed 8 fixed; 4 and 6 still stuck) | 0.435 |
 Overall: targeted experiments fix 2–3 of 4 coincidence seeds where equal passive experience fixes none. Seeds 4 and 6 remain unexplained (next diagnosis if time permits).
+
+## 12:05 Round 42: replicating surprising experiments: NEGATIVE
+Idea: a 3-condition law needs ≥ 7 difference-making cases to pay for itself (MDL), so a few lucky unlocks can't form it. When an experiment's outcome contradicts the prediction, repeat that set-up (≤ 6 times).
+Seeds 4, 6, 8, 2 (40 experiments): passive 0.424 → scientist 0.565 (only seed 8 fixed; seed 2 lost its earlier fix; 4 and 6 still stuck). The same-steps control: 0.424.
+**Scientist track summary:** directed experiments reliably beat equal passive experience (Rounds 40–42: +0.08 to +0.14), fixing about half the coincidence seeds. But it's not robust, and the remaining failures aren't understood.
+Stopping this track (diminishing returns).
