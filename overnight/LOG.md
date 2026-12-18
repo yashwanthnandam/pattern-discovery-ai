@@ -356,3 +356,13 @@ Changes: 3-condition candidates of the form *action & condition & relation*; rul
 Laws found are relational and readable, e.g. "pickup & facing a key → the carried colour = that key's colour (copy)", "toggle & key colour = door colour → door opens".
 **Takeaway:** given a few thousand random steps on 4 colours, the Occam learner finds the *abstract* laws (copy and relation) that hold for colours it has never seen, while standard learners fit the data just as well but don't transfer at all.
 Next: turn the laws into an **agent**: plan with the learned model to solve BabyAI Unlock levels whose key and door colours were never seen, against a model-free baseline.
+
+## 06:25 Round 21: DECIDING with the learned laws: pick the right key for a door of a never-seen colour (BabyAI UnlockLocalDist)
+`minigrid/choose_key.py`: 200 levels per seed whose locked door is yellow or grey (never in training), with ~2.3 visible keys (distractors). Each learner is asked
+"carrying key colour k, toggling this locked door: does it open?", and the agent picks a key predicted to open it. Navigation is excluded (identical for all).
+- 20k steps of experience (4 seeds): rules+relations 0.70 (seeds 1.00, 0.39, 1.00, 0.42), others ≈ chance (0.32–0.46).
+  Failing seeds: only ~7 successful unlocks in training, and a coincidental rule ("carrying green → opens") was cheaper to state than the relational one. **Genuine ambiguity from scarce evidence.**
+- **40k steps of experience (8 fresh seeds): rules+relations 1.000 on every seed**; rules without relations 0.45; tree 0.41; MLP 0.46; random 0.46.
+**Result:** after a few minutes of random play with 4 colours, the agent knows *why* a key opens a door ("same colour") and uses it correctly for colours it has never seen.
+Standard learners trained on the same data choose no better than chance. This is the clearest, most reproducible "discovered law → correct new decision" result so far.
+Open question (links to earlier curiosity work): with scarce evidence (20k), a curious agent could run the discriminating experiment itself (try a non-green key on its own-colour door) instead of needing 2× more data.
