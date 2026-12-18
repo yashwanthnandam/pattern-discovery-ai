@@ -482,3 +482,21 @@ Evaluation: sampled actions (the MiniGrid standard; an argmax evaluation loops a
 (2) Our agent's advantage is **sample efficiency: ~25× less experience**. At that budget PPO solves almost nothing.
 (3) The caveat cuts against us: our agent was *given* full observability, the target door's position and egocentric kinematics; PPO had none of these. The comparison is not apples to apples.
 Overall BabyAI claim: **Occam laws give strong one-step transfer and far better sample efficiency, but no win in final performance over standard RL.**
+
+## 09:35 Rounds 32–33: FROM PIXELS: perceive objects without labels, then learn transferable laws (Director plan (a))
+**Perception (`minigrid/perceive.py`, `minigrid/pcollect.py`), no labels:**
+- the cell size is inferred from the image's repeating structure (8 and 9 px both found correctly; the agent calibrates once over its first 20 frames);
+- each tile's shape class = hash of its binarised mask (colour-free); colour = most common pixel colour, matched by **hue** (locked doors are drawn dimmed);
+- input = the agent's **egocentric partial view** rendered as RGB.
+Gate: shape classes 99.8% pure for type/state, colour 100%, **no object kind split by colour** (a yellow key has the same discovered shape as a red key).
+Bugs found and fixed: the POV render highlights every visible tile (so all tiles looked identical, and the first "perfect" result was degenerate and discarded); the cell-size estimate was ambiguous on small frames; dimmed locked doors were read as grey.
+Stated prior: the carried object is **not visible in MiniGrid pixels**. The agent infers it from "pickup made the object in front vanish". Its accuracy is 100%.
+**Transfer test from pixels** (`minigrid/ptransfer.py`; train on 4 colours, 20k steps, 4 seeds; equal relation inputs for all):
+| learner (from pixels) | seen | **unseen colours** | **unlock, unseen colours** (~431/seed) |
+|---|---|---|---|
+| rules | 0.995 | **0.953** | **0.998** |
+| tree + relation bits | 0.986 | 0.367 | 0.430 |
+| MLP + relation bits | 0.986 | 0.293 | 0.198 |
+Passes the Director's bar (≥ 0.85 and within 0.05 of symbolic: symbolic Round 20 gave 0.973 / 0.930). **The central limitation is lifted for this domain: starting from pixels, discovered objects + Occam laws transfer to unseen colours.**
+Caveats: MiniGrid's clean tile-structured rendering makes perception easy (ARC-AGI-3 frames are not tile-aligned this way); not yet tested: a CNN on raw pixels, or noise and tile-size robustness.
+Next (Director step 3): the agent from egocentric RGB with partial view and learned kinematics, vs PPO on the same view at matched budgets.
