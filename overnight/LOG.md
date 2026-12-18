@@ -445,3 +445,16 @@ On a surprise the agent adds the real transition (×3) and refits only the wrong
 **0.42 with surprise learning vs 0.42 without** (0.50/0.33 vs 0.33/0.50), at 13 min of compute. A few surprising transitions can't outweigh the thousands of points behind a coincidental rule.
 BabyAI status: frozen learner transfers across 5 levels; a full agent solves 0.67 of unseen-colour levels. Not done: a PPO baseline (a CPU cost of 30–60+ min). Recorded as a limitation.
 Step-back review due → Director, with the question of returning to ARC-AGI-3 (the open challenge) this afternoon.
+
+## 08:20 Director step-back, and Round 30: learned cell laws on ARC-AGI-3: gate FAILED → ARC-AGI-3 development ends (pre-registered kill)
+Director: one time-boxed return to ARC-AGI-3. The rule learner becomes a state-dependent effect model over the 4×4-block cells: own colour, 4 neighbours, action, click relation, sprite offset.
+Gate (1000 random transitions; fit on 700, test on 300). "Will this action change the frame?":
+| game | rules | per-class statistics (effect agent) | changed cells predicted right |
+|---|---|---|---|
+| tr87 (arrows) | 0.49 | 0.53 | 0.01 |
+| cn04 (arrows) | 0.56 | 0.81 | 0.03 |
+| sb26 (clicks) | 0.86 | 0.88 | 0.49 |
+Worse on all 3 (the bar was +0.10 on 2 of 3), so **kill**. Why: the rule-list needs *exact, repeatable* laws. Majority-coloured 4×4 blocks of raw frames don't behave deterministically in these local features (tr87: not a single exact rule found).
+The approach that works on symbolic worlds (BabyAI) does not survive contact with raw pixels without a good object/percept layer. **This is the central limitation of the whole project.**
+Added `arc3/score.py`: an official-style efficiency score (per level min(1.15, human/agent actions)², from the games' `baseline_actions`). Dev: effect agent 1.02%, graph 0.35%.
+Code frozen; the **one-time held-out run** (17 HELD games × 8 seeds × 5000 actions: random, graph, effect) is running now instead of at 16:00, since no further ARC-AGI-3 development is planned.
