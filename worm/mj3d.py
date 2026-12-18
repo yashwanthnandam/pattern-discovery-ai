@@ -9,7 +9,8 @@ def xml(n=5, L=0.1):
         body += f'<body name="s{i}" pos="{0 if i == 0 else L} 0 0">{joint}<geom type="capsule" fromto="0 0 0 {L} 0 0" size="0.018" mass="0.05"/>'
         body += f'<site name="m{i}" pos="0 0 0"/>' + (f'<site name="m{n}" pos="{L} 0 0"/>' if i == n - 1 else "")
         close += "</body>"
-    acts = "".join(f'<position joint="j{k}" kp="1.5" ctrlrange="-1.1 1.1"/>' for k in range(n - 1))
+    import os; kp = os.environ.get("KP", "1.5")
+    acts = "".join(f'<position joint="j{k}" kp="{kp}" ctrlrange="-1.1 1.1"/>' for k in range(n - 1))
     return f"""<mujoco><option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
 <worldbody><light pos="0 0 2"/><geom name="floor" type="plane" size="5 5 .1" friction="0.6 0.005 0.0001"/>
 <body name="root" pos="0 0 0.02"><freejoint/>{body.replace('<body name="s0" pos="0 0 0">','',1)}{close[:-7]}</body></worldbody>

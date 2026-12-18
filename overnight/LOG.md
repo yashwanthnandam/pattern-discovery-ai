@@ -1043,3 +1043,6 @@ One wave over both worms' 6 joints, tuned by random search at the same 5k budget
 
 ## (actual ~18:30) Round 112: is the 3D ceiling physical? (`worm/ceiling3d.py`; the 3000-controller run timed out, so 800 random two-plane waves)
 Best both-planes wave **8.93** (n=382) · best pitch-only 11.92 (n=165) · **best yaw-only 12.87** (n=175). The learner (12.3–12.4) is at about 96% of the best wave found. **The ceiling is (approximately) physical for this body and controller family, and mixing planes hurts here.** Per the Director's rule (best ≤ 13), the skill-combination direction is closed for this body.
+
+## (actual ~18:40) Round 113: can this body climb at all? Wave search with a 1.2 cm step (400 controllers): NO
+Best "distances" (5.4) came from worms turning sideways and sliding along the channel between the two steps (final x 0.04–0.23; no marker beyond a step). **Zero controllers crossed.** So the climbing failures (Rounds 105–107) are a body limit, not a learner limit. One body change allowed (Director): stronger joint servos (kp 1.5 → 5), with a crossing count; running.
