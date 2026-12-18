@@ -20,6 +20,13 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
 3. Append to LOG.md: the question, what was run, the result (numbers), a plain-language meaning, and the next idea.
 4. Commit and push to github.com/yashwanthnandam/pattern-discovery-ai (the repo is already public by the user's choice).
 
+## Outside view (added 06:00 after the user caught the loop narrowing onto one toy world)
+- The Director must not only extend the last result. In every planning call it first asks: is this making the learner more *general*, or just better
+  at one hand-made world? What would the field use to judge it?
+- It may search the web for recognised benchmarks and prior work. It should prefer external, widely recognised tests (ARC-AGI-1/2/3, MiniGrid/BabyAI,
+  Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
+- Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
+
 ## Speed rules (the user, 05:40: "iterations should be quick and efficient")
 - Gate first: a ≤1-minute check that the idea can work at all, before any full run.
 - Screen on 4 seeds with ≤5-minute runs. Go to 8 fresh seeds only when the screen looks promising or decisive.

@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+benchmarks/arc1/
+benchmarks/arc2/
