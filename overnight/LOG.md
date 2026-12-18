@@ -528,3 +528,10 @@ Diagnosing the remaining failures next.
 Context: full-observation symbolic planner 0.67 (given map, door, carry); PPO 0.83 at 1M frames, ~0–0.26 at ≤ 100k (train colours); our agent uses 40k random steps.
 Main failure mode: coincidental laws learned from scarce door evidence (e.g. a training-colour key believed to open an unseen-colour door).
 (User side-discussion at ~10:55: a physical embodiment, "a body that doesn't know its own shape", on a ₹10k budget; the user hasn't yet chosen whether to switch the loop to a simulated version.)
+
+## 11:20 Round 39: targeted experiments against coincidences: NEGATIVE, with a clear reason
+`minigrid/scientist.py`: after passive play (20k), the agent finds the situations (action, object in front, object carried) whose predictions rest on the *least-supported* rule, plans to set them up in seen-colour levels (10/10 reached), tries the action, refits.
+Seed 2 (the coincidence seed): key choice **0.39 → 0.39** (control with the same extra steps: 0.39).
+**Why:** the coincidental law "carry_colour = green → door state 0" has a support of **410**. It also "explains" hundreds of trivial moments (carrying something green while nothing happens), so by support it looks solid, and the agent tested unimportant pickups instead.
+**Lesson:** evidence counts can't separate a real law from a coincidence riding on trivial cases. What matters is support *on the cases where the rule makes a difference* (where it overrides "unchanged"); the next fix if this track continues.
+(User side-discussion: a slime-like "soft colony" body, i.e. many small vibration units with markers inside a soft skin. The AI must keep rediscovering its own changing body. Recommendation: simulate in 2D first. The user hasn't decided yet.)
