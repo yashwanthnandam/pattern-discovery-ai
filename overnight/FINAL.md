@@ -75,7 +75,7 @@ With two joined worms, the right "law" matters a lot. A middle-sized law, "my ow
 
 You can watch one pair crawl three ways (random moves, ignoring the partner, and the discovered law) on the animated page I made: https://claude.ai/artifact/CjoCjJMFCdcTC8BrNKFwRD. It's private to you unless you share it.
 
-**Chains of three worms didn't work yet.** Carrying the pair's knowledge over, training two first and then adding the third (your step-by-step idea), and predicting the neighbours' next moves all did worse than, or only as well as, each worm attending to its own joints. The middle worm, with a partner on each side, is where it breaks.
+**Chains of three worms didn't work yet.** Carrying the pair's knowledge over, training two first and then adding the third (your step-by-step idea), predicting the neighbours' next moves, and letting each worm pick its own neighbour law by test drive all did worse than, or only as well as, each worm attending to its own joints. The middle worm, with a partner on each side, is where it breaks.
 
 **Crossing a gap.** Once each worm could steer, two joined worms crossed a gap three-quarters of a worm long in 8 of 8 tries; a single worm never did. But be careful with what that means: in this simple physics, a longer body simply bridges a wider gap. Joining is one way to get a longer body, and I decided when they joined and how they took turns.
 
