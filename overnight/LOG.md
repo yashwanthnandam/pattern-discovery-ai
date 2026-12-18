@@ -248,3 +248,18 @@ New rules (PROTOCOL "Outside view"): recognised external benchmarks first, plus 
 Installed the official ARC-AGI-3 toolkit (local mode, no account). A Director with an outside view is planning the ARC roadmap.
 **Lessons that carry over from key/door:** MDL/Occam as the judge; rule-lists generalise where neural nets don't (Round 9); invent hidden variables
 when compression demands it; update beliefs after every experiment; blame the right cause when a prediction fails.
+
+## 05:55 Round 11: ARC-AGI-1, first solver (`arc/solver.py`): DSL search + learned local rules, ranked by MDL
+- 29 hand-written primitives (rotations, flips, crop, largest/smallest object, scale, tile, mirror, gravity, symmetry completion, halves), programs of depth ≤ 2,
+  a learned colour map, and rule-lists over each cell's 3×3 neighbourhood plus position features (Round 9's learner, extended to 10 colours). Every candidate
+  must reproduce all training pairs. The top 2 by description length are submitted (pass@2). The whole 400-task split runs in about 20 s on 8 cores.
+- Occam acceptance for rules: drop rule-lists costing > 4 bits per changed cell. On training this removed 17 overfit answers and lost 1 correct one.
+| split | solved (pass@2) | consistent candidates | overfit (fit train, wrong test) |
+|---|---|---|---|
+| ARC-1 training (dev) | **55/400 = 13.8%** (search alone 9.5%, rules alone 5.0%) | 83 | 28 |
+| **ARC-1 public eval (milestone, run once)** | **8/400 = 2.0%** | 37 | 29 |
+- **MDL selection vs first-found: identical** (55 = 55, 8 = 8). The enumeration is already shortest-first, so Occam adds nothing at this level.
+- **Honest reading:** a large train→eval drop. On eval the bottleneck is *expressiveness*: only 7/400 eval tasks have any consistent search program.
+  Hand-written primitives are again *me* doing the discovering. For calibration (from memory): strong hand-built DSL searches reach ~20%. We are far below.
+- The path consistent with our thesis: the AI should **discover its own primitives**. Compress the solutions it finds into reusable abstractions
+  (library learning by MDL, in the spirit of DreamCoder), and form object-level concepts instead of only cell-level ones.
