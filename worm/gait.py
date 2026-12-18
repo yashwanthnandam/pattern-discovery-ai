@@ -20,6 +20,11 @@ def posture(o, nb, mids):
 
 def learn_and_plan(w, n_babble, rng):
     obs, acts = B.babble(w, n_babble, rng)
+    return plan_from(obs, acts, w, rng)
+
+
+def plan_from(obs, acts, w, rng):
+    """the same learner, from any (observations, actions) record: obs[t+1] follows acts[t]."""
     links, ends, wiring = B.discover(obs, acts, w.n)
     nb = {i: [j for l in links for j in l if i in l and j != i] for i in range(w.n)}
     # order middle markers along the chain from ends[0]

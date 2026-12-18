@@ -673,3 +673,9 @@ Two MuJoCo worms 6 body lengths apart + a dry-friction block; 11 shuffled marker
 | responsive (copies my previous command) | 0.991 | 9/10 | 9/10 |
 Same as the toy-physics result (0.98/0.99). Prior art to cite: contingency-based self/other detection (e.g. Watson; Gold & Scassellati 2009). What's ours is that the same law learner does it alongside body, gait and repair.
 (The example-label printout is in shuffled order, a display bug; the scores are unaffected.)
+
+## 13:12 Round 56: leading another agent (`worm/lead.py`, toy physics)
+B repeats A's previous command (a responsive agent). A babbles 1500 moves, finds B's markers by lag-1 contingency (9/10 scenes), then learns **B's body and gait in terms of its own commands** with the unchanged learner (`gait.plan_from`), and drives B.
+B's distance in 200 moves: **lead 14.8** (min 7.9) · A's own gait copied by B 12.2 (min 3.7, high variance) · random 1.95.
+→ An agent can learn to *use* another agent's responsiveness. The advantage over the naive "just do your own gait" is modest (+21%) but more consistent.
+Caveat: "copies my command" is the simplest possible responsiveness; real coordination would need the other to have its own goals.
