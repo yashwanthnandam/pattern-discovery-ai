@@ -751,3 +751,17 @@ Factorisations of the reward law (linked worms, toy physics, curious babbling, 8
 - **Choosing by a short test drive** (60 turns of each candidate's policy on the body, +180 moves) **picks well**: boundary 8/8 at 2k, 7/8 at 5k; the chosen law crawls 5.92 / 10.19 vs best-in-hindsight 5.92 / 10.30.
 → A useful scientist habit: judge candidate laws by what they let you *do*, not only by how well they predict.
 Caveats: the candidate factorisations were written by me (not discovered); the linked pair still isn't better per body length than one worm; toy physics.
+
+## (actual ~13:55) Rounds 67–68: Director step-back 3 + the worm DISCOVERS its law structure (`worm/discover_law.py`): FAIL, plus a correction
+Director: the winning law in 64–66 was hand-written (picking 1 of 3 is weak evidence); "prediction fails" was only tested with one measure; test-drive selection ≈ judging models by the reward they earn (objective mismatch, Lambert et al. 2020); seeds were reused; the 180 test-drive moves weren't given to the baselines.
+Search: law = sum of terms (subset of relative joints o0..o2, p0..p2, interacting) × own action; greedy growth (add a joint term, or merge a joint into a term, max 3). Total budget 5000 moves including all test drives; **fresh seeds 200–207**.
+| method | mean distance | uses partner boundary p0 | beats solo |
+|---|---|---|---|
+| greedy + 60-turn test drives (2500 babble + ≤ 2500 drive moves) | 7.58 | 5/8 | 4/8 |
+| greedy + held-out command-ranking accuracy (control, 5000 babble) | 0.99 | **8/8** | 0/8 |
+| hand-written law (own3 + p0), 5000 babble | 8.87 | n/a | 4/8 |
+| solo gaits (a) | **9.10** | n/a | n/a |
+- Gate (≥ 90% of hand, p0 found, beats solo on ≥ 6/8): **FAIL**. Two seeds stuck at the trivial law (o1); noisy 60-turn drives + greedy search stop early.
+- The ranking measure finds the right *ingredient* (p0, 8/8) but not own-joint interactions → useless policies. Partial evidence that prediction-style scores find relevant variables but miss what control needs.
+- **CORRECTION to Rounds 64–66:** on fresh seeds the hand-written boundary law at 5k (8.87) does **not** beat solo gaits (9.10); the earlier 9.99 vs 8.15 was seed-specific. At 5k the linked pair has no learned-coordination benefit; only the 20k results (Rounds 60–61) show one.
+Exp 2 (3 linked worms) skipped: it depended on Exp 1 passing.
