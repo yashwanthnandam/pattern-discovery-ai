@@ -373,3 +373,17 @@ Right-key rate: **passive 0.781, curious 0.746.** Curiosity fixed seeds 2 and 4 
 Why: the committee disagrees about many outcomes (~6000 curious steps), most of them irrelevant to the door law, so the experiments are spread thin and change which coincidences appear.
 Consistent with the overnight verdict: **curiosity as generic disagreement-seeking is not more accurate than broad exploration**; what reliably works is more evidence (40k → 8/8).
 Roadmap for this track is exhausted, so calling the Director.
+
+## 06:45 Director plan, and Round 23: EQUAL-INPUT baselines. The claim narrows.
+Director: a reviewer will say the rule-list was *given* "same colour" relations while the tree and MLP saw raw one-hot inputs. Related work: DOORMAX/OO-MDPs (Diuk 2008), Schema Networks, WorldCoder (Tang & Ellis 2024, MiniGrid), AutumnSynth, EMPA.
+Plan: equal inputs → data-size curves + statistics (MORNING at 08:00) → breadth across BabyAI levels (learner frozen) → a full planning agent vs PPO → FINAL.
+Test (`minigrid/equal_input.py`): tree and MLP also get a "same colour" bit for every pair of colour columns. Key choice, 40k steps, 8 fresh seeds (11–18):
+| learner | right key | seeds at 1.0 |
+|---|---|---|
+| rules + relations | **1.000** | 8/8 |
+| tree + relation bits | 0.839 | 6/8 (0.18, 0.54 on the others) |
+| MLP + relation bits | 0.686 | 2/8 |
+**Honest verdict:** most of the earlier "1.000 vs chance" gap came from *offering the relation*, not from the Occam method alone.
+The rule-list is still never worse on any seed and more reliable (8/8 vs 6/8), but the gap to the tree (0.16) misses the pre-registered bar (≥ 0.2, p < 0.01; sign test 2–0, p = 0.25).
+Narrowed claim so far: **relational representations transfer to unseen colours; Occam rule selection uses them more reliably than a tree or MLP.**
+Next (Director step 2): data-size curves (5k → 80k) with relations offered between *all* column pairs (not only colours), so we're not hand-picking the relation, plus Wilson intervals and paired tests.
