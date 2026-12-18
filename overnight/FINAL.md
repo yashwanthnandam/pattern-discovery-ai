@@ -75,7 +75,7 @@ With two joined worms, the right "law" matters a lot. A middle-sized law, "my ow
 
 **Discovering joining by themselves.** Then two separate worms travelled towards the gap, with an "attach" action available only when the front worm's tail and the back worm's head touched. Nobody told them attaching helps. The rule: when a worm notices it has stopped making progress (surprise), it tries something it has never tried there. It attached in only 3 of 8 runs, but every time it did, the pair crossed. In the other runs the two worms didn't meet nose to tail, partly because my simple physics barely handles worms bumping into each other. So this is a fail on the pass bar, with an encouraging hint.
 
-I then repeated this in the real physics engine, where worms properly bump into each other, with the attach action as a magnet-like ball joint. Two worms that simply attach whenever they touch, trying it because it's new, crossed the gap in 7 of 8 runs, often attaching only once they met at the gap's edge. Without attaching: 0 of 8. The stricter "attach only when stuck" rule still managed only 2 of 8. So: in real physics, joining up lets two simple organisms do something neither can do alone. But the smarter decision of *when* to join isn't solved, and I designed the attach action itself.
+I then repeated this in the full physics engine, MuJoCo, where worms properly bump into each other. (Adding collisions was a change I made after the first attempt failed.) The attach action was a magnet-like ball joint. Two worms that simply attach whenever they touch crossed the gap in 7 of 8 runs; without attaching, 0 of 8. But in 4 of those 7 runs they attached early, before reaching the gap, which is really just "always join". Only about 3 attached once they met at the gap's edge. The stricter "attach only when stuck" rule managed only 2 of 8. Remember too that the gap here is lost grip, with no gravity, so a longer joined body bridges it almost for free. So: joining up lets two simple organisms do something neither can do alone. But the smarter decision of *when* to join isn't solved, and I designed the attach action itself.
 
 ## About using open-weight models
 
@@ -90,5 +90,5 @@ You asked whether we could use existing open models, for example from Hugging Fa
 ## Recommended next steps
 
 1. Build one worm (about ₹3,000) and run the three bench tests.
-2. In simulation: make the learner generalise across poses AND discover the shape of its own laws, so bigger bodies and groups don't need huge amounts of practice. Add steering on joined bodies, then retry the gap-crossing test.
+2. In simulation: make the learner generalise across poses AND discover the shape of its own laws, so bigger bodies and groups don't need huge amounts of practice. Give the organisms a curiosity smart enough to decide *when* joining is worth it.
 3. Add attach-and-release magnets, and let curiosity, not my goals, drive what the organisms try together.
