@@ -1204,3 +1204,7 @@ The best seeds (910, 912, 914) move about 0.65 m and stop or slide; test-drive s
 
 ## (actual ~03:35) Round 158 (started): learner v5, the diagnosed fix: joint planning over (steer state, posture)
 Write-ups were done by 03:30, leaving 3 h before the freeze, so I'm trying the top next step despite Director #6's "stop the learner" (that advice assumed the time was needed for writing). v5: learned steer transitions P(steer'|steer, move), including falling as an outcome; value iteration jointly over 15 × 625 states; expected fall cost 0.02 per move (about 30× per-move progress, not 400×); narrow babbling; stay-centred term 1.0; crooked test drives. My prediction: 1/8 seeds cross at least once.
+
+## (actual ~04:05) Round 158: learner v5 (joint steer × posture planning): 0/64; replication starts 0/32. LEARNER STOPPED (5 versions, 0/320)
+Failure mode unchanged: the learned crawl has a built-in turning bias; runs drift 0.4–0.65 m sideways (seeds 910 and 914 always to +y) and fall at head x ≈ 0.22–0.26. Planning over steer states didn't let the steering terms cancel the bias. My prediction (1/8 seeds cross at least once) ✘. Next idea for a future session: learn the steering *correction* as its own law on yaw targets (what the searched controllers have), rather than per-posture moves.
+Now (last experiment before the freeze): **does crossing improve with MORE deck worms?** 3 and 4 stiff worms side by side.
