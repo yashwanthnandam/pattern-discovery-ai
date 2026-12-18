@@ -8,7 +8,7 @@ import collect as M
 import generalize as G
 import choose_key as C
 
-PAIRS = list(itertools.combinations(G.COL, 2))
+PAIRS = G.REL_PAIRS
 
 
 def aug(X):

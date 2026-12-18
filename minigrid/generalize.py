@@ -12,6 +12,12 @@ import collect as M
 
 F, TG = M.FEATS, M.TARGETS
 COL = [F.index(c) for c in F if c.endswith("colour")]
+import os
+KIND = {"type": [F.index(c) for c in F if c.endswith("_type")], "colour": COL, "state": [F.index(c) for c in F if c.endswith("_state")]}
+if os.environ.get("REL", "colour") == "kind":   # relations between ALL same-kind attribute pairs (types, colours, states)
+    REL_PAIRS = [p for cols in KIND.values() for p in itertools.combinations(cols, 2)]
+else:
+    REL_PAIRS = list(itertools.combinations(COL, 2))
 TRAIN_COLOURS, TEST_COLOURS = {0, 1, 2, 3}, {4, 5}
 SELF_OF = {0: F.index("front_type"), 1: F.index("front_colour"), 2: F.index("front_state"),
            3: F.index("carry_type"), 4: F.index("carry_colour")}
@@ -30,7 +36,7 @@ def fit_rules(X, y, self_col, relations, max_rules=40):
     n, D = X.shape
     conds = [("eq", c, v) for c in range(D) for v in np.unique(X[:, c])]
     if relations:
-        conds += [("same", a, b) for a, b in itertools.combinations(COL, 2)] + [("diff", a, b) for a, b in itertools.combinations(COL, 2)]
+        conds += [("same", a, b) for a, b in REL_PAIRS] + [("diff", a, b) for a, b in REL_PAIRS]
     def mask(cd):
         k, a, b = cd
         return X[:, a] == b if k == "eq" else (X[:, a] == X[:, b]) if k == "same" else (X[:, a] != X[:, b])

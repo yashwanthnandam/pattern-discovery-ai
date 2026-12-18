@@ -387,3 +387,15 @@ Test (`minigrid/equal_input.py`): tree and MLP also get a "same colour" bit for 
 The rule-list is still never worse on any seed and more reliable (8/8 vs 6/8), but the gap to the tree (0.16) misses the pre-registered bar (≥ 0.2, p < 0.01; sign test 2–0, p = 0.25).
 Narrowed claim so far: **relational representations transfer to unseen colours; Occam rule selection uses them more reliably than a tree or MLP.**
 Next (Director step 2): data-size curves (5k → 80k) with relations offered between *all* column pairs (not only colours), so we're not hand-picking the relation, plus Wilson intervals and paired tests.
+
+## 07:00 Round 24: data-size curve with relations offered between ALL same-kind attributes (types, colours, states), 8 fresh seeds (21–28)
+| steps | rules+relations | tree + relation bits | MLP + relation bits |
+|---|---|---|---|
+| 5k | 0.41 | 0.57 | 0.47 |
+| 10k | 0.48 | 0.63 | 0.46 |
+| 20k | **0.91** | 0.60 | 0.48 |
+| 40k | **1.00 (8/8)** | 0.91 (7/8) | 0.49 |
+With the relation no longer hand-picked: below about 10k everyone is near chance (2.3 keys gives about 0.45) and the tree is slightly ahead. **From 20k on, the Occam rule-list finds the law with about half the data the tree needs**; the MLP never finds it.
+The 80k point was stopped at the user's question: it couldn't change the conclusion (rules are already at ceiling at 40k).
+**Claim now:** with equal inputs, Occam rule selection discovers the transferable relational law sooner and more reliably than a tree, and an MLP doesn't discover it at all.
+Feedback (user): don't run points that can't change the conclusion.
