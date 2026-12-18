@@ -1117,3 +1117,7 @@ Flat body, random starts, seeds 710–717, marker posture + learned transitions:
 ## (actual ~21:25) Round 130: 3D headline screen: two flat wheeled worms joined (`worm/mj3d_pair.py`, 10k budget, random starts, seeds 720–723)
 own 4.68 · hand (+p0) 3.90 · **discovered 9.86** (beats own 3/4; terms found: o3·p1, o2·p0, o3·p0, p0·p2, i.e. own-joint × partner-joint interactions) · **tuned central wave 13.49** (beats discovered 4/4).
 - The partner-law gain over own-only reproduces in 3D (2.1×), but **a centrally tuned wave wins** (bar: discovered ≥ wave): FAIL at 10k. The joint posture space is 5^8 = 390k; next, both at 20k.
+
+## (actual ~21:45) Round 131: 3D pair at 20k (seeds 720–723): central wave dominates
+own 2.21 · hand 4.62 · discovered 7.26 (beats own 3/4) · **tuned central wave 21.07**. With 10k: discovered 9.86 vs wave 13.49.
+- **FAIL: in 3D, a centrally tuned rhythm clearly beats the discovered decentralised law**, and the gap grows with budget (the wave keeps improving; the tabular learner over 390k joint postures doesn't). The partner terms still help relative to own-only (2–3×). The 2D headline does not transfer to 3D with this learner.
