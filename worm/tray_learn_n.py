@@ -64,6 +64,15 @@ def run(a):
         cands = [c for _, c in sorted(tried, key=lambda x: -x[0])[:10]]
         means = [np.mean([sc2(execute(draw(rng)[1], c, allw)[2]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
         res = [execute(draw(ev)[1], best, allw)[2:] for _ in range(4)]
+    elif cond == "hill":                          # Director #14: structured search. 50 random plans, then single-worm mutations kept only if the real score improves
+        cur, cs = None, -1e9
+        for e in range(50):
+            c = {k: rp() for k in allw}; v = sc2(execute(draw(rng)[1], c, allw)[2])
+            if v > cs: cur, cs = c, v
+        for e in range(E - 50):
+            c = dict(cur); k = int(rng.integers(N)); c[k] = rp(); v = sc2(execute(draw(rng)[1], c, allw)[2])
+            if v > cs: cur, cs = c, v
+        res = [execute(draw(ev)[1], cur, allw)[2:] for _ in range(4)]
     else:
         CS = os.environ.get('CURR', '2'); SIZES = [int(c) for c in (CS.split(',') if ',' in CS else CS)]   # CURR=23 -> sizes 2,3; CURR=2,3,4 -> sizes 2..4 (never the full group)
         PAIRS = [g for n_ in SIZES for g in itertools.combinations(allw, n_)]; R = []

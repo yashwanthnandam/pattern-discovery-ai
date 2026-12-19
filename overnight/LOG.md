@@ -1698,3 +1698,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
   - Reference, all four practising: 28/32 (0–7), 27/32 (100–107). Search: 1/32, 7/32.
   - **Corrected claim:** triples roughly DOUBLE success over pairs-only. Pairs-only is weak but not a failure (the earlier "pairs fail" came from the 6/32 seed set).
+
+## Director #14 (14:00)
+- **Audit:** fixed2 is BLIND random search; no structured search was ever run. The honest claim so far is "laws beat RANDOM search".
+- Also for FINAL: the lift is momentary; the curriculum table mixes two commits (laptop 2's seeds 100–107); hit rate 36/64.
+
+## Round 221: structured-search baseline `hill` (N=4, TD=1, seeds 0–7)
+- 50 random plans, then 150 single-worm mutations, each kept only if its real training-layout score (min − 0.3·spread) improves. Same fixed aim as fixed2.
+- **Prediction (Director): hill 7/32** (stalls on the flat min-minus-spread plateau). If hill ≥20/32, the headline becomes "laws match smart search".
