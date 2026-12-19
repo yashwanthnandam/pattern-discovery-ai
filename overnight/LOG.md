@@ -1366,3 +1366,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Every seed discovered the key move: rear with j2 = −2 and grip foot 2.
 - **Disclosure:** the lift law's target is each worm's OWN end height (seen locally), not the shared score. Both ends are part of the group outcome, but this is a per-worm credit signal, a deviation from "shared reward only". The reach law uses continuous own-offset sensing.
 - Replication on laptop 2 sent (job 10).
+- **Laptop 2, reach3 on seeds 100–107: 25/32 (6/8 seeds), handle 10.0 / bowl 9.2** (scripted 17, fixed 14). All 16 learned lift parts found j2 = −2 plus grip on foot 2. No leak found.
+  - Its ruling on rules: the own-end lift target IS a local, designer-given credit split (A owns the handle, B the bowl), which breaks "shared reward only" as written.
+- **Round 189, reach4, the shared-reward version:** joint laws of (handle, bowl, tilt) from both worms' lift features; lift parts chosen jointly by coordinate ascent on predicted min − 0.3|tilt|. Seeds 0–7: **11/32 (3/8 seeds)**. Above fixed (9), far below reach3 (21).
+  - **So the per-worm credit split does much of the work.** Under strictly shared reward, the learned reach law plus joint lift laws give a modest gain only.
+  - Laptop 2 replicating.
+- Video (viz/side_learned.mp4 vs side_fixed.mp4, held-out layout seed 0): learned reach3 lifts handle 10.9 / bowl 9.1 cm level; the fixed plan misses (pink rears without the spoon). Added to the visual page.
