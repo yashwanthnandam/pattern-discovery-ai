@@ -1563,3 +1563,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - The model's predicted objective for the right-way plan rises from about 0 to about 1.8; kept plans have a full right-way rear in 19/32 worm slots vs 9/32.
   - **Claim scope:** laws learned in subgroups of at most 3 compose to 4 (triples = N−1, a short step); pairs alone don't.
   - **Caveat:** the greedy restart-0 change affects every coord arm, so laws and fixed2 at N=4 will be rerun at the same commit before tabulating.
+- **N=6 seeds 4–7: laws 10/16, fixed2 3/16. N=6 total: laws 20/32 vs fixed2 3/32** (all six practise together, TD=1). Six heterogeneous worms, 100⁶ joint plans, 200 tries.
+- Video: `render_tray4.py` OUT=tray6 films seed 4's N=6 learned plan on its first evaluation layout: level, rims 8.1–12.2 cm, 7.8°. Swapped laws: 18.0°. Both are on the page.
+
+## Round 209: N=6 curriculum (can subgroups smaller than N−1 suffice?)
+- CURR=2,3,4 (all groups of 2–4 of the 6, never 5 or 6) vs CURR=2,3,4,5 (up to N−1), comp arm, TD=1, seeds 0–3 screen.
+- **Predictions: up-to-4: ≤5/16; up-to-5: ≥8/16** (my guess, from N=4 where N−1 was needed).

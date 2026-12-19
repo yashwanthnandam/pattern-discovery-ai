@@ -63,7 +63,8 @@ def run(a):
         means = [np.mean([sc2(execute(draw(rng)[1], c, allw)[2]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
         res = [execute(draw(ev)[1], best, allw)[2:] for _ in range(4)]
     else:
-        PAIRS = list(itertools.combinations(allw, 2)) + (list(itertools.combinations(allw, 3)) if os.environ.get('CURR') == '23' else []); R = []   # CURR=23: practise in pairs AND triples (never the full group)
+        CS = os.environ.get('CURR', '2'); SIZES = [int(c) for c in (CS.split(',') if ',' in CS else CS)]   # CURR=23 -> sizes 2,3; CURR=2,3,4 -> sizes 2..4 (never the full group)
+        PAIRS = [g for n_ in SIZES for g in itertools.combinations(allw, n_)]; R = []
         NB = E - 20 if os.environ.get('TD') == '1' else E
         for e in range(NB):
             tr = allw if cond == "laws" else list(PAIRS[e % len(PAIRS)])

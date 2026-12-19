@@ -4,7 +4,7 @@ Same step timing as the learner (frames captured inside the step loop). Usage: P
 import os, pickle, numpy as np, mujoco, imageio
 os.environ.setdefault("TRN", "4"); os.environ.setdefault("TRR", "0.18"); os.environ.setdefault("TRG", "0.15")
 import tray_gate as T, mj_bridge as B, tray_learn_n as TL
-COL = [[1, .5, .62, 1], [1, .77, .32, 1], [.55, .85, .55, 1], [.6, .7, 1, 1]]
+COL = [[1, .5, .62, 1], [1, .77, .32, 1], [.55, .85, .55, 1], [.6, .7, 1, 1], [.8, .6, 1, 1], [.4, .9, .9, 1]]; OUT = os.environ.get('OUT', 'tray4')
 P = pickle.load(open(os.environ["PLAN"], "rb")); SEED = int(os.environ.get("SEED", 0))
 def clip(lift_p, law, out):
     ev = np.random.default_rng(10_000 + SEED); L, w = TL.draw(ev); m = w.m
@@ -31,5 +31,5 @@ def clip(lift_p, law, out):
     o0, o1, lift, t = TL.execute(w, tg, list(range(T.NW)))
     for _ in range(4): run_filmed()
     imageio.mimwrite(out, fr, fps=24, codec="libx264", quality=7); print(out, tg, np.round(lift, 1), round(t, 1), T.ok(lift, t), flush=True)
-lp, law = dict(P["lift_p"]), dict(P["law"]); clip(lp, law, "viz/tray4_learned.mp4")
-sp, sl = dict(lp), dict(law); sp[0], sp[1] = lp[1], lp[0]; sl[0], sl[1] = law[1], law[0]; clip(sp, sl, "viz/tray4_swapped.mp4")
+lp, law = dict(P["lift_p"]), dict(P["law"]); clip(lp, law, f"viz/{OUT}_learned.mp4")
+sp, sl = dict(lp), dict(law); sp[0], sp[1] = lp[1], lp[0]; sl[0], sl[1] = law[1], law[0]; clip(sp, sl, f"viz/{OUT}_swapped.mp4")
