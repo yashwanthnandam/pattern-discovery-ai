@@ -1718,3 +1718,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **N=6 hill, seeds 8–15: 12/32** (laws on these seeds: 11/32, a tie).
   - **N=6 over 16 seeds: laws 31/64 vs hill 18/64 vs blind 9/64.**
   - The laws' lead over structured search is about 1.4× at N=4 (54 vs 38) and about 1.7× at N=6 (31 vs 18): modest growth with team size, NOT the 3.3× the first 8 seeds suggested.
+
+## Round 223: N=8 gate (worm 7 also inverted)
+- 18 cm tray: all rims 0.0 (8 worms too crowded to grip; broken setup).
+- 24 cm tray (TRG 0.21), 160 g: 8 lifting gives level 2.2°; **7 lifting also gives level** (4.3°).
+- **GATE FAILS at N=8:** neighbours carry a missing worm's edge, so the team is redundant. No prediction was logged before the gate (slip).
+- Exploratory only (no gate): N=8 laws vs hill, 4 seeds, 24 cm tray. Prediction: laws ≥ 1.5× hill.

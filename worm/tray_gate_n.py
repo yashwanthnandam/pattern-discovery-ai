@@ -3,7 +3,7 @@ inverted (gear -1); worm 2 weaker (gear 0.7). Scripted: each active worm grips f
 import os, numpy as np
 os.environ.setdefault("TRN", "4"); os.environ.setdefault("TRR", "0.18"); os.environ.setdefault("TRG", "0.15")
 import tray_gate as T
-GEAR = {1: -1.0, 2: 0.7, 3: -1.0, 5: -1.0}   # N=6: worm 5 also inverted; worm 4 normal
+GEAR = {1: -1.0, 2: 0.7, 3: -1.0, 5: -1.0, 7: -1.0}   # N=6: worm 5 also inverted; worm 4 normal. N=8: worm 7 inverted, worm 6 normal
 def make(trm):
     w = T.make(trm)
     for k, g in GEAR.items():
