@@ -1507,3 +1507,16 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Scripted gate, 80 / 110 / 140 g: 4 lifting gives tilt 3.6–3.8° (level); 3 lifting gives tilt 15.4–16.9° (fails). **PASS. Prediction (passes at 100–120 g): HIT.** Hit rate 16/32.
 - `tray_learn_n.py`: N-worm learner. Arms: comp (all 6 pairs in rotation), laws, fixed2, swap, pool, nm1. Coordinate-ascent planner with 20 restarts (PLAN=exh only for N=3).
 - **Predictions (Director): comp 16, laws 20, fixed2 3, swap 0, pool 1** (nm1 ≤2, mine).
+- **Round 205 results, N=4, seeds 0–7 (this Mac, 13 min wall, over the 10-min cap):**
+
+| Arm | Level lifts | Seeds ≥3/4 |
+|---|---|---|
+| laws (all 4 practise together) | **19/32** | 3/8 |
+| comp (practise only in pairs) | **5/32** | 1/8 |
+| fixed2 (search) | 1/32 | 0/8 |
+| swap | 0/32 | |
+| pool | 0/32 | |
+| nm1 (3 worms act) | 0/32 | |
+
+  - Predictions: laws 20 (19, HIT within 2); comp 16 MISS; fixed2 3 HIT; swap 0 HIT; pool 1 HIT; nm1 ≤2 HIT. Hit rate 21/38.
+  - **Reading:** per-worm laws learned by the whole group beat search 19 to 1, and every control fails. But **composition from pairs does NOT yet scale to 4** (5/32). Diagnosing next.
