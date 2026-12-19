@@ -1476,3 +1476,8 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - because the tray and worms are symmetric, one generic "rearing lifts a rim" law reproduces the plan. So this shows a GENERIC law learned in pairs extrapolates to a trio, NOT that per-worm laws compose;
   - distribution shift: pair sessions leave the third rim down, so the laws learn a big spread and pick partial rears (j2 = −1) on 6/8 seeds.
 - **Next (laptop 2's design):** break the symmetry. Worm 1's rearing joint is mounted inverted (actuator gear −1), so it must bend +2 to lift. Then scramble should collapse while true per-worm composition holds.
+
+## Round 204: asymmetric tray (INV=1: worm 1's rearing joint inverted)
+- Gate: all bend −2 gives rims 7.3 / 0.8 / 7.4 at 16.8° (fails); worm 1 bends +2 gives 8.6 / 7.8 / 8.4 at 1.9° (level). Each worm now needs its OWN law.
+- Running laws, comp, scramble (rim ownership destroyed), fixed2 on seeds 0–7; laptop 2 on 100–107.
+- **Predictions (mine): laws ≥20, comp ≥14, scramble ≤6, fixed2 ≤8.**

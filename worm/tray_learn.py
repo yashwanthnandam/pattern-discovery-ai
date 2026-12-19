@@ -14,6 +14,7 @@ def offset(w, k):                                  # lateral offset of the rim p
     h = np.radians(w.phis[k] + 180.0); n = np.array([-np.sin(h), np.cos(h), 0]); return float((target(w, k) - foot(w, k)) @ n)
 def make(L):
     dx, dy, m = L; w = T.make(m)
+    if os.environ.get("INV") == "1": w.m.actuator_gear[6 * 1 + 2, 0] = -1   # asymmetry: worm 1's rearing joint mounted inverted (must bend +2 to lift)
     i = w.m.body("tray").id; ja = w.m.body_jntadr[i]; qa = w.m.jnt_qposadr[ja]; w.d.qpos[qa] += dx; w.d.qpos[qa + 1] += dy
     import mujoco; mujoco.mj_forward(w.m, w.d)
     for _ in range(3): w._run()
@@ -76,6 +77,8 @@ def run(a):
             Rk = [r for i, r in enumerate(R) if k in act_tr[i]]
             X = np.array([np.concatenate([np.eye(5)[r[0][k][1] + 2], np.eye(5)[r[0][k][3] + 2]]) for r in Rk]); y = np.array([r[2][k] - r[1][k] for r in Rk])
             law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
+        if cond == "scramble":                     # laptop-2 control: permute each try's rim readings, breaking which-worm-lifts-which-rim
+            R = [(r[0], r[1], r[2], r[3][rng.permutation(3)], r[4]) for r in R]
         qf = lambda p: lf((p[0], p[2], p[4], p[5]))
         XJ = np.array([np.concatenate([qf(r[0][0])] + [qf(r[0][k])[1:] for k in (1, 2)]) for r in R]); YJ = np.array([np.concatenate([r[3], [r[4]]]) for r in R])
         WJ = np.linalg.solve(XJ.T @ XJ + np.eye(XJ.shape[1]), XJ.T @ YJ)
