@@ -1706,3 +1706,6 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 ## Round 221: structured-search baseline `hill` (N=4, TD=1, seeds 0–7)
 - 50 random plans, then 150 single-worm mutations, each kept only if its real training-layout score (min − 0.3·spread) improves. Same fixed aim as fixed2.
 - **Prediction (Director): hill 7/32** (stalls on the flat min-minus-spread plateau). If hill ≥20/32, the headline becomes "laws match smart search".
+- **Round 221 result: hill 23/32 (6/8 seeds)**, vs laws 28/32 and fixed2 1/32 on the same seeds. Prediction 7: MISS (badly). Hit rate 36/65.
+  - **The headline changes:** a simple structured search (single-worm mutations judged by real trials) nearly matches the learned laws at N=4. "Laws beat search" was "laws beat BLIND search".
+  - Next: N=4 laws vs hill on seeds 8–15; hill at N=6 (laws 31/64, blind search 9/64). **Predictions: N=4 seeds 8–15: laws 26, hill 22; N=6 hill ≈ laws (within 6/32 on 8 seeds).**
