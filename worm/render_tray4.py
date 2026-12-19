@@ -4,7 +4,7 @@ Same step timing as the learner (frames captured inside the step loop). Usage: P
 import os, pickle, numpy as np, mujoco, imageio
 os.environ.setdefault("TRN", "4"); os.environ.setdefault("TRR", "0.18"); os.environ.setdefault("TRG", "0.15")
 import tray_gate as T, mj_bridge as B, tray_learn_n as TL
-COL = [[1, .5, .62, 1], [1, .77, .32, 1], [.55, .85, .55, 1], [.6, .7, 1, 1], [.8, .6, 1, 1], [.4, .9, .9, 1]]; OUT = os.environ.get('OUT', 'tray4')
+COL = [[1, .5, .62, 1], [1, .77, .32, 1], [.55, .85, .55, 1], [.6, .7, 1, 1], [.8, .6, 1, 1], [.4, .9, .9, 1], [1, .95, .4, 1], [.95, .55, .3, 1]]; OUT = os.environ.get('OUT', 'tray4')
 P = pickle.load(open(os.environ["PLAN"], "rb")); SEED = int(os.environ.get("SEED", 0))
 def clip(lift_p, law, out):
     ev = np.random.default_rng(10_000 + SEED); L, w = TL.draw(ev); m = w.m
@@ -15,7 +15,7 @@ def clip(lift_p, law, out):
         elif gn in ("pl", "pr", "ll", "lr"): m.geom_rgba[g] = [.55, .6, .66, 1]
         elif gn == "floor": m.geom_rgba[g] = [.02, .02, .03, 1]
     m.light_diffuse[:] = 0.5; m.light_specular[:] = 0.1; m.vis.headlight.ambient[:] = [.35] * 3; m.vis.headlight.diffuse[:] = [.45] * 3
-    r = mujoco.Renderer(m, 400, 640); cam = mujoco.MjvCamera(); cam.lookat[:] = [T.X, 0, B.H + 0.04]; cam.distance = 1.25; cam.elevation = -12
+    r = mujoco.Renderer(m, 400, 640); cam = mujoco.MjvCamera(); cam.lookat[:] = [T.X, 0, B.H + 0.04]; cam.distance = float(os.environ.get("CAMD", 1.25)); cam.elevation = -12
     fr = []; every = max(1, w.steps // 10)
     def run_filmed():
         w._ctrl()

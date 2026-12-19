@@ -165,7 +165,7 @@ You approved four goals for the day: push a heavy log, lift a spoon together (an
 
 **What didn't happen.** The different roles were forced by the bodies: upside-down worms bend the other way. The weaker worm didn't take on any consistent special role, so there's no emergent division of labour yet. The worms were placed on the object, not crawling there themselves; that attempt was parked because box-shaped bodies jam against the object.
 
-**The visual page** now has looping 3D clips: two worms lifting the spoon, three lifting the tray, four and six mixed-body worms lifting it with moves they learned (each next to the same laws swapped between two worms, which tips it), and the two-worm carry: https://claude.ai/artifact/CjoCjJMFCdcTC8BrNKFwRD
+**The visual page** now has looping 3D clips: two worms lifting the spoon, three lifting the tray, four and six mixed-body worms lifting it with moves they learned (each next to the same laws swapped between two worms, which tips it), and eight worms on a bigger tray, and the two-worm carry: https://claude.ai/artifact/CjoCjJMFCdcTC8BrNKFwRD
 
 **About predictions.** Before each test I wrote down what I expected. Today I was right about 37 times in 68, a little over half. My biggest misses were exactly the interesting results, like the smart search doing far better than I expected.
 
