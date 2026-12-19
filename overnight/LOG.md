@@ -1520,3 +1520,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
   - Predictions: laws 20 (19, HIT within 2); comp 16 MISS; fixed2 3 HIT; swap 0 HIT; pool 1 HIT; nm1 ≤2 HIT. Hit rate 21/38.
   - **Reading:** per-worm laws learned by the whole group beat search 19 to 1, and every control fails. But **composition from pairs does NOT yet scale to 4** (5/32). Diagnosing next.
+- **Laptop 2 job 17:**
+  - Planner gate PASSES: at N=3, coord vs exhaustive gives comp 14 vs 16 and laws 24 vs 24, identical plans on 7/8 and 8/8 seeds.
+  - N=4 on seeds 100–107: comp 8, laws 17, fixed2 7, swap 0, pool 1, nm1 0.
+- **Its diagnosis, which matches mine (DBG):** optimiser's curse. Over 100⁴ joint plans the planner finds combinations whose additive-model errors predict a perfectly even lift (rims equal within 0.1 cm); in reality they get 0.
+  - The right-way full-rear plan, under the same laws and aiming, gets comp 29/32 and laws 32/32, but the model under-rates it.
+- **Fairness note (laptop 2):** swap and pool fail by construction once worms 1 and 3 are inverted. They show the task needs identity; the evidence that the laws learned it is comp/laws vs fixed2. pool still uses per-worm reach laws, and nm1 doesn't replan (harmless).
+- **Fix (TD=1):** 180 babble tries + 20 real test drives of the planner's top 5 distinct plans (4 each, training layouts); keep the best mean. **Predictions: comp ≥14, laws ≥22.**

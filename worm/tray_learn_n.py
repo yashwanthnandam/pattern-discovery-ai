@@ -38,7 +38,7 @@ def obj(S): r = S[..., :N]; return r.min(-1) - 0.3 * (r.max(-1) - r.min(-1))
 def plan(C, rng):
     if os.environ.get("PLAN") == "exh" and N == 3:
         S = C[0][:, None, None, :] + C[1][None, :, None, :] + C[2][None, None, :, :]; return list(np.unravel_index(np.argmax(obj(S)), S.shape[:3]))
-    best, bv = None, -1e9
+    best, bv, cands = None, -1e9, {}
     for r in range(RST):
         idx = [0] * N if r == 0 else list(rng.integers(len(PARTS), size=N))
         for sweep in range(10):
@@ -48,7 +48,9 @@ def plan(C, rng):
                 if nk != idx[k]: idx[k] = nk; ch = True
             if not ch: break
         v = obj(sum(C[j][idx[j]] for j in range(N)))
+        cands.setdefault(tuple(idx), v)
         if v > bv: best, bv = list(idx), v
+    plan.cands = [list(c) for c, _ in sorted(cands.items(), key=lambda x: -x[1])]
     return best
 def run(a):
     seed, cond = a; rng = np.random.default_rng(seed); ev = np.random.default_rng(10_000 + seed); rp = lambda: POST[int(rng.integers(len(POST)))]
@@ -62,7 +64,8 @@ def run(a):
         res = [execute(draw(ev)[1], best, allw)[2:] for _ in range(4)]
     else:
         PAIRS = list(itertools.combinations(allw, 2)); R = []
-        for e in range(E):
+        NB = E - 20 if os.environ.get('TD') == '1' else E
+        for e in range(NB):
             tr = allw if cond == "laws" else list(PAIRS[e % len(PAIRS)])
             L, w = draw(rng); tg = {k: (rp() if k in tr else Z) for k in allw}; R.append((tr, tg) + execute(w, tg, tr))
         law = {}
@@ -80,19 +83,25 @@ def run(a):
             C = [F @ WJ[:NF]] + [F[:, 1:] @ WJ[NF + (k - 1) * (NF - 1): NF + k * (NF - 1)] for k in allw[1:]]
             idx = plan(C, rng)
         lift_p = {k: PARTS[idx[k]] for k in allw}
+        if os.environ.get("DBG"): print("DBG", cond, seed, [PARTS[i] for i in idx], "pred", np.round(sum(C[j][idx[j]] for j in allw), 1) if cond != "pool" else "", flush=True)
         if cond == "swap": lift_p[0], lift_p[1] = lift_p[1], lift_p[0]; law[0], law[1] = law[1], law[0]
-        act = allw[:-1] if cond == "nm1" else allw; res = []
-        for _ in range(4):
-            L, w = draw(ev); tg = {}
+        act = allw[:-1] if cond == "nm1" else allw
+        def aimed(w, lp):
+            tg = {}
             for k in allw:
                 if k not in act: tg[k] = Z; continue
                 o = offset(w, k); j1, j3 = min(((a_, b_) for a_ in range(-2, 3) for b_ in range(-2, 3)), key=lambda ab: abs(o + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
-                q = lift_p[k]; tg[k] = (q[0], j1, q[1], j3, q[2], q[3])
-            res.append(execute(w, tg, act)[2:])
+                q = lp[k]; tg[k] = (q[0], j1, q[1], j3, q[2], q[3])
+            return execute(w, tg, act)[2:]
+        if os.environ.get('TD') == '1' and cond in ("comp", "laws"):   # laptop-2 fix: 20 real test drives of the planner's top 5 distinct plans (training layouts, inside budget)
+            top = plan.cands[:5]; sc2b = lambda lt: float(lt[0].min() - 0.3 * (lt[0].max() - lt[0].min()))
+            means = [np.mean([sc2b(aimed(draw(rng)[1], {k: PARTS[c[k]] for k in allw})) for _ in range(4)]) for c in top]
+            lift_p = {k: PARTS[top[int(np.argmax(means))][k]] for k in allw}
+        res = [aimed(draw(ev)[1], lift_p) for _ in range(4)]
     return cond, sum(T.ok(l, t) for l, t in res), round(float(np.mean([l.min() for l, t in res])), 1), round(float(np.mean([t for l, t in res])), 1)
 if __name__ == "__main__":
     conds = os.environ.get("CONDS", "comp,laws,fixed2,swap,pool,nm1").split(","); S0 = int(os.environ.get("SEED0", 0)); NS = int(os.environ.get("NS", 8))
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
