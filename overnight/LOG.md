@@ -1737,3 +1737,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Removes the momentary-lift caveat if it holds: training AND evaluation are both scored after a 36-round hold, with stronger joints.
 - **Predictions: laws ≥22/32, hill ≤20/32.**
 - First attempt (8 seeds, laws + hill) hit the 25-min timeout with no output (episodes much longer). Re-running at 4 seeds, one arm at a time.
+- **Laws (KP=3, HOLD=36), seeds 0–3: 9/16 (3/4 seeds)**, lowest rim 3.4 cm, tilt 9.4°. Prediction ≥22/32 (≈11/16): MISS. Hit rate 38/70. Wall 8.7 min. Running hill under the same conditions.
