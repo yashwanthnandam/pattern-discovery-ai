@@ -52,6 +52,25 @@ def run(a):
     rng = np.random.default_rng(seed); active = [0] if cond == "A_alone" else [0, 1]
     rp = lambda: POST[int(rng.integers(len(POST)))]
     if cond == "scripted": pol = None
+    elif cond == "reach3":                        # all learned laws, per worm: REACH law (yaw -> own offset) + LIFT law (own j0, j2, grips -> own end's lift)
+        D, Lf = {0: [], 1: []}, {0: [], 1: []}
+        def lf(p): j0, j2, g0, g1 = p[0], p[2], p[4], p[5]; e0, e2 = np.eye(5)[j0 + 2], np.eye(5)[j2 + 2]; return np.concatenate([[1], e0, e2, [g0, g1], g1 * e2, g0 * e0, g1 * e0, g0 * e2])
+        for e in range(E):
+            L, s = draw(rng, False); tg = {0: rp(), 1: rp()}; o0, o1, sc = exec_off(L, tg)
+            for k in (0, 1): D[k].append((o0[k], tg[k][1], tg[k][3], o1[k])); Lf[k].append((lf(tg[k]), sc[1 + k]))
+        law, lw = {}, {}
+        for k in (0, 1):
+            X = np.array([np.concatenate([np.eye(5)[j1 + 2], np.eye(5)[j3 + 2]]) for _, j1, j3, _ in D[k]]); y = np.array([o1 - o0 for o0, _, _, o1 in D[k]])
+            law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
+            X = np.array([f for f, _ in Lf[k]]); y = np.array([v for _, v in Lf[k]]); lw[k] = np.linalg.solve(X.T @ X + np.eye(X.shape[1]), X.T @ y)
+        parts = sorted({(p[0], p[2], p[4], p[5]) for p in POST})
+        lift = {k: max(parts, key=lambda q: lf((q[0], 0, q[1], 0, q[2], q[3])) @ lw[k]) for k in (0, 1)}
+        def pol(s, o0):
+            tg = {}
+            for k in (0, 1):
+                j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
+                q = lift[k]; tg[k] = (q[0], j1, q[1], j3, q[2], q[3])
+            return tg
     elif cond == "reach2":                        # staged curriculum, 200 tries: N1 babble -> reach law; N2 random lift parts aimed by the law; rest test drives
         N1, N2 = int(os.environ.get("N1", 60)), int(os.environ.get("N2", 100)); D = {0: [], 1: []}
         for e in range(N1):
@@ -134,8 +153,9 @@ def run(a):
     ev = np.random.default_rng(10_000 + seed); res = []
     for _ in range(4):
         L, s = draw(ev, True)
-        if cond in ("reach", "reach2"): w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
+        if cond in ("reach", "reach2", "reach3"): w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
         else: res.append(SL.execute(L, pol(s), active))
+    if cond == "reach3": print("seed", seed, "lift parts (j0, j2, g0, g1):", lift, flush=True)
     return cond, sum(LL.ok(r) for r in res), round(float(np.mean([r[1] for r in res])), 1), round(float(np.mean([r[2] for r in res])), 1)
 if __name__ == "__main__":
     conds = os.environ.get("CONDS", "laws,fixed,cell,A_alone,scripted").split(","); S0 = int(os.environ.get("SEED0", 0)); NS = int(os.environ.get("NS", 8))
