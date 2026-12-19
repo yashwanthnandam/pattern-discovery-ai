@@ -97,6 +97,8 @@ def run(a):
             top = plan.cands[:5]; sc2b = lambda lt: float(lt[0].min() - 0.3 * (lt[0].max() - lt[0].min()))
             means = [np.mean([sc2b(aimed(draw(rng)[1], {k: PARTS[c[k]] for k in allw})) for _ in range(4)]) for c in top]
             lift_p = {k: PARTS[top[int(np.argmax(means))][k]] for k in allw}
+        if os.environ.get("SAVE"):
+            import pickle; pickle.dump({"lift_p": lift_p, "law": law}, open(f"{os.environ['SAVE']}/plan_{cond}_{seed}.pkl", "wb"))
         res = [aimed(draw(ev)[1], lift_p) for _ in range(4)]
     return cond, sum(T.ok(l, t) for l, t in res), round(float(np.mean([l.min() for l, t in res])), 1), round(float(np.mean([t for l, t in res])), 1)
 if __name__ == "__main__":

@@ -1533,3 +1533,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Predictions: laws ≥22 HIT; comp ≥14 MISS. Hit rate 22/40.
   - Wall 8 min.
   - Group-trained per-worm laws with a short reality check now lift with four heterogeneous worms. Composition from pairs is improved but still weak at N=4. Waiting for laptop 2's top-5 coverage check.
+- **Video:** `render_tray4.py` films seed 0's learned plan (TD=1 laws, reproduces 28/32) on its first evaluation layout: level, rims 7.1–9.6 cm, 5.4°. Swapped laws (worms 0 and 1): rims 1.3–8.8, 16.3°. Both are on the page.
