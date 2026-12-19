@@ -14,6 +14,8 @@ The most promising work came today, with a simulated worm. It doesn't know its o
 
 Overnight, worms needed each other for the first time: a third worm crossed a gap only over a bridge made of two others holding stiff, with more worms helping more (19% across two, 48% across three), though our learner hasn't yet learned the crossing itself, and the joined-pair coordination now holds up even when 40% of motor commands fail.
 
+Today, 19 December, worms with different bodies learned to lift a tray together that none could lift alone, four and six at a time, from one shared score. Their simple learned laws clearly beat blind trial and error, and stay ahead of a smarter step-by-step search, by a modest margin. Pushing tasks turned out not to need teamwork at all.
+
 None of the individual abilities is new to science. What's ours is that one cheap, laptop-sized learning method does all of them, with knowledge you can read.
 
 ## Part 1: overnight, the key-and-door world
@@ -138,6 +140,35 @@ So the morning claim is: in simulation, one worm can cross a gap only over a bri
 
 **A note on the Director.** You asked for it to audit, predict and keep your vision in view. It caught two real flaws tonight: the sticky feet grabbing the wrong worm, and my wrong conclusion about the fall penalty. Its predictions were right about 5 times in 8.
 
+## Today, 19 December: real-world teamwork challenges
+
+You approved four goals for the day: push a heavy log, lift a spoon together (and drag it), carry an object together, and sweep the floor. Each had to pass a "gate" first: a check that one worm alone really can't do it. The other laptop repeated most tests on fresh worlds and caught several of my mistakes.
+
+**Pushing jobs failed the gate, and that taught us something.** The heavy log, dragging the spoon, carrying a beam on their backs, and sweeping with a broom bar can all be done by one well-placed worm, just more slowly. Even after I made grip depend on weight, like real friction, one worm could still push. Sweeping looked promising: pushing one end of the bar swings it round, while two worms at the ends sweep straight. But one worm pushing the middle swept straight on its own. So pushing doesn't need teamwork.
+
+**Lifting jobs pass the gate.** Lifting needs several contact points at once, so the shape of the job forces teamwork:
+- One worm only tilts the spoon; two lift it level.
+- Two worms only tip a round tray; three lift it level.
+- With four worms, three tip it; four lift it.
+- With six worms, five tip it; six lift it.
+
+**The worms learned to lift together, from a shared result only.** Nobody tells a worm whether its own part went well. All they get is one shared score: how high and how level the tray is. Each worm learns its own simple laws from 200 shared practice tries: how its sideways swing lines it up with the rim, and which grip and bend raise the edge. Then the group picks the combination its laws predict is best, and test-drives the top few for real. I made the worms different on purpose. Some have their lifting joint mounted upside down, so they must bend the opposite way, and one is weaker. Here's how often they lifted the tray level, on layouts they never practised:
+- **Four worms:** the laws made 54 level lifts out of 64. Blind trial and error made 1 out of 32. A smarter search, changing one worm's move at a time and keeping whatever really helps, made 38 out of 64.
+- **Six worms:** the laws made 31 out of 64. Blind trial and error made 9. The smarter search made 18 out of 64, though on half of the training runs it tied the laws.
+- Swap two worms' laws, or give them all one shared law, and the lift fails almost every time.
+
+**The honest lesson.** Learned laws pay off most when the right team plan is a needle in a haystack. With six worms there are about a trillion move combinations, and step-by-step search gets lost. With fewer choices, search catches up. When I limited each of the four worms to 5 moves, blind guessing jumped from 1 to 12 out of 16, while the laws got 16. In carrying the spoon, search actually beat the laws, 14 to 10 out of 16. There every extra centimetre counts, and there are only 576 rhythm pairs. My morning claim that "laws beat search" was too strong. It was really "laws beat blind search". A sensible search is fairly close behind: the laws lead it by about 40 percent with four worms and about 70 percent with six. That's a real but modest edge that grows a little as the team grows.
+
+**Learning in small groups, then working as a bigger team.** Four worms that practised only in pairs and threes, never all four together, made 69 level lifts out of 96 when finally put together. Practising only in pairs made 36. So the threes roughly double success, perhaps because they show a worm what lifting feels like when most of the load is already carried. Earlier I had claimed that practice groups must reach about two-thirds of the team. A control by the Director showed that was mixed up with the amount of practice, so I withdrew it.
+
+**Carrying.** Two worms lifted the spoon level, then crawled together while holding it, one forwards and one backwards: about 8 cm, held level. Four worms couldn't carry the tray. Their lift is momentary: at normal joint strength they lose levelness within a few seconds of holding. With stronger joints they can hold it, but crawling pulls the grip apart.
+
+**What didn't happen.** The different roles were forced by the bodies: upside-down worms bend the other way. The weaker worm didn't take on any consistent special role, so there's no emergent division of labour yet. The worms were placed on the object, not crawling there themselves; that attempt was parked because box-shaped bodies jam against the object.
+
+**The visual page** now has looping 3D clips: two worms lifting the spoon, three lifting the tray, four and six mixed-body worms lifting it with moves they learned (each next to the same laws swapped between two worms, which tips it), and the two-worm carry: https://claude.ai/artifact/CjoCjJMFCdcTC8BrNKFwRD
+
+**About predictions.** Before each test I wrote down what I expected. Today I was right about 37 times in 68, a little over half. My biggest misses were exactly the interesting results, like the smart search doing far better than I expected.
+
 ## About using open-weight models
 
 You asked whether we could use existing open models, for example from Hugging Face. We already use open tools: the physics engine and the benchmarks. I kept the learner itself built from scratch, because a big pretrained model already knows so much from human data that we couldn't tell whether anything was discovered. Two safe uses: open vision models as the real worm's eyes, and open models as a fair comparison. I raised one option: letting a language model propose candidate laws for the worms to test. You asked why we'd need that, and the honest answer is that we don't. It would bring in human knowledge and blur what the worms discover themselves. The weakness it would patch, finding the right shape of law, has ordinary fixes within our own approach: better search, longer test drives, and curiosity aimed at the experiments that tell candidate laws apart. Decision: stay fully self-discovered.
@@ -150,7 +181,7 @@ You asked whether we could use existing open models, for example from Hugging Fa
 
 ## Recommended next steps
 
-0. **Real-world challenges (next session).** After your feedback that the slot bridge isn't a real challenge, CHALLENGES.md lists nine harder, more realistic ones. Each must provably defeat a single worm, use varied, non-hand-fitted worlds, and be learned rather than designed. They range from pushing a heavy log to a target to a self-assembling bridge, a rescue from a pit, sweeping the floor, and a hanging chain. The plan is to start with the heavy log and with fixing steering. The bridge is now also shown as real 3D video from the physics engine on the visual page.
+0. **After today's teamwork challenges.** (a) Give the worms a grip that holds, so a lift lasts and a group can carry the tray, not just lift it for a moment. (b) Let the worms crawl to the object and get into position themselves, instead of being placed there. (c) Always compare against a sensible step-by-step search, not just blind guessing; today showed how much that matters. (d) Look for real division of labour: tasks where worms with the same body still end up taking different roles. (e) Scale the lifting team to 8 to 10 worms, practising in small groups, where today's results suggest learned laws should matter most.
 0b. **The bridge, continued.** (a) Fix the learner's planning so it can steer: let it plan across its sideways-offset states instead of holding them fixed. That's the diagnosed reason it couldn't cross. (b) Let the bridge worms act: crawl into the gap themselves and stiffen when a partner needs them, rewarded only by the partner's crossing. That turns the placed bridge into real teamwork. (c) A wider gap that needs three or four bridge worms.
 1. Build one worm (about ₹3,000) and run the three bench tests.
 2. In simulation: make the learner generalise across poses AND discover the shape of its own laws, so bigger bodies and groups don't need huge amounts of practice. Give the organisms a curiosity smart enough to decide *when* joining is worth it.

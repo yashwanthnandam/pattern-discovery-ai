@@ -1715,3 +1715,6 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Predictions: laws 26 HIT; hill 22 MISS; N=6 hill within 6 of laws MISS. Hit rate 37/68.
   - **Reading: the laws' lead over a sensible structured search grows with team size** (N=4 about 1.4×, N=6 about 3.3×). Hill-climbing with real trials gets stuck as the joint space explodes; per-worm laws extrapolate.
   - Running hill on N=6 seeds 8–15 to match the 16-seed laws total (31/64).
+- **N=6 hill, seeds 8–15: 12/32** (laws on these seeds: 11/32, a tie).
+  - **N=6 over 16 seeds: laws 31/64 vs hill 18/64 vs blind 9/64.**
+  - The laws' lead over structured search is about 1.4× at N=4 (54 vs 38) and about 1.7× at N=6 (31 vs 18): modest growth with team size, NOT the 3.3× the first 8 seeds suggested.
