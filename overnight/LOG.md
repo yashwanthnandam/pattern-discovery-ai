@@ -1235,3 +1235,27 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 ## Director #7 (08:10): plan for today (log re-gate → learned log push → corner → spoon drag gate → learned drag → lift gate → learned lift → sweep → carry → videos). Audit: no threshold may come from soft contact; settings not recorded (fixed: LOGW default 0.45, NOSLIP=10, ROUNDS logged).
 ## Round 165: log re-gate with no-slip contacts (Director prediction: "passes at 0.5 kg": MISS)
 - 0.3 kg: 1 worm 2.5 cm, 3 worms 6.3 cm. 0.5 kg: 1 worm 0.3 cm, 3 worms 1.2 cm. Identical to soft contacts, so contact softness wasn't the cause. The worms' pushes add roughly linearly and are weak. **The log is not a clean cooperation task with these bodies** (no level where 1 fails and 3 succeed). Parked; moving to the spoon (Director: most learnable). Hit rate 6/10. Wall 3.6 min.
+
+## Rounds 166–171: goal 2, lift a spoon (`worm/mj_spoon.py`, `lift_gate.py`, `lift_learn.py`, `law_lift.py`)
+- **Spoon:** 30 cm handle plus a flat bowl holding 60% of the mass; 40–60 g; varied ±1 cm per try.
+- **Placement (disclosed):** worm A's sticky end rests on the handle; worm B faces the other way with its sticky end on the bowl.
+- **Body changes (disclosed):**
+  - grip strength ADH 2 → 10, because the bowl end slipped at 2;
+  - worm_xml gained a facing direction (yaw).
+- **Gate (scripted), Director prediction "passes": HIT.**
+  - One worm lifts only its own end, 9–10 cm, while the other end stays at about 1 cm (tilt 13–15°).
+  - Two worms lift both ends 8–9 cm, tilt about 2°.
+  - A heavier spoon (150 g) defeats the bowl worm, and stronger servos (kp 5) were erratic.
+- **Learned lift.** Each condition had the same 200 practice tries; success means both ends ≥2 cm with tilt under 10°, checked on 4 fresh layouts per seed.
+
+| Learner | Level lifts |
+|---|---|
+| Tabular Q, shared reward | 0/32 (learned to do nothing: lifting alone tilts and is punished) |
+| Tabular Q, optimistic | 0/32 |
+| Random search over action sequences | 9/32 |
+| Discovered laws (ridge, grip×angle features) plus joint planning | 10/32 |
+| Discovered laws plus 50 test drives of the top-10 plans | **15/32 (4/8 seeds ≥3/4)** |
+| Any learner, worm A alone | 0/32 |
+
+- **Replication on laptop 2, fresh seeds 100–107 (laws without test drives):** laws 3/32, random 4/32, A alone 0/32. This confirms plain laws ≈ random; the pair fails mostly on the handle end. The test-drive version is being replicated there next.
+- Predictions: Director "learned lift 7/8": MISS. Mine "Q learner 2/8 seeds": MISS, it was 0. Mine "laws ≥6/8 seeds": MISS. Hit rate 7/13. Wall times 2–7 min.
