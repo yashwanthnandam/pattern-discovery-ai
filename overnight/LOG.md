@@ -1450,3 +1450,21 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - with 3 worms, the working joint plan is never seen in 200 random tries, and search fails;
   - per-worm additive laws extrapolate to the unseen combination and succeed.
 - No prediction was logged before this run (slip). Wall 4.8 min.
+- **Laptop 2, seeds 100–107 (OBJ = spread): laws 24/32 (6/8 seeds), fixed2 5/32, two 0/32.**
+  - Both seed sets: laws 49/64 vs search 9/64 vs two worms 0/64.
+  - Predictions (mine): laws ≥20: HIT; fixed2 ≤8: HIT.
+  - Flaw it found: fixed2 still ranked by the zero-floored score. Fixed, now ranked by the spread objective.
+
+## Round 203: COMPOSITION test, designed by laptop 2 (`tray_learn.py` CONDS=comp)
+- Practice ONLY in 2-worm sessions: pairs (0,1), (1,2), (0,2) in rotation, third worm idle, 200 tries total.
+- Per-worm reach laws come from the sessions where that worm was active; rim laws are pooled.
+- Test: all three worms together (never practised), exhaustive joint choice, no retraining, no test drives.
+
+| Seeds 0–7 | Level lifts | Seeds ≥3/4 |
+|---|---|---|
+| comp (trained in pairs, tested as trio) | **23/32** | 5/8 |
+| laws trained as a trio (Round 202) | 25/32 | |
+| fixed2, fairly ranked | 6/32 | 1/8 |
+
+- Predictions (mine): comp ≥17: HIT; fixed2 ≤8: HIT. Hit rate 13/26.
+- **Laws learned in pairs compose into a working trio they never practised in (92% of trio-trained).** Replication sent to laptop 2.
