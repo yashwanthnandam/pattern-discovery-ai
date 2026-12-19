@@ -1728,3 +1728,6 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **N=8 seeds 4–7: laws 8/16, hill 0/16. N=8 over 8 seeds: laws 16/32 vs hill 0/32** (hill never lifts every rim).
 - **Laws vs structured search by team size:** N=4 54/64 vs 38/64; N=6 31/64 vs 18/64; N=8 16/32 vs 0/32. The gap widens sharply at N=8. Caveat: the N=8 task has no gate (7 worms suffice on the 24 cm tray), which should make it EASIER for search, yet hill gets 0.
 - Video: N=8 seed 0's learned plan on its FIRST evaluation layout (not cherry-picked): rims 3.2–6.7 cm, 4.9°, level. Swapped laws (worms 0 and 1) alongside. Both are on the page. The N=8 rerun with SAVE reproduces 8/16.
+
+## Director #15 (15:05): FINAL audit
+- Fixes applied: hit rate 38/69; mixed denominators; 'seconds' changed to 'partway through a short hold'; laptop 2 repeated only the morning's tests; N=8 softened to 'clearly, in an early test'; headline caveats added (placement, momentary lift, seed variance, aiming, by-design controls); curriculum mixed commits; carry crawl time doubled; jargon ('Director', 'rhythm pairs') explained; page link moved to the end.
