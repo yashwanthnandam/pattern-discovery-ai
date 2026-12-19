@@ -1326,3 +1326,8 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **No threshold, the same as the heavy log** (Director prediction "passes at 0.2 kg": MISS; hit rate 7/16).
 - **Lesson across today's gates:** with wheeled-traction bodies, FORCE tasks (push, drag) add roughly linearly and never give a clean "one fails, two succeed". SHAPE tasks that need two contact points at once (the spoon lift) do.
 - Next: goal 3, carry a long rod on two backs. It is a shape task: one worm can't balance a rod much longer than itself.
+
+## Round 179: goal 3 carry gate (`carry_gate.py`; 1 m beam crosswise on backs; 8 crawl waves; 200 rounds)
+- A round rod rolls off the wriggling backs and away (a physical, not a code, result); switched to a square beam.
+- Beam 50 g / 100 g: **1 worm carries it 8/8 (moved 31–78 cm); 2 worms 8/8.** The flat 16 cm-wide body is a stable platform. Not a cooperation task.
+- **Common cause of log / drag / carry, found:** propulsion is an applied "wheel" force proportional to slip velocity (drag × ratio), **not capped by friction × normal load**. So one worm can push any load, just slower, and load doesn't reduce its traction. Real crawlers are Coulomb-limited (push ≤ μ·N). Proposed fix: cap each segment's propulsive force at μ·(its contact normal force). Then a heavy log can't move until enough worms push (a real threshold). Director #9 asked to audit the fix.
