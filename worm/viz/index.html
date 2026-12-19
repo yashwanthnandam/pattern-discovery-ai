@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joined worms crawling</title>
-<meta name="claude:search" content="An animated simulation of worm-like robots crawling: two joined worms shown three ways side by side, plus the joined pair in a full physics engine, plus a single 3D worm with gravity seen from above and from the side, plus a bridge made of two worms that a third crawls across: random moves, each worm ignoring its partner, and a coordination law the worms discovered themselves. Play, pause, scrub and change speed to compare how far each travels. Looks like a dark soil field with pink and gold segmented worms leaving trails.">
+<meta name="claude:search" content="An animated simulation of worm-like robots crawling: two joined worms shown three ways side by side, plus the joined pair in a full physics engine, plus a single 3D worm with gravity seen from above and from the side, plus a bridge made of two or three worms that another crawls across, shown as real 3D videos from the physics engine and as animated drawings: random moves, each worm ignoring its partner, and a coordination law the worms discovered themselves. Play, pause, scrub and change speed to compare how far each travels. Looks like a dark soil field with pink and gold segmented worms leaving trails.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1d1611;--soil:#2a2018;--ink:#f4ece4;--dim:#b9a999;--a:#ff7f9e;--b:#ffc451;--acc:#7fe0ff}
@@ -45,6 +45,13 @@ input[type=range]{flex:1 1 220px;accent-color:var(--acc);min-height:44px}
 <p>Here the worm has gravity, a real floor, and passive wheels that roll forward but resist sliding sideways. The side view shows height. Allowed only up-down bending, the worm discovered an inchworm-like crawl by itself, lifting parts of its body off the floor. Nobody showed it this.</p>
 <div class="lanes" id="lanes3"></div>
 
+<h2>The bridge, as the physics engine really sees it</h2>
+<p>These are real 3D videos rendered straight from the simulation, with gravity and contact. Grey: the two platforms. Black: the gap. Amber: the worms lying across it, holding stiff. Pink: the worm crossing. Look closely and you can see the flaws too. The bridge worms sit in a shallow slot I cut to fit them exactly, and the crawler's movement pattern was found by search, not learned. A real-world version would have rough ground, no slot, and worms that build the bridge themselves.</p>
+<div class="lanes">
+<figure class="win"><video src="bridge_three.mp4" autoplay loop muted playsinline style="display:block;width:100%"></video><figcaption><b>Over three worms</b><span class="small">48% of tries get across</span></figcaption></figure>
+<figure><video src="bridge_two.mp4" autoplay loop muted playsinline style="display:block;width:100%"></video><figcaption><b>Over two worms</b><span class="small">19% of tries get across</span></figcaption></figure>
+<figure><video src="bridge_none.mp4" autoplay loop muted playsinline style="display:block;width:100%"></video><figcaption><b>No bridge</b><span class="small">Same crawler as over two worms: it stops at the edge</span></figcaption></figure>
+</div>
 <h2>New: a bridge made of worms</h2>
 <p>A gap 30 cm wide separates two raised platforms. Two worms lie across it side by side and hold their bodies stiff. A third worm crawls across on their backs. In the middle, three worms make a wider bridge. On the right, the same crawler as on the left, with no worms in the gap, stops at the edge. Over 96 tries each: 20% got across two stiff worms, 1% across one worm, and none with no bridge or when the two bridge worms went limp. Their sticky feet turned out not to matter; holding stiff did. More worms help more: across three worms side by side, 48% got across, and across four, 44%. Honest limits: we placed the bridge worms there, and the crawler's movement pattern was found by search. Our learner tried five times to learn the crossing itself and never managed it: the crawl it learns veers to one side and drifts off the bridge.</p>
 <div class="ctl"><button id="bplay">Pause</button><button id="brestart">Restart</button></div>
