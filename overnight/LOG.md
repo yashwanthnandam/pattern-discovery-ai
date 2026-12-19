@@ -1615,3 +1615,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - The reward is graded (cm of progress), so ranking 150 random tries and test-driving the top 10 reliably reaches the good region of a 576-pair space. Unlike the N≥3 tray, the winning combination isn't astronomically rare.
   - Laws help when joint plans are combinatorially rare (tray N=3–6); they don't when the space is small and the reward graded.
 - Video: `render_carry.py`, pair (A=5, B=14) chosen by laws on seed 0 and search on seeds 0–1, evaluation layout 0: carried 7.8 cm, ends 12.7 / 8.3 cm up, tilt 7.5°. Only A crawling: 2.4 cm. On the page, with the honest search-wins result.
+
+## Round 213: division-of-labour readout (no new runs; saved laws plans, N=4 seeds 0–3 and N=6 seeds 4–7)
+- **Inverted worms (1, 3, 5):** rear j2 = +2 or +1 in 19/20 worm slots, the opposite of normal worms (−2). Forced by the body, so NOT emergent.
+- **Weak worm 2 (gear 0.7) vs normal worm 0, on (j2, g0, g1):** differs on 5/8 seeds, but NOT systematically.
+  - Extra tail grip g0 on 2 seeds; a dropped foot grip on 1; the wrong sign on 1 (seed 6, which still went level on that eval); j2 = −1 for worm 0 on 1.
+  - j0 choices look random (they barely affect the lift).
+- Prediction (≥5/8 differ): literally HIT (5/8), but no consistent role, so **no evidence of emergent division of labour beyond body-forced roles.** Scored as a MISS on substance. Hit rate 31/55.
