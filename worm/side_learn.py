@@ -53,22 +53,32 @@ def run(a):
     rp = lambda: POST[int(rng.integers(len(POST)))]
     if cond == "scripted": pol = None
     elif cond == "reach":                         # per-worm REACH LAW + best lift part from aligned practice; continuous own-offset sensing
-        D, best = {0: [], 1: []}, (None, -1e9)
-        for e in range(E):
+        D, best = {0: [], 1: []}, (None, -1e9); LTD = int(os.environ.get("LTD", 0)); aligned = []
+        for e in range(E - LTD):
             L, s = draw(rng, False); tg = {0: rp(), 1: rp()}; o0, o1, sc = exec_off(L, tg)
             for k in (0, 1): D[k].append((o0[k], tg[k][1], tg[k][3], o1[k]))
+            if max(abs(o1[0]), abs(o1[1])) < 0.025: aligned.append((sc[0], tg))
             if max(abs(o1[0]), abs(o1[1])) < 0.025 and sc[0] > best[1]: best = (tg, sc[0])
         law = {}
         for k in (0, 1):
             X = np.array([np.concatenate([np.eye(5)[j1 + 2], np.eye(5)[j3 + 2]]) for _, j1, j3, _ in D[k]]); y = np.array([o1 - o0 for o0, _, _, o1 in D[k]])
             law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
-        lift = best[0] if best[0] is not None else {0: (0, 0, -2, 0, 0, 1), 1: (0, 0, -2, 0, 0, 1)}
-        def pol(s, o0):
+        lift = best[0] if best[0] is not None and os.environ.get("LIFTFIX") != "1" else {0: (0, 0, -2, 0, 0, 1), 1: (0, 0, -2, 0, 0, 1)}   # LIFTFIX=1: diagnostic, hand-set lift part
+        def pol(s, o0, lift_=None):
+            lift_ = lift_ or lift
             tg = {}
             for k in (0, 1):
                 j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
-                p = lift[k]; tg[k] = (p[0], j1, p[2], j3, p[4], p[5])
+                p = lift_[k]; tg[k] = (p[0], j1, p[2], j3, p[4], p[5])
             return tg
+        if LTD and aligned:                       # test drives: top-10 aligned lift parts, each tried LTD//10 times with reach-law aiming
+            cands = [tg for _, tg in sorted(aligned, key=lambda x: -x[0])[:10]]; per = max(1, LTD // len(cands)); means = []
+            for c in cands:
+                v = []
+                for _ in range(per):
+                    L, s = draw(rng, False); w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; v.append(SL.execute(L, pol(s, o0, c), active)[0])
+                means.append(np.mean(v))
+            lift = cands[int(np.argmax(means))]
     elif cond in ("laws", "A_alone"):
         X, Y = [], []
         for e in range(E):
@@ -108,4 +118,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"V{V} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
