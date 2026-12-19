@@ -1341,3 +1341,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Still no threshold** (Director prediction "passes at 1.8×": MISS; hit rate 7/17). One worm creeps an over-heavy log by jiggling it (stick-slip), and 3 worms ≈ 2–3× one worm.
 - **Force tasks closed for today.**
 - **Back to the lift with a law-based learner:** each worm learns a REACH LAW (how each yaw move shifts its foot relative to its spoon end; additive, ridge) plus the best lift-part move from aligned practice tries. Per-worm laws should compose on the held-out combination.
+
+## Rounds 182–184: reach-law learner on the held-out lift (`side_learn.py`, CONDS=reach)
+- **reach** (each worm's additive yaw → offset law from 200 babble tries, plus the lift part from the best aligned try): **5/32** on seeds 0–7 and 5/32 on laptop 2's seeds 100–107. Better than laws (1–2), below fixed (9, 14).
+- **Diagnostic LIFTFIX=1** (reach law plus the scripted lift part (0, ·, −2, ·, 0, 1)): **21/32 on seeds 0–7, 5/8 seeds ≥3/4.** That beats scripted (19/32, which probes 5 times per evaluation) and fixed (9/32). **The learned reach law works and transfers to the unseen combination; the failure was in picking the lift part.**
+- Laptop 2's independent diagnosis agrees:
+  - the lift part is a winner's-curse pick from 13–21 aligned tries, and 3 of 8 seeds don't even grip with both worms;
+  - also, the law under-predicts large corrections (needs an o0 × yaw term).
+- Running: LTD=50 (lift-part test drives) on both Macs; LIFTFIX on laptop 2.
