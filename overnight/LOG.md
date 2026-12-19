@@ -1683,3 +1683,6 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Seeds 12–15: laws 3/16, fixed2 0/16.**
   - **N=6 over 16 seeds: laws 31/64 (48%) vs fixed2 9/64 (14%).** About 3.4×, with large seed variance (per-4-seed laws scores 10, 10, 8, 3).
   - Prediction for seeds 12–15 not logged separately (Round 219's prediction covered seeds 8–11 only).
+
+## Round 220: curriculum on fresh seeds (N=4, seeds 8–15, TD=1)
+- CURR=23 (pairs + triples) vs CURR=2 (pairs only), comp arm. **Predictions: CURR=23 ≥16/32, CURR=2 ≤8/32.**
