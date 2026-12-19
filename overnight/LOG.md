@@ -1709,3 +1709,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Round 221 result: hill 23/32 (6/8 seeds)**, vs laws 28/32 and fixed2 1/32 on the same seeds. Prediction 7: MISS (badly). Hit rate 36/65.
   - **The headline changes:** a simple structured search (single-worm mutations judged by real trials) nearly matches the learned laws at N=4. "Laws beat search" was "laws beat BLIND search".
   - Next: N=4 laws vs hill on seeds 8–15; hill at N=6 (laws 31/64, blind search 9/64). **Predictions: N=4 seeds 8–15: laws 26, hill 22; N=6 hill ≈ laws (within 6/32 on 8 seeds).**
+- **Round 222 results.**
+  - **N=4, seeds 8–15: laws 26/32 (7/8 seeds), hill 15/32 (4/8).** N=4 over 16 seeds: **laws 54/64 (84%) vs hill 38/64 (59%)** vs blind search 1/32 (seeds 0–7).
+  - **N=6, seeds 0–7: hill 6/32 (1/8)**, vs laws 20/32 on the same seeds.
+  - Predictions: laws 26 HIT; hill 22 MISS; N=6 hill within 6 of laws MISS. Hit rate 37/68.
+  - **Reading: the laws' lead over a sensible structured search grows with team size** (N=4 about 1.4×, N=6 about 3.3×). Hill-climbing with real trials gets stuck as the joint space explodes; per-worm laws extrapolate.
+  - Running hill on N=6 seeds 8–15 to match the 16-seed laws total (31/64).
