@@ -1378,3 +1378,17 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - it revised its earlier ruling: the credit split was not doing the work.
 - **Round 190, JOINT=exh on seeds 0–7: 19/32 (3/8 seeds), handle 5.6 / bowl 7.8** (reach3 21, scripted 19, fixed 9, A alone 0).
 - **Conclusion:** under STRICTLY SHARED reward, per-worm reach laws plus joint lift laws with an exhaustive joint choice give 19/32 and 25/32 on the unseen combination, against 9 and 14 for the best fixed plan. The earlier reach4 failure was the planner, not the reward.
+
+## Director #10 (09:05): step-back
+- **Shown today:** force tasks add linearly; shape tasks give real cooperation gates; law learner transfers under shared reward.
+- **Audit:**
+  - the reach TARGET (offset 0) was designed, not learned;
+  - latent bug: V shadowed in run() would crash the cell arm (no reported number affected), now fixed.
+- **Plan:** learned setpoint → crawl-to-spoon gate → crawl + reach + lift learner on a held-out distance × side → video.
+- Rounds 182–190 had no logged predictions, a protocol slip; resumed now.
+
+## Round 191: learned foot setpoint (SETPT=1, reach4 JOINT=exh)
+- Each worm's target post-yaw offset comes from a shared-score law over 1.5 cm offset bins (bins with fewer than 3 tries excluded).
+- **17/32 (2/8 seeds ≥3/4)** on seeds 0–7. Predictions: mine 17 (HIT), Director 15 (MISS). Hit rate 8/19.
+- Learned setpoints scatter widely (−8 to +8 cm), yet results stay close to the hand-set 0 target (19/32). The grip tolerates offset (foot 10 cm, body 16 cm wide).
+- Now the whole policy (reach model, foot target, lift parts) is learned from shared reward, apart from the yaw → grip → rear order and the posture format.
