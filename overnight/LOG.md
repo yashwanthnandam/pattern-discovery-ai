@@ -1725,3 +1725,5 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **GATE FAILS at N=8:** neighbours carry a missing worm's edge, so the team is redundant. No prediction was logged before the gate (slip).
 - Exploratory only (no gate): N=8 laws vs hill, 4 seeds, 24 cm tray. Prediction: laws ≥ 1.5× hill.
 - **N=8 exploratory (no gate), seeds 0–3: laws 8/16 (2/4 seeds), hill 0/16** (lowest rim 0.0, it never gets a full lift). Prediction (laws ≥1.5× hill): HIT. Hit rate 38/69. Wall 10.5 min (over the cap). Confirming on seeds 4–7.
+- **N=8 seeds 4–7: laws 8/16, hill 0/16. N=8 over 8 seeds: laws 16/32 vs hill 0/32** (hill never lifts every rim).
+- **Laws vs structured search by team size:** N=4 54/64 vs 38/64; N=6 31/64 vs 18/64; N=8 16/32 vs 0/32. The gap widens sharply at N=8. Caveat: the N=8 task has no gate (7 worms suffice on the 24 cm tray), which should make it EASIER for search, yet hill gets 0.
