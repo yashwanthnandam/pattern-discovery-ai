@@ -5,7 +5,7 @@ Gate: k = 1, 2, 3 active worms (all three present)."""
 import os, numpy as np, mujoco
 os.environ["FLUSH"] = "0"; os.environ.setdefault("ADH", "10")
 import mj_bridge as B, lift_learn as LL
-X = -1.2; RG = float(os.environ.get("TRG", 0.12)); PH = [0.0, 120.0, 240.0]
+X = -1.2; RG = float(os.environ.get("TRG", 0.12)); NW = int(os.environ.get("TRN", 3)); PH = [360.0 * i / NW for i in range(NW)]
 def make(trm=None, phis=PH, r_tray=float(os.environ.get("TRR", 0.18))):
     trm = float(os.environ.get("TRM", 0.08)) if trm is None else trm
     worms = []

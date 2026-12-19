@@ -1496,3 +1496,14 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Chosen j2 per worm: [−2, +2, −2] on 8/8 seeds for trio-trained laws. **Each worm learned its own law, including worm 1's inverted rearing, and laws learned in pairs compose into a trio lift; swapping two worms' laws destroys it.**
   - Caveats: the pair-to-trio shift (comp picks partial rears on some seeds); search is stronger with INV on this seed set (15/32), so the law-vs-search gap is about 2×, not 5×.
   - **Committed pooled control (one shared law, same part for every worm), seeds 0–7: laws 1/32, comp 0/32.** Both identity controls collapse here (swap 0/0, pool 1/0) while the per-worm laws get 24 and 27. Composition with per-worm laws is confirmed on both Macs.
+
+## Director #11 (10:50): step-back
+- **Audit:** the comp path trains only on pairs (reach law included); no evaluation leak. Caveats: idle-worm Z rows cause the pair-to-trio shift; OBJ/INV were chosen with seeds 0–7 in view; scripted is reference-only.
+- **Next increment:** N=4 heterogeneous worms trained only in pairs, tested as a group; coordinate ascent with restarts (exhaustive is 100⁴); controls swap / pool / N−1.
+- **Scoring the pooled-control predictions** (none were logged before that run, a slip). Hit rate stays 15/31.
+
+## Round 205: N=4 heterogeneous tray (Director #11 step 1)
+- Bodies (`tray_gate_n.py`): worms 1 and 3 have their rearing joint inverted; worm 2 at gear 0.7. Tray 18 cm, worms at 90°.
+- Scripted gate, 80 / 110 / 140 g: 4 lifting gives tilt 3.6–3.8° (level); 3 lifting gives tilt 15.4–16.9° (fails). **PASS. Prediction (passes at 100–120 g): HIT.** Hit rate 16/32.
+- `tray_learn_n.py`: N-worm learner. Arms: comp (all 6 pairs in rotation), laws, fixed2, swap, pool, nm1. Coordinate-ascent planner with 20 restarts (PLAN=exh only for N=3).
+- **Predictions (Director): comp 16, laws 20, fixed2 3, swap 0, pool 1** (nm1 ≤2, mine).
