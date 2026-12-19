@@ -1555,3 +1555,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Screen: 4 seeds, laws (all six practise) TD=1 vs fixed2. 100⁶ joint plans.
 - **Prediction: laws ≥8/16, fixed2 ≤2/16.**
 - **N=6 screen (seeds 0–3), 7 min: laws 10/16 (2/4 seeds), lowest rim 5.7 cm; fixed2 0/16.** Predictions laws ≥8 HIT, fixed2 ≤2 HIT. Hit rate 25/45. Confirming on seeds 4–7.
+- **Laptop 2 job 19: CURRICULUM (practise in pairs + triples, never all four), N=4, TD=1:**
+  - **comp 25/32 (seeds 100–107) and 18/32 (seeds 0–7), pooled 43/64.**
+  - Pairs-only control at the same commit: 6/32. Prediction ≥12: HIT ×2. Hit rate 27/47.
+  - Diagnostic: dropping the triple tries gives 7/32; 180 pair tries still give 6/32, so it is NOT the try count.
+  - Triple sessions give about 5% near-full-team states (≥3 of 4 rims up); all four rims up = 0 in every variant ("never the full group" holds in the data).
+  - The model's predicted objective for the right-way plan rises from about 0 to about 1.8; kept plans have a full right-way rear in 19/32 worm slots vs 9/32.
+  - **Claim scope:** laws learned in subgroups of at most 3 compose to 4 (triples = N−1, a short step); pairs alone don't.
+  - **Caveat:** the greedy restart-0 change affects every coord arm, so laws and fixed2 at N=4 will be rerun at the same commit before tabulating.
