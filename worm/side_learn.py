@@ -52,6 +52,29 @@ def run(a):
     rng = np.random.default_rng(seed); active = [0] if cond == "A_alone" else [0, 1]
     rp = lambda: POST[int(rng.integers(len(POST)))]
     if cond == "scripted": pol = None
+    elif cond == "reach2":                        # staged curriculum, 200 tries: N1 babble -> reach law; N2 random lift parts aimed by the law; rest test drives
+        N1, N2 = int(os.environ.get("N1", 60)), int(os.environ.get("N2", 100)); D = {0: [], 1: []}
+        for e in range(N1):
+            L, s = draw(rng, False); tg = {0: rp(), 1: rp()}; o0, o1, sc = exec_off(L, tg)
+            for k in (0, 1): D[k].append((o0[k], tg[k][1], tg[k][3], o1[k]))
+        law = {}
+        for k in (0, 1):
+            X = np.array([np.concatenate([np.eye(5)[j1 + 2], np.eye(5)[j3 + 2]]) for _, j1, j3, _ in D[k]]); y = np.array([o1 - o0 for o0, _, _, o1 in D[k]])
+            law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
+        def pol(s, o0, lift_):
+            tg = {}
+            for k in (0, 1):
+                j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
+                p = lift_[k]; tg[k] = (p[0], j1, p[2], j3, p[4], p[5])
+            return tg
+        def trial(c):
+            L, s = draw(rng, False); w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; return SL.execute(L, pol(s, o0, c), active)[0]
+        tried = []
+        for e in range(N2):
+            c = {0: rp(), 1: rp()}; tried.append((trial(c), c))
+        cands = [c for _, c in sorted(tried, key=lambda x: -x[0])[:8]]; per = max(1, (E - N1 - N2) // len(cands))
+        means = [np.mean([trial(c) for _ in range(per)]) for c in cands]; lift = cands[int(np.argmax(means))]
+        pol_ = pol; pol = lambda s, o0: pol_(s, o0, lift)
     elif cond == "reach":                         # per-worm REACH LAW + best lift part from aligned practice; continuous own-offset sensing
         D, best = {0: [], 1: []}, (None, -1e9); LTD = int(os.environ.get("LTD", 0)); aligned = []
         for e in range(E - LTD):
@@ -110,7 +133,7 @@ def run(a):
     ev = np.random.default_rng(10_000 + seed); res = []
     for _ in range(4):
         L, s = draw(ev, True)
-        if cond == "reach": w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
+        if cond in ("reach", "reach2"): w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
         else: res.append(SL.execute(L, pol(s), active))
     return cond, sum(LL.ok(r) for r in res), round(float(np.mean([r[1] for r in res])), 1), round(float(np.mean([r[2] for r in res])), 1)
 if __name__ == "__main__":
