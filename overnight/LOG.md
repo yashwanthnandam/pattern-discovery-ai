@@ -1597,3 +1597,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Carried ≥6 cm level: 3/64** random wave pairs (10–13 cm, ends 7–12 cm up, tilt 3–8°). One worm can't lift it level (lift gate), so carry is a two-worm task.
 - **PASS. Prediction (55%): HIT.** Hit rate 29/50.
 - Random waves rarely work (about 5%), so there is room for learning. Next: the carry learner.
+- **Round 210 results (data-matched, N=6, seeds 0–3):**
+  - CURR=2,3 at E=230 (about 90 per worm): 5/16 (vs up to 4 at E=200: 8/16);
+  - laws (all six) at E=110 (about 90 per worm): 4/16 (vs E=200: 10/16).
+  - Predictions: CURR=2,3 ≤6 HIT; laws ≥8 MISS. Hit rate 30/52.
+  - **Reading: data per worm matters strongly** (all-six drops from 10 to 4 when its data is halved). At matched data, up to 3 vs up to 4 is 5 vs 8, but all-six is 4, so 4 seeds cannot separate group size from noise. **The "about two-thirds of the team" claim is WITHDRAWN as unestablished.**
+  - What stands: at N=4, pairs-only fails (6/32) and pairs + triples works (43/64) with the try count controlled (laptop 2's ablation).
