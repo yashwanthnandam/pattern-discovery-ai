@@ -1614,3 +1614,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Reading:** carry is learnable from shared reward (both arms find the robust wave pairs, mostly A=5 with B=14 or 10), but laws do NOT beat search here.
   - The reward is graded (cm of progress), so ranking 150 random tries and test-driving the top 10 reliably reaches the good region of a 576-pair space. Unlike the N≥3 tray, the winning combination isn't astronomically rare.
   - Laws help when joint plans are combinatorially rare (tray N=3–6); they don't when the space is small and the reward graded.
+- Video: `render_carry.py`, pair (A=5, B=14) chosen by laws on seed 0 and search on seeds 0–1, evaluation layout 0: carried 7.8 cm, ends 12.7 / 8.3 cm up, tilt 7.5°. Only A crawling: 2.4 cm. On the page, with the honest search-wins result.
