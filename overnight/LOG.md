@@ -1306,3 +1306,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
     5. A_alone picks no-grip.
   - **Also:** the held-out cell isn't harder for a fixed plan (7/16 there vs about 5/16 on random layouts).
   - **V2** fixes flaws 1–2 and is running on both Macs.
+- **Round 177, V2 on laptop 2 (seeds 100–107):** laws 1/32; per-worm cell backoff 0/32 (fixed 14/32).
+  - Laptop 2's reading: half-plans from different cells don't combine. The lift needs coordination, so the per-worm split itself (flaw 3) is the common factor.
+  - My caveat: the scripted plan IS a per-worm split (each picks its own j1 independently) and gets 7/8. So splitting can work; the learned halves are probably noisy best-of-few picks (winner's curse) more than inherently incompatible.
+  - **Lift closed for today.**
+    - What holds: a valid two-worm cooperation task (gate), shown in video.
+    - What failed: no learner beat search, and nothing learned transferred to the held-out combination.
+    - Next time: pair-level laws with coordinate ascent; laptop 2's split-isolation test.
+- **Moving to goal 2b, drag a spoon.**
