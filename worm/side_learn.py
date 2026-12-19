@@ -19,7 +19,16 @@ def pf(p):
     oh = np.zeros((4, 5)); oh[np.arange(4), np.array(p[:4]) + 2] = 1; g = np.array(p[4:])
     return np.concatenate([oh.ravel(), g, (g[:, None, None] * oh[None]).ravel()])
 NF = len(pf((0,) * 6))
+V = int(os.environ.get("V", 1))
 def feat(s, pos, active):
+    if V == 2:                                    # laptop-2 critique: far fewer weights. Shared posture features per worm (no sense split)
+        f = [np.ones(1)]                          # plus only sense-bin x yaw-joint one-hots (where to reach depends on what it senses)
+        for k in (0, 1):
+            pv = pf(pos[k]) if k in active else np.zeros(NF); f.append(pv)
+            sy = np.zeros((3, 10))
+            if k in active: sy[s[k], :5] = pv[5:10]; sy[s[k], 5:] = pv[15:20]
+            f.append(sy.ravel())
+        return np.concatenate(f)
     f = [np.ones(1)]
     for k in (0, 1):
         blk = np.zeros((3, NF))
@@ -49,7 +58,14 @@ def run(a):
             L, s = draw(rng, False); c = {0: rp(), 1: rp()}; v = SL.execute(L, c, active)[0]; key = s if cond == "cell" else None
             if key not in best or v > best[key][1]: best[key] = (c, v)
             if cond == "cell" and (None not in best or v > best[None][1]): best[None] = (c, v)
-        pol = lambda s: best.get(s if cond == "cell" else None, best[None])[0]
+        if cond == "cell" and V == 2:             # laptop-2 critique: back off per worm to the best plan among cells sharing that worm's sense
+            def pol(s):
+                tg = {}
+                for k in (0, 1):
+                    cands = [v for key, v in best.items() if key is not None and key[k] == s[k]]
+                    tg[k] = (max(cands, key=lambda v: v[1]) if cands else best[None])[0][k]
+                return tg
+        else: pol = lambda s: best.get(s if cond == "cell" else None, best[None])[0]
     if cond == "scripted":                        # reference: side-aware probing plan (not learned), shows the held-out cell is solvable
         ev = np.random.default_rng(10_000 + seed); r = [SL.scripted((draw(ev, True)[0], [0, 1])) for _ in range(4)]
         return cond, sum(x[0] for x in r), round(float(np.mean([x[1] for x in r])), 1), round(float(np.mean([x[2] for x in r])), 1)
@@ -62,4 +78,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"V{V} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
