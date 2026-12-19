@@ -1495,3 +1495,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Committed identity controls on this Mac: swap01 → laws 0/32, comp 0/32.** Laptop 2's scratchpad: swap 0/32 and 0/32; pooled 8/32 (trio) and 2/32 (pairs). Pooled is running here.
   - Chosen j2 per worm: [−2, +2, −2] on 8/8 seeds for trio-trained laws. **Each worm learned its own law, including worm 1's inverted rearing, and laws learned in pairs compose into a trio lift; swapping two worms' laws destroys it.**
   - Caveats: the pair-to-trio shift (comp picks partial rears on some seeds); search is stronger with INV on this seed set (15/32), so the law-vs-search gap is about 2×, not 5×.
+  - **Committed pooled control (one shared law, same part for every worm), seeds 0–7: laws 1/32, comp 0/32.** Both identity controls collapse here (swap 0/0, pool 1/0) while the per-worm laws get 24 and 27. Composition with per-worm laws is confirmed on both Macs.
