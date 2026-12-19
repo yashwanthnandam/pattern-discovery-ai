@@ -27,6 +27,12 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
   Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
 - Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
 
+## USER-APPROVED GOALS FOR TODAY (19 Dec ~07:15, finish by 18:00), in this order
+1. **Push a heavy log** to a target, around a corner: too heavy for one worm.
+2. **Lift an object together:** 2–3 worms grip a pen-sized rod and lift it off the floor.
+3. **Carry an object together:** a rod carried on several worms' backs to a marked spot without dropping it.
+4. **Sweep the floor:** a line of worms sweeps scattered pebbles into a box; one worm alone is too slow.
+Each one must have: a gate proving one worm fails; varied layouts; learned behaviour, not designed; fair baselines; real 3D video; ≤10-min runs.
 ## TODAY'S GOAL (19 Dec, until 18:00): the real-world challenges in CHALLENGES.md, starting with the heavy log; fix steering; the other laptop (M1 Max, repo ~/Documents/projects/pattern-discovery-ai) may take jobs once charged, sent with commit, commands, workers, expected time and output files
 
 ## THE MORNING GOAL (done) (set by the user ~22:30 on 18 Dec, revised ~22:40: "pushing a box is too easy, it should be something only 2 or more worms can do")
