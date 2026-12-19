@@ -1542,3 +1542,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Root cause:** the pair-to-quad shift. In pair sessions only 2 of 4 rims rise, so the pooled cross-worm rim terms learn that a full rear makes a big spread, and comp picks partial rears even with the signs right.
   - **Report:** with all four practising, N=4 works (27–28/32). Pair-only composition does NOT hold at N=4 yet.
 - **Next (laptop 2 hypothesis, LOCAL=1):** each rim is modelled only from its own worm's features, fitted on the sessions where that worm acted (no cross-worm terms). This is a model-structure choice, not a reward split: rims are shared observations and the objective is still min − 0.3·spread. Disclosed. **Prediction: comp ≥12/32.**
+- **Round 207, LOCAL=1, N=4, seeds 0–7.**
+  - The first run collapsed to 0/32 and 1/32: a PLANNER bug. With separable own-rim models, raising any single rim only widens the spread, so coordinate ascent never leaves "all down" (the flat-min plateau trap again).
+  - Fix: restart 0 now starts from the per-worm greedy plan (each worm maximises its block's mean rim). This also changes restart 0 for the non-local arms, which used to start from part 0.
+  - **Result: laws (LOCAL) 23/32 (6/8 seeds); comp (LOCAL) 4/32.** Prediction comp ≥12: MISS. Hit rate 23/43.
+  - **Reading:** removing cross-worm terms does NOT rescue pair-only composition at N=4. The shift is in the PHYSICS, not just the model: a full rear in a 2-of-4 session doesn't raise the worm's own rim the way it does in a full team (it depends on the partners).
+  - **Honest conclusion:** per-worm laws learned by the group scale to 4 heterogeneous worms; pair-only practice composes to 3 but not to 4.
+- Next: laptop 2 tests a curriculum (pairs + triples → quad, CURR=23); this Mac runs the N=6 gate.

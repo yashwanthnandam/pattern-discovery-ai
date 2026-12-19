@@ -40,7 +40,7 @@ def plan(C, rng):
         S = C[0][:, None, None, :] + C[1][None, :, None, :] + C[2][None, None, :, :]; return list(np.unravel_index(np.argmax(obj(S)), S.shape[:3]))
     best, bv, cands = None, -1e9, {}
     for r in range(RST):
-        idx = [0] * N if r == 0 else list(rng.integers(len(PARTS), size=N))
+        idx = [int(np.argmax(C[k][:, :N].mean(-1))) for k in range(N)] if r == 0 else list(rng.integers(len(PARTS), size=N))   # restart 0: per-worm greedy (each worm maximises its own block's mean rim)
         for sweep in range(10):
             ch = False
             for k in range(N):
@@ -63,7 +63,7 @@ def run(a):
         means = [np.mean([sc2(execute(draw(rng)[1], c, allw)[2]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
         res = [execute(draw(ev)[1], best, allw)[2:] for _ in range(4)]
     else:
-        PAIRS = list(itertools.combinations(allw, 2)); R = []
+        PAIRS = list(itertools.combinations(allw, 2)) + (list(itertools.combinations(allw, 3)) if os.environ.get('CURR') == '23' else []); R = []   # CURR=23: practise in pairs AND triples (never the full group)
         NB = E - 20 if os.environ.get('TD') == '1' else E
         for e in range(NB):
             tr = allw if cond == "laws" else list(PAIRS[e % len(PAIRS)])
@@ -111,4 +111,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"LOCAL{os.environ.get('LOCAL', 0)} TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"CURR{os.environ.get('CURR', 2)} LOCAL{os.environ.get('LOCAL', 0)} TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
