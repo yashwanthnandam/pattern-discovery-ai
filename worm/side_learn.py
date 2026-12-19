@@ -73,16 +73,24 @@ def run(a):
             if os.environ.get("JOINT") == "exh":     # laptop-2 fix: exhaustive joint argmax over all part pairs (coordinate ascent stalls on the min plateau)
                 FA = np.array([fq(q) for q in parts]); FB = FA[:, 1:]; nA = FA.shape[1]
                 P = (FA @ WJ[:nA])[:, None, :] + (FB @ WJ[nA:])[None, :, :]
-                V = np.minimum(P[..., 0], P[..., 1]) - 0.3 * np.abs(P[..., 2]); ia, ib = np.unravel_index(np.argmax(V), V.shape); qa, qb = parts[ia], parts[ib]
+                VV = np.minimum(P[..., 0], P[..., 1]) - 0.3 * np.abs(P[..., 2]); ia, ib = np.unravel_index(np.argmax(VV), VV.shape); qa, qb = parts[ia], parts[ib]
             else:
                 qa, qb = parts[0], parts[0]
                 for _ in range(4): qa = max(parts, key=lambda q: val(q, qb)); qb = max(parts, key=lambda q: val(qa, q))
             lift = {0: qa, 1: qb}
         else: lift = {k: max(parts, key=lambda q: lf((q[0], 0, q[1], 0, q[2], q[3])) @ lw[k]) for k in (0, 1)}
+        target = {0: 0.0, 1: 0.0}
+        if os.environ.get("SETPT") == "1":        # Director #10: learn WHERE to put the foot. Shared score ~ per-worm one-hots of post-yaw offset (1.5 cm bins)
+            edges = np.arange(-0.09, 0.0901, 0.015); cen = (edges[:-1] + edges[1:]) / 2; nb = len(cen)
+            def ob(o): v = np.zeros(nb); v[int(np.clip(np.digitize(o, edges) - 1, 0, nb - 1))] = 1; return v
+            XS = np.array([np.concatenate([[1], ob(d0[3]), ob(d1[3])]) for d0, d1 in zip(D[0], D[1])]); ys = np.array([min(a[0], a[1]) - 0.3 * abs(a[2]) for a in SCJ])
+            ws = np.linalg.solve(XS.T @ XS + np.eye(XS.shape[1]), XS.T @ ys); cnt = XS[:, 1:].sum(0)
+            for k in (0, 1):
+                wk = ws[1 + k * nb: 1 + (k + 1) * nb].copy(); wk[cnt[k * nb:(k + 1) * nb] < 3] = -1e9; target[k] = float(cen[int(np.argmax(wk))])
         def pol(s, o0):
             tg = {}
             for k in (0, 1):
-                j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
+                j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2] - target[k]))
                 q = lift[k]; tg[k] = (q[0], j1, q[1], j3, q[2], q[3])
             return tg
     elif cond == "reach2":                        # staged curriculum, 200 tries: N1 babble -> reach law; N2 random lift parts aimed by the law; rest test drives
@@ -170,6 +178,7 @@ def run(a):
         L, s = draw(ev, True)
         if cond in ("reach", "reach2", "reach3", "reach4"): w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
         else: res.append(SL.execute(L, pol(s), active))
+    if cond in ("reach3", "reach4"): print("seed", seed, "setpoints", {k: round(v, 3) for k, v in target.items()}) if os.environ.get("SETPT") == "1" else None
     if cond in ("reach3", "reach4"): print("seed", seed, "lift parts (j0, j2, g0, g1):", lift, flush=True)
     return cond, sum(LL.ok(r) for r in res), round(float(np.mean([r[1] for r in res])), 1), round(float(np.mean([r[2] for r in res])), 1)
 if __name__ == "__main__":
@@ -177,4 +186,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"JOINT{os.environ.get('JOINT', 'coord')} SEL{os.environ.get('SEL', 'min')} V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"SETPT{os.environ.get('SETPT', 0)} JOINT{os.environ.get('JOINT', 'coord')} SEL{os.environ.get('SEL', 'min')} V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
