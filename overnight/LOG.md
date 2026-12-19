@@ -1527,3 +1527,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - The right-way full-rear plan, under the same laws and aiming, gets comp 29/32 and laws 32/32, but the model under-rates it.
 - **Fairness note (laptop 2):** swap and pool fail by construction once worms 1 and 3 are inverted. They show the task needs identity; the evidence that the laws learned it is comp/laws vs fixed2. pool still uses per-worm reach laws, and nm1 doesn't replan (harmless).
 - **Fix (TD=1):** 180 babble tries + 20 real test drives of the planner's top 5 distinct plans (4 each, training layouts); keep the best mean. **Predictions: comp ≥14, laws ≥22.**
+- **Round 206, TD=1, N=4, seeds 0–7:**
+  - **laws 28/32 (6/8 seeds)**, up from 19; vs fixed2 1/32 under the same budget.
+  - comp 12/32 (2/8 seeds), up from 5.
+  - Predictions: laws ≥22 HIT; comp ≥14 MISS. Hit rate 22/40.
+  - Wall 8 min.
+  - Group-trained per-worm laws with a short reality check now lift with four heterogeneous worms. Composition from pairs is improved but still weak at N=4. Waiting for laptop 2's top-5 coverage check.
