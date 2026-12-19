@@ -1744,3 +1744,7 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Does the laws' edge over hill return at N=6 for lasting lifts? **Prediction: laws ≥ hill + 3/16.**
 - **Round 225 results (N=6, KP=3, HOLD=36, seeds 0–3): laws 10/16 (3/4 seeds) vs hill 2/16 (0/4).** Prediction laws ≥ hill + 3: HIT. Hit rate 39/72.
   - **For lasting lifts, the same pattern holds:** search matches the laws at N=4 (11 vs 9) but falls well behind at N=6 (2 vs 10). 4 seeds each.
+
+## Page redesign (16:45, user: 'The artifact is too long')
+- Rebuilt index.html: 446 KB → 9.6 KB. Hero (six-worm clip + team-size chart), one 'swap laws' toggle instead of paired clips, gate clips, two short bullet lists, carry, earlier work collapsed.
+- Old 2D canvas animations dropped; the old page is saved as viz/index_long_backup.html. Renamed to 'Worm teamwork'.

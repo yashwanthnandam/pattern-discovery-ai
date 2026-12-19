@@ -167,7 +167,7 @@ Three honest limits apply to all of these numbers. I placed the worms on the tra
 
 **What didn't happen.** The different roles were forced by the bodies: upside-down worms bend the other way. The weaker worm didn't take on any consistent special role, so there's no emergent division of labour yet. The worms were placed on the object, not crawling there themselves; that attempt was parked because box-shaped bodies jam against the object.
 
-**The visual page** now has looping 3D clips of all of this: the spoon, and teams of three, four, six and eight worms lifting the tray. Each team is shown next to the same plan with two worms' laws swapped, which tips the tray. There's also the two-worm carry. The link is at the end of this summary.
+**The visual page**, now shortened, has looping 3D clips of all of this: the spoon, and teams of three, four, six and eight worms lifting the tray. Each team is shown next to the same plan with two worms' laws swapped, which tips the tray. There's also the two-worm carry. The link is at the end of this summary.
 
 **About predictions.** Before each test I wrote down what I expected. Today I was right 39 times in 72, a little over half. My biggest misses were exactly the interesting results, like the smart search doing far better than I expected.
 
