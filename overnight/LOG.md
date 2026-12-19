@@ -1219,3 +1219,15 @@ Now (last experiment before the freeze): **does crossing improve with MORE deck 
 ## (actual ~05:18) Round 160: 3-worm deck on the ORIGINAL controller pool: replicates
 3 stiff deck worms: **39/96 (41%)**, 18/24 controllers (the same pool gave 19/96 over 2 worms). Combined over both pools: 3 worms 85/192 (44%), 2 worms 37/192 (19%), 1 worm 1/192, none 0/192.
 Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the visual page are up to date.
+
+## (actual ~08:00, 19 Dec) Rounds 161–164: Challenge 1 (heavy log) gate (`worm/mj_log.py`, `log_gate.py`; 4 forward-crawl controllers, 150 rounds, log 0.9 m wide)
+(First attempts were invalid: the log sat past the platform edge and fell in. Fixed.)
+| log mass / friction | 1 worm | 3 worms | 5 worms |
+|---|---|---|---|
+| 0.1 kg / 0.1 | 23.8 cm | 30.4 cm | |
+| 0.2 kg / 0.25 | 6.7 cm | 12.5 cm | 15.9 cm |
+| 0.3 kg / 0.3 | 2.5 cm | 6.2 cm | 8.9 cm |
+| 0.4 kg / 0.35 | 0.9 cm | | 4.9 cm |
+| 0.5 kg / 0.4 | 0.4 cm | | 2.7 cm |
+| 1.0 kg / 0.5 | 0.0 | 0.1 cm | |
+- More worms push further (about 4–5× for 5 worms vs 1 at heavier logs), but **no sharp threshold**: one wheeled crawler always nudges a little, and all pushing is slow (the crawlers are weak pushers). Wall times 4–7 min per gate (cap respected). Director #7 called to plan the 4 approved goals given this.
