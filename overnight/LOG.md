@@ -1680,3 +1680,6 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Predictions: laws ≥8/16, fixed2 ≤3/16.**
 - **Round 219 result (N=6, seeds 8–11): laws 8/16 (2/4 seeds), fixed2 6/16 (1/4 seeds).** Predictions: laws ≥8 HIT; fixed2 ≤3 MISS. Hit rate 35/62.
   - N=6 over 12 seeds: laws 28/48 vs fixed2 9/48. Large seed variance; running seeds 12–15.
+- **Seeds 12–15: laws 3/16, fixed2 0/16.**
+  - **N=6 over 16 seeds: laws 31/64 (48%) vs fixed2 9/64 (14%).** About 3.4×, with large seed variance (per-4-seed laws scores 10, 10, 8, 3).
+  - Prediction for seeds 12–15 not logged separately (Round 219's prediction covered seeds 8–11 only).
