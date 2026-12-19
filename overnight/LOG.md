@@ -1428,3 +1428,25 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Laws ahead, but modestly; random search did better than the 1-in-1000 estimate implied.
   - Wall 8 min (near the cap).
 - Tray video (viz/tray_two.mp4, tray_three.mp4): filming with shorter steps first made one grip slip (3 worms ended at 12.6° tilt); filmed with identical step timing it is level (8.4/7.6/8.1 cm, 1.9°). The lift is timing-sensitive; disclosed on the page.
+
+## Rounds 201–202: tray, laptop 2 diagnosis and fix
+- **Laptop 2, seeds 100–107 (OBJ = tilt):** laws 6/32, fixed 5/32, two 0/32.
+- **Its diagnosis:**
+  - the tilt law is additive in each worm's features, but real tilt depends on DIFFERENCES between rim heights. From babble it learns "rearing adds tilt" (it predicts 14–21° for the right plan, where the real value is 1–3°), so the planner avoids full rearing;
+  - coverage: 0/200 babble tries had all three worms rearing with a foot-2 grip. The laws must extrapolate; rim laws can, tilt can't;
+  - same laws with objective = min rims − 0.3·spread(rims): 24/32.
+  - Also: the two-arm feature row bug (fixed), and fixed is a weak baseline, hence a new fixed2 arm (150 random tries + 50 test drives of the top 10 by mean).
+- **Round 202, seeds 0–7, OBJ = spread** (shared reward; the planner judges levelness from predicted rim spread instead of a tilt law, disclosed):
+
+| Arm | Level lifts | Seeds ≥3/4 | Lowest rim |
+|---|---|---|---|
+| laws | **25/32** | 5/8 | 6.3 cm |
+| fixed2 (stronger search) | 4/32 | 1/8 | 0.3 cm |
+| fixed (Round 200) | 9/32 | | |
+| two worms | 0/32 | | |
+
+- **This is the scaling result:**
+  - with 2 worms, random posture search matched the laws (about 1/100 random pairs works);
+  - with 3 worms, the working joint plan is never seen in 200 random tries, and search fails;
+  - per-worm additive laws extrapolate to the unseen combination and succeed.
+- No prediction was logged before this run (slip). Wall 4.8 min.
