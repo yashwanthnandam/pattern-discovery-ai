@@ -6,7 +6,7 @@ import mj_bridge as B, mj_log as M
 def make(worms, spm=None, spf=None, x=-1.38, y=0.0, yaw=90.0, sticky=False):
     spm = float(os.environ.get("SPM", 0.2)) if spm is None else spm; spf = float(os.environ.get("SPF", 0.3)) if spf is None else spf
     x_ = B.world_xml(worms, gap=5.0, sticky=sticky)
-    sp = (f'<body name="spoon" pos="{x} {y} {B.H + 0.004}" euler="0 0 {yaw}"><freejoint/>'
+    sp = (f'<body name="spoon" pos="{x} {y} {B.H + 0.012}" euler="0 0 {yaw}"><freejoint/>'
           f'<geom name="handle" type="box" size="0.15 0.008 {float(os.environ.get('SPT', 0.004))}" mass="{spm*0.4}" friction="{spf} 0.005 0.0001" contype="3" conaffinity="3" rgba="0.8 0.82 0.86 1"/>'
           f'<geom name="bowl" type="box" pos="0.19 0 0" size="0.04 0.03 {float(os.environ.get('SPT', 0.004))}" mass="{spm*0.6}" friction="{spf} 0.005 0.0001" contype="3" conaffinity="3" rgba="0.8 0.82 0.86 1"/></body>')
     x_ = x_.replace("</worldbody>", sp + "</worldbody>")

@@ -1402,3 +1402,28 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - with a 4 mm spoon and lips the lift gate is 5/8, but crawl-and-lift scripted reference is 0/8.
 - Predictions: Director "scripted 5/8": MISS (0). Hit rate 8/20.
 - **Lesson:** approaching and mounting an object is a body / contact-design problem (a step-over skill, softer or rounded ends), not a learning one. Recorded for next session.
+
+## Round 197: laptop 2 job 12, learned setpoint on seeds 100–107
+- SETPT=1: 17/32. Control SETPT=0 at the same commit: 23/32. **The learned setpoints are noise** (−8 to +8 cm, 6/16 in the outer bins).
+  - The score law is fitted on babble whose random lift parts mostly don't lift, so the offset effect is buried. Winner's curse over bins; the yaw saturates toward far targets.
+  - Fix for later: learn the setpoint AFTER the lift part, from aimed tries, with a smooth fit.
+- **Laptop 2 caught a physics change:** making spoon thickness adjustable (SPT) also moved the spoon's start height from H+0.012 to H+0.004, which shifted reach4-exh from 25 to 23/32 on its seeds. **Reverted the start height** (SPT default thickness was unchanged). Rounds 191 and 197 ran with the moved start height.
+
+## Rounds 198–200: three-worm tray (`tray_gate.py`, `tray_learn.py`)
+- **Gate (scripted, tray radius 18 cm, feet 15 cm from the centre, 80 g): HIT on cooperation.**
+  - 1 worm can't lift its edge at all.
+  - 2 worms lift their edges 7 cm but tip the tray 16° (third edge at 0.8 cm).
+  - 3 worms lift all edges 8.2–8.3 cm, tilt 0.3°.
+  - Other geometries: radius 12 cm, feet 10 cm also clean (2 tip 25–27°; 3 level within 1°); a 22 cm tray gives no lift at all.
+- A held-out sideways shift is the wrong test for a disc: the foot lands on it anyway. What matters is radial position, which needs crawling (parked). Scripted fails on big shifts.
+- **Scaling test** (shifts ±1 cm, 200 tries each, shared reward, exhaustive 3-way joint choice over 10⁶ part triples):
+
+| Arm | Level lifts | Seeds ≥3/4 |
+|---|---|---|
+| laws | 12/32 | 4/8 |
+| random posture search | 9/32 | 2/8 |
+| two worms (laws) | 0/32 | 0/8 |
+
+  - Predictions: mine "laws ≥6/8 seeds": MISS; mine "search ≤2/8": HIT. Hit rate 9/22.
+  - Laws ahead, but modestly; random search did better than the 1-in-1000 estimate implied.
+  - Wall 8 min (near the cap).
