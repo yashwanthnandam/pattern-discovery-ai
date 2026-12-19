@@ -1660,3 +1660,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Reading:** with 625 plans instead of 100⁴, search jumps from 1/32 (full library) to 12/16. That SUPPORTS the rarity lesson: search's failure on the full tray is mainly rarity.
   - Laws still lead by 4/16. It is NOT aiming (NOAIM gives the same 16/16), so it is better lift-part choice. One 4-seed screen.
   - The aiming confound is shown to be negligible at N=4 with ±1 cm shifts.
+
+## Round 217: four worms carry the tray (`tray_carry_gate.py`; right-way scripted lift, then 72 rounds)
+- All four crawl random waves: carried level 0/96 (tray moves up to 36 cm, but only 2/96 stay level).
+- Only worm 0 crawls: 0/96 (10 still level). Only the axis worms 0 and 2 crawl: 0/96 (11 still level).
+- **Hold only (no crawling): still level 0/96.** The four-worm lift does NOT persist: within 72 rounds the tray always loses levelness.
+- **GATE FAILS. Step 3 is stopped.** Prediction (gate passes 60%): MISS. Hit rate 32/58.
+- **Caveat for all tray results (disclose in FINAL):** "level lift" is measured a few rounds after lifting. The lift is momentary, not a sustained hold. A sustained hold / carry would need stronger grip or bracing.
