@@ -1569,3 +1569,5 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 ## Round 209: N=6 curriculum (can subgroups smaller than N−1 suffice?)
 - CURR=2,3,4 (all groups of 2–4 of the 6, never 5 or 6) vs CURR=2,3,4,5 (up to N−1), comp arm, TD=1, seeds 0–3 screen.
 - **Predictions: up-to-4: ≤5/16; up-to-5: ≥8/16** (my guess, from N=4 where N−1 was needed).
+- **N=6, CURR=2,3,4 (never 5 or 6), seeds 0–3: comp 8/16 (2/4 seeds)**, vs all-six practice 10/16 and fixed2 0/16 (same seeds). Prediction ≤5: MISS. Hit rate 27/48.
+  - Subgroups of N−2 suffice at N=6. Next: CURR=2,3 at N=6 to find where it breaks. Prediction: ≤4/16.
