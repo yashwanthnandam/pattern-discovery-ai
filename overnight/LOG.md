@@ -1259,3 +1259,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
 - **Replication on laptop 2, fresh seeds 100–107 (laws without test drives):** laws 3/32, random 4/32, A alone 0/32. This confirms plain laws ≈ random; the pair fails mostly on the handle end. The test-drive version is being replicated there next.
 - Predictions: Director "learned lift 7/8": MISS. Mine "Q learner 2/8 seeds": MISS, it was 0. Mine "laws ≥6/8 seeds": MISS. Hit rate 7/13. Wall times 2–7 min.
+
+## Rounds 172–173: replication and the fair baseline (laptop 2's critique)
+- **Laptop 2, seeds 100–107, laws + 50 test drives:** 22/32 level lifts (5/8 seeds), against random action sequences 4/32 and plain laws 3/32. The gain replicates.
+- **Laptop 2's critique:** random search optimises 6-step action sequences, while the laws pick target postures. The format may be doing the work.
+- **New baseline, random search over the same target-posture format, 200 tries, seeds 0–7: 23/32 (6/8 seeds).** That beats laws + TD (15/32). **The critique holds: on this task, the discovered laws add nothing beyond the posture format.** The level lift is easy to stumble on once you search over postures. Sent to laptop 2 to check on seeds 100–107.
+- What this means: one fixed plan works on every layout here, so a learner has nothing to generalise. For learning to matter, layouts must vary enough that one plan fails. Examples: the spoon at different angles or positions, so each worm must reach and grip differently; a longer sequence such as gripping, lifting and then moving it. Next step for the lift.
