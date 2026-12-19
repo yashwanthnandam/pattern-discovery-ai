@@ -1266,3 +1266,24 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **New baseline, random search over the same target-posture format, 200 tries, seeds 0–7: 23/32 (6/8 seeds).** That beats laws + TD (15/32). **The critique holds: on this task, the discovered laws add nothing beyond the posture format.** The level lift is easy to stumble on once you search over postures. Sent to laptop 2 to check on seeds 100–107.
 - What this means: one fixed plan works on every layout here, so a learner has nothing to generalise. For learning to matter, layouts must vary enough that one plan fails. Examples: the spoon at different angles or positions, so each worm must reach and grip differently; a longer sequence such as gripping, lifting and then moving it. Next step for the lift.
 - **Laptop 2, seeds 100–107, posture random search: 26/32 (7/8 seeds) vs laws + TD 22/32.** Confirmed on both seed sets: the gain comes from the posture format, not the laws. Its hypothesis: real evaluations beat a poor ridge model. Test: TD=100/150, sent as job 5.
+
+## Director #8 (about 10:00): a lift where one fixed plan can't work
+- **Audit:** budget fair. Caveats: laws judged on an execution path they never saw; randpost keeps the best single noisy try; arms not on identical layouts (fixed in the new scripts with a separate evaluation rng).
+- **Plan:** varied-side lift gate → closed-loop laws on a held-out combination → 2b drag → video → carry.
+
+## Round 174: laptop 2 job 5, test-drive sweep (seeds 100–107)
+- TD50 22/32, TD100 20/32, TD150 19/32, all below posture random search (26/32).
+- Laptop 2's reading: more test drives only repeat the same ≤10 law-chosen plans, while the babble shrinks.
+
+## Round 175: varied-side gate (`side_lift.py`; spoon ±7 cm sideways, ±20° turn; worms reach with yaw joints before gripping)
+- Scripted side-aware plan, two worms: 7/8 (prediction 7/8: HIT).
+- A alone: 0/8.
+- Best fixed plan (random posture search, 400 tries): 2, 6, 8, 5 of 16 (mean 33%). Bar was ≤6/16 per seed: 2/4 seeds over. Partial.
+- Widening to ±10 cm breaks even the scripted plan (3/8), because the worms can't reach that far; kept ±7 cm.
+- Wall about 2 min each.
+
+## Round 176 (running): held-out combination (A's end right, B's end left), never seen in training (`side_learn.py`)
+- Arms: laws (per-worm additive law of the shared score × own sense), fixed, per-cell search, A alone, scripted reference.
+- Director prediction: laws ≥3/4 in 4/8 seeds (miss of the bar).
+- My prediction: laws beat cell and fixed, but under 50% of lifts.
+- Laptop 2 replicates on seeds 100–107.
