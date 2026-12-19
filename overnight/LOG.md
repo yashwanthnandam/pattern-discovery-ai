@@ -1392,3 +1392,13 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **17/32 (2/8 seeds ≥3/4)** on seeds 0–7. Predictions: mine 17 (HIT), Director 15 (MISS). Hit rate 8/19.
 - Learned setpoints scatter widely (−8 to +8 cm), yet results stay close to the hand-set 0 target (19/32). The grip tolerates offset (foot 10 cm, body 16 cm wide).
 - Now the whole policy (reach model, foot target, lift parts) is learned from shared reward, apart from the yaw → grip → rear order and the posture format.
+
+## Rounds 192–196: crawl to the spoon first (`side_crawl.py`): PARKED (time box exceeded, about 40 min)
+- Speed check: 100 rounds × 2 worms takes 3.6 s; 15 cm gaps would exceed the 10-min cap, so gaps were shrunk to 5–12 cm and E to 100 (Director fallback).
+- Bug: the crawl skill was run without its searched steering, so worm A veered 31 cm sideways. Fixed (mirrored for B).
+- **Physical blocker:**
+  - with the 8 mm spoon in front, worms crawl straight without it (12–13 cm per 60 rounds) but jam against it and shove it; box bodies can't climb even a small step;
+  - a thin realistic spoon (2.4 mm) plus sloped lips lets both reach their grip points, but the grip then catches unreliably (lift gate 3–4/8 instead of 7/8; ADH 25 → 0/8);
+  - with a 4 mm spoon and lips the lift gate is 5/8, but crawl-and-lift scripted reference is 0/8.
+- Predictions: Director "scripted 5/8": MISS (0). Hit rate 8/20.
+- **Lesson:** approaching and mounting an object is a body / contact-design problem (a step-over skill, softer or rounded ends), not a learning one. Recorded for next session.
