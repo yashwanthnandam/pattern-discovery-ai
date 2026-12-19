@@ -99,6 +99,7 @@ def run(a):
             for k in allw:
                 if k not in act: tg[k] = Z; continue
                 o = offset(w, k); j1, j3 = min(((a_, b_) for a_ in range(-2, 3) for b_ in range(-2, 3)), key=lambda ab: abs(o + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
+                if os.environ.get('NOAIM') == '1': j1, j3 = 0, 0   # control: no closed-loop aiming
                 q = lp[k]; tg[k] = (q[0], j1, q[1], j3, q[2], q[3])
             return execute(w, tg, act)[2:]
         if os.environ.get('TD') == '1' and cond in ("comp", "laws"):   # laptop-2 fix: 20 real test drives of the planner's top 5 distinct plans (training layouts, inside budget)

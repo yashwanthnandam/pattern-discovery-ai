@@ -1648,3 +1648,15 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Predictions (Director): laws 12/16, fixed2 11/16, i.e. search catches up when plans aren't rare.**
 - Gate: random joint plans level 1/160 (0.6%), just under the 1–5% target. The random plans also draw the yaw aim (j1, j3) at random.
 - **Audit note (mine):** in ALL tray comparisons fixed2 uses a fixed random aim, while the laws arms aim per layout with the learned reach law. Closed-loop aiming is a built-in advantage for laws. Laptop 2 measured it at N=3: no-aim 9/32 vs 13/32. The shifts are only ±1 cm, so the effect is modest but real; disclose it in FINAL.
+- **Round 216 results (PSUB=5, N=4, seeds 0–3):**
+
+| Arm | Level lifts |
+|---|---|
+| laws | **16/16** |
+| laws without aiming (NOAIM=1) | 16/16 |
+| fixed2 | 12/16 |
+
+  - Predictions: laws 12 MISS (by 4); fixed2 11 HIT. The pass bar "fixed2 within 2" narrowly fails (gap 4). Hit rate 32/57.
+  - **Reading:** with 625 plans instead of 100⁴, search jumps from 1/32 (full library) to 12/16. That SUPPORTS the rarity lesson: search's failure on the full tray is mainly rarity.
+  - Laws still lead by 4/16. It is NOT aiming (NOAIM gives the same 16/16), so it is better lift-part choice. One 4-seed screen.
+  - The aiming confound is shown to be negligible at N=4 with ±1 cm shifts.
