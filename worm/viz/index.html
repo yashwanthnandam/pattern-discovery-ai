@@ -125,8 +125,8 @@ function drawm(){PM.forEach(([k],i)=>{const F=DM[k],f=F[Math.min(t,F.length-1)];
  const m=mid(f),m0=mid(F[0]);document.getElementById('dm-'+i).textContent=Math.hypot(m[0]-m0[0],m[1]-m0[1]).toFixed(1)})}
 const _draw2=draw;draw=function(){_draw2();drawm()};
 
-let last=performance.now();
-function loop(now){const dt=now-last;last=now;if(playing){acc+=dt*(+speed.value)/60;while(acc>=1){acc--;if(t<200)t++;else{playing=false;play.textContent='Play'}}}draw();requestAnimationFrame(loop)}
+let last=performance.now(),hold=0;
+function loop(now){const dt=now-last;last=now;if(playing){acc+=dt*(+speed.value)/60;while(acc>=1){acc--;if(t<200)t++;else if(++hold>45){hold=0;t=0}}}draw();requestAnimationFrame(loop)}
 play.addEventListener('click',()=>{if(t>=200)t=0;playing=!playing;play.textContent=playing?'Pause':'Play'});
 document.getElementById('restart').addEventListener('click',()=>{t=0;playing=true;play.textContent='Pause'});
 scrub.addEventListener('input',()=>{t=+scrub.value;playing=false;play.textContent='Play'});
@@ -139,7 +139,7 @@ const BD={"gap":0.3,"H":0.12,"slot":0.1,"bridge":{"result":"crossed","frames":[[
 const PB=[["bridge","Over two worms","They hold their bodies stiff. 19% of tries get across"],["three","Over three worms","A wider bridge. 48% of tries get across"],["alone","No bridge","Same crawler as on the left. Nobody gets across"]];
 const lb=document.getElementById('lanesb');
 lb.innerHTML=PB.map(([k,t,s],i)=>`<figure${i==1?' class="win"':''}><canvas id="bt-${i}" style="aspect-ratio:2/1"></canvas><canvas id="bs-${i}" style="aspect-ratio:4/1"></canvas><figcaption><b>${t}</b><span class="small">${s}</span><div class="dist" id="br-${i}"></div></figcaption></figure>`).join('');
-const X0=-0.95,X1=1.0,G=BD.gap,H=BD.H,SL=BD.slot;let bt=0,bplaying=true,bacc=0,blast=performance.now();
+const X0=-0.95,X1=1.0,G=BD.gap,H=BD.H,SL=BD.slot;let bt=0,bplaying=true,bacc=0,bhold=0,blast=performance.now();
 const N=Math.max(BD.bridge.frames.length,BD.alone.frames.length);
 function sz(c,h){const w=c.clientWidth,dpr=devicePixelRatio||1,Hh=w*h;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(Hh*dpr)}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,Hh);return[g,w,Hh]}
 function worm(g,f,X,Y,lw,col){g.lineCap='round';g.lineWidth=lw;g.strokeStyle=col;g.beginPath();f.forEach((p,j)=>j?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p)));g.stroke()}
@@ -152,7 +152,7 @@ function drawb(){PB.forEach(([k],i)=>{const F=BD[k].frames,fr=F[Math.min(bt,F.le
  g.fillStyle='#4a3a2b';g.fillRect(0,ZS(H),XS([-SL]),base);g.fillRect(XS([G+SL]),ZS(H),w,base);g.fillStyle='#3a2c20';g.fillRect(XS([-SL]),ZS(H-0.018),SL*t,base);g.fillRect(XS([G]),ZS(H-0.018),SL*t,base);
  fr.forEach((f,q)=>worm(g,f,XS,p=>ZS(p[2]),Math.max(3,0.016*t*1.6),q<fr.length-1?'#ffc451':'#ff7f9e'));
  const r=BD[k].result;document.getElementById('br-'+i).textContent=last?(r==='crossed'?'Got across':(r==='fell'?'Fell into the gap':'Stopped at the edge')):'crawling…'})}
-function bloop(now){const dt=now-blast;blast=now;if(bplaying){bacc+=dt/30;while(bacc>=1){bacc--;if(bt<N-1)bt++;else{bplaying=false;bplay.textContent='Play'}}}drawb();requestAnimationFrame(bloop)}
+function bloop(now){const dt=now-blast;blast=now;if(bplaying){bacc+=dt/30;while(bacc>=1){bacc--;if(bt<N-1)bt++;else if(++bhold>60){bhold=0;bt=0}}}drawb();requestAnimationFrame(bloop)}
 const bplay=document.getElementById('bplay');
 bplay.addEventListener('click',()=>{if(bt>=N-1)bt=0;bplaying=!bplaying;bplay.textContent=bplaying?'Pause':'Play'});
 document.getElementById('brestart').addEventListener('click',()=>{bt=0;bplaying=true;bplay.textContent='Pause'});
