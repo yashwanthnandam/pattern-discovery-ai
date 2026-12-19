@@ -1287,3 +1287,22 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Director prediction: laws ≥3/4 in 4/8 seeds (miss of the bar).
 - My prediction: laws beat cell and fixed, but under 50% of lifts.
 - Laptop 2 replicates on seeds 100–107.
+- **Round 176 result: held-out combination (A right, B left).**
+
+| Arm | Seeds 0–7 (this Mac) | Seeds 100–107 (laptop 2) |
+|---|---|---|
+| laws | 1/32 | 0/32 |
+| fixed | 9/32 | 14/32 |
+| cell | 9/32 | 14/32 |
+| A_alone | 0/32 | 0/32 |
+| scripted | 19/32 | 17/32 |
+
+  - **The learner fails to transfer.** Both predictions missed (Director 4/8 seeds, mine "beats baselines"). Hit rate 7/15.
+  - **Laptop 2's flaw list (accepted):**
+    1. cell = fixed, because the held-out cell never appears and the arm falls back to the best plan overall;
+    2. 373 weights from 200 tries, with the held-out blocks the sparsest;
+    3. an additive per-worm score can't represent the min;
+    4. scripted gets extra probes and exact offsets, so it is a feasibility check, not a bound;
+    5. A_alone picks no-grip.
+  - **Also:** the held-out cell isn't harder for a fixed plan (7/16 there vs about 5/16 on random layouts).
+  - **V2** fixes flaws 1–2 and is running on both Macs.
