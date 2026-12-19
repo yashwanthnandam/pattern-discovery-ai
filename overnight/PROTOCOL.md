@@ -1,4 +1,4 @@
-# Autonomous research loop (17 Dec 2026, 21:30 → 19 Dec 08:00 IST; the user extended it at 05:20 and again at 17:30 on 18 Dec)
+# Autonomous research loop (17 Dec 2026, 21:30 → 19 Dec 18:00 IST; the user extended it at 05:20 and 17:30 on 18 Dec, and at ~07:05 on 19 Dec)
 
 The user asked for an agent that steers the research the way they did ("continue", "explain it",
 "is that fair?", "make it quicker") while they sleep.
@@ -27,7 +27,9 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
   Crafter, Atari 100k) over worlds we design ourselves, which bias results toward our own learner.
 - Every 3 rounds, a "step back" review: list the evidence for and against the mission, and drop directions that have stopped paying off.
 
-## THE MORNING GOAL (set by the user ~22:30 on 18 Dec, revised ~22:40: "pushing a box is too easy, it should be something only 2 or more worms can do")
+## TODAY'S GOAL (19 Dec, until 18:00): the real-world challenges in CHALLENGES.md, starting with the heavy log; fix steering; the other laptop (M1 Max, repo ~/Documents/projects/pattern-discovery-ai) may take jobs once charged, sent with commit, commands, workers, expected time and output files
+
+## THE MORNING GOAL (done) (set by the user ~22:30 on 18 Dec, revised ~22:40: "pushing a box is too easy, it should be something only 2 or more worms can do")
 Tasks that ONE worm physically cannot do, so success requires cooperation. Order: do task A; B is a stretch goal.
 
 **Task A: the heavy box (main goal).** Two separate flat 3D worms (not joined) and a box too heavy for one worm to move.
@@ -85,4 +87,4 @@ Finish and log the current 40%-failure cross test first.
 - No spending money (no Hetzner, no cloud), no new repos or accounts, no posting anywhere except this repo.
 - Never touch credentials. Never commit or push from the other laptop.
 - At 08:00 IST write MORNING.md (a checkpoint summary meant to be listened to) and keep going.
-- Stop at 08:00 IST on 19 Dec. Then write FINAL.md: a plain-language summary of everything, meant to be listened to.
+- Stop at 18:00 IST on 19 Dec. Then write FINAL.md: a plain-language summary of everything, meant to be listened to.
