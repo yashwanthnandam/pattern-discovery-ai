@@ -35,12 +35,40 @@ def feat(s, pos, active):
         if k in active: blk[s[k]] = pf(pos[k])
         f.append(blk.ravel())
     return np.concatenate(f)
+def exec_off(L, tg):
+    w = SL.env(L); o0 = [SL.offset(w, k) for k in (0, 1)]
+    for k in (0, 1): w.angles[k][1], w.angles[k][3] = tg[k][1], tg[k][3]
+    w._run(); w._run(); o1 = [SL.offset(w, k) for k in (0, 1)]
+    for k in (0, 1): w.stick[k][:] = tg[k][4:]
+    w._run()
+    for step in range(2):
+        for k in (0, 1):
+            for j in (0, 2): w.angles[k][j] = int(np.clip(tg[k][j], -step - 1, step + 1))
+        w._run(); w._run()
+    return o0, o1, LL.score(w)
 def run(a):
     seed, cond = a
     if cond == "scripted": pass
     rng = np.random.default_rng(seed); active = [0] if cond == "A_alone" else [0, 1]
     rp = lambda: POST[int(rng.integers(len(POST)))]
     if cond == "scripted": pol = None
+    elif cond == "reach":                         # per-worm REACH LAW + best lift part from aligned practice; continuous own-offset sensing
+        D, best = {0: [], 1: []}, (None, -1e9)
+        for e in range(E):
+            L, s = draw(rng, False); tg = {0: rp(), 1: rp()}; o0, o1, sc = exec_off(L, tg)
+            for k in (0, 1): D[k].append((o0[k], tg[k][1], tg[k][3], o1[k]))
+            if max(abs(o1[0]), abs(o1[1])) < 0.025 and sc[0] > best[1]: best = (tg, sc[0])
+        law = {}
+        for k in (0, 1):
+            X = np.array([np.concatenate([np.eye(5)[j1 + 2], np.eye(5)[j3 + 2]]) for _, j1, j3, _ in D[k]]); y = np.array([o1 - o0 for o0, _, _, o1 in D[k]])
+            law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
+        lift = best[0] if best[0] is not None else {0: (0, 0, -2, 0, 0, 1), 1: (0, 0, -2, 0, 0, 1)}
+        def pol(s, o0):
+            tg = {}
+            for k in (0, 1):
+                j1, j3 = min(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda ab: abs(o0[k] + law[k][ab[0] + 2] + law[k][5 + ab[1] + 2]))
+                p = lift[k]; tg[k] = (p[0], j1, p[2], j3, p[4], p[5])
+            return tg
     elif cond in ("laws", "A_alone"):
         X, Y = [], []
         for e in range(E):
@@ -71,7 +99,9 @@ def run(a):
         return cond, sum(x[0] for x in r), round(float(np.mean([x[1] for x in r])), 1), round(float(np.mean([x[2] for x in r])), 1)
     ev = np.random.default_rng(10_000 + seed); res = []
     for _ in range(4):
-        L, s = draw(ev, True); res.append(SL.execute(L, pol(s), active))
+        L, s = draw(ev, True)
+        if cond == "reach": w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; res.append(SL.execute(L, pol(s, o0), active))
+        else: res.append(SL.execute(L, pol(s), active))
     return cond, sum(LL.ok(r) for r in res), round(float(np.mean([r[1] for r in res])), 1), round(float(np.mean([r[2] for r in res])), 1)
 if __name__ == "__main__":
     conds = os.environ.get("CONDS", "laws,fixed,cell,A_alone,scripted").split(","); S0 = int(os.environ.get("SEED0", 0)); NS = int(os.environ.get("NS", 8))
