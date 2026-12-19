@@ -86,7 +86,13 @@ def run(a):
         PA, PB, PC = F @ WJ[:nf], F[:, 1:] @ WJ[nf:2 * nf - 1], F[:, 1:] @ WJ[2 * nf - 1:]
         if cond == "two": PC = lf((0, 0, 0, 0))[None, 1:] @ WJ[2 * nf - 1:]   # laptop-2 fix: worm 2 idles at Z, whose features include the angle-0 one-hots
         P = PA[:, None, None, :] + PB[None, :, None, :] + PC[None, None, :, :]
+        if os.environ.get("CTRLID") == "pool":    # identity control: ONE shared lift law for all worms (features summed), same part for every worm
+            XP = np.array([np.concatenate([[1], sum(qf(r[0][k])[1:] for k in range(3))]) for r in R]); WP = np.linalg.solve(XP.T @ XP + np.eye(XP.shape[1]), XP.T @ YJ)
+            PP = np.array([np.concatenate([[1], 3 * lf(q)[1:]]) @ WP for q in parts]); VP = PP[:, :3].min(-1) - 0.3 * (PP[:, :3].max(-1) - PP[:, :3].min(-1))
+            P = np.zeros((len(parts),) * 3 + (4,)) - 1e3; iq = int(np.argmax(VP)); P[iq, iq, iq] = 0
         VV = (P[..., :3].min(-1) - 0.3 * (P[..., :3].max(-1) - P[..., :3].min(-1))) if os.environ.get('OBJ') == 'spread' else (P[..., :3].min(-1) - 0.3 * np.abs(P[..., 3])); ia, ib, ic = np.unravel_index(np.argmax(VV), VV.shape); lift_p = {0: parts[ia], 1: parts[ib], 2: parts[ic]}
+        if os.environ.get("CTRLID") == "swap":    # identity control: worms 0 and 1 exchange their learned lift parts and reach laws
+            lift_p[0], lift_p[1] = lift_p[1], lift_p[0]; law[0], law[1] = law[1], law[0]
         res = []
         for _ in range(4):
             L, w, s = draw(ev, True); tg = {}
@@ -101,4 +107,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"OBJ{os.environ.get('OBJ', 'tilt')} TRAY {'no-holdout SH=' + str(SH) if NOHELD else 'held-out (R, L, C)'} {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"CTRLID{os.environ.get('CTRLID', '-')} INV{os.environ.get('INV', 0)} OBJ{os.environ.get('OBJ', 'tilt')} TRAY {'no-holdout SH=' + str(SH) if NOHELD else 'held-out (R, L, C)'} {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)

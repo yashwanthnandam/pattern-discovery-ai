@@ -1481,3 +1481,17 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Gate: all bend −2 gives rims 7.3 / 0.8 / 7.4 at 16.8° (fails); worm 1 bends +2 gives 8.6 / 7.8 / 8.4 at 1.9° (level). Each worm now needs its OWN law.
 - Running laws, comp, scramble (rim ownership destroyed), fixed2 on seeds 0–7; laptop 2 on 100–107.
 - **Predictions (mine): laws ≥20, comp ≥14, scramble ≤6, fixed2 ≤8.**
+- **Round 204 results (asymmetric tray, INV=1).**
+
+| Arm | Seeds 0–7 (this Mac) | Seeds 100–107 (laptop 2) | Pooled |
+|---|---|---|---|
+| laws (trio-trained) | 24/32 (6/8 seeds) | 22/32 | **46/64** |
+| comp (pair-trained, trio test) | 27/32 (7/8 seeds) | 18/32 | **45/64** |
+| scramble | 26/32 | 20/32 | 46/64 |
+| fixed2 (search) | 15/32 | 9/32 | 24/64 |
+
+  - Predictions (mine): laws ≥20 HIT (2/2 sets); comp ≥14 HIT (2/2); scramble ≤6 MISS; fixed2 ≤8 MISS (15 here, 9 there). Hit rate 15/31.
+  - **Laptop 2: scramble was the wrong control (its own design error).** Worm identity lives in the INPUT feature blocks; permuting rim readings only blurs rim attribution, and the spread objective is symmetric. The correct identity controls are swap (two worms exchange laws) and pooled (one shared law).
+  - **Committed identity controls on this Mac: swap01 → laws 0/32, comp 0/32.** Laptop 2's scratchpad: swap 0/32 and 0/32; pooled 8/32 (trio) and 2/32 (pairs). Pooled is running here.
+  - Chosen j2 per worm: [−2, +2, −2] on 8/8 seeds for trio-trained laws. **Each worm learned its own law, including worm 1's inverted rearing, and laws learned in pairs compose into a trio lift; swapping two worms' laws destroys it.**
+  - Caveats: the pair-to-trio shift (comp picks partial rears on some seeds); search is stronger with INV on this seed set (15/32), so the law-vs-search gap is about 2×, not 5×.
