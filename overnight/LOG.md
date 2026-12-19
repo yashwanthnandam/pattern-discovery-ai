@@ -1673,3 +1673,8 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
 ## Round 218: same-commit N=4 table (seeds 0–7, TD=1, current HEAD)
 - **Predictions: laws ≥24/32, fixed2 ≤8/32.**
+- **Round 218 result: laws 28/32 (6/8 seeds), fixed2 1/32 (0/8)** at the current HEAD, seeds 0–7, 7 min. Predictions HIT ×2. Hit rate 34/60.
+  - This is the clean same-commit N=4 number for FINAL; it matches the pre-change 28/1.
+
+## Round 219: N=6, more seeds (8–11), laws vs fixed2
+- **Predictions: laws ≥8/16, fixed2 ≤3/16.**
