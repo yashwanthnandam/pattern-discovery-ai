@@ -29,7 +29,8 @@ fair baselines (including simple strong heuristics like "visit everything"), fre
 
 ## USER-APPROVED GOALS FOR TODAY (19 Dec ~07:15, finish by 18:00), in this order
 1. **Push a heavy log** to a target, around a corner: too heavy for one worm.
-2. **Lift an object together:** 2–3 worms grip a pen-sized rod and lift it off the floor.
+2. **Lift a spoon together** (user, ~08:10: they meant a spoon, which I first misread as a pen): 2–3 worms grip a spoon-shaped object (long handle plus bowl, uneven weight) and lift it off the floor, keeping it level.
+2b. **Drag a spoon to a spot** (user-added): a stepping stone before lifting. The spoon is heavy or slippery enough that one worm can't manage it.
 3. **Carry an object together:** a rod carried on several worms' backs to a marked spot without dropping it.
 4. **Sweep the floor:** a line of worms sweeps scattered pebbles into a box; one worm alone is too slow.
 Each one must have: a gate proving one worm fails; varied layouts; learned behaviour, not designed; fair baselines; real 3D video; ≤10-min runs.
