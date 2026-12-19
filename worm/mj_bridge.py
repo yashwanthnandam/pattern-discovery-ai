@@ -68,6 +68,7 @@ class World:
             self._wheels(); mujoco.mj_step(self.m, self.d)
 
     def _wheels(self):
+        if os.environ.get("CAP") == "1": return self._wheels_cap()
         self.d.xfrc_applied[:] = 0; touching = set()
         for i in range(self.d.ncon):
             c_ = self.d.contact[i]
@@ -79,6 +80,30 @@ class World:
             v = np.zeros(6); mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
             vh = v[3:].copy(); vh[2] = 0; th = t.copy(); th[2] = 0; th /= np.linalg.norm(th) + 1e-9
             vt = (vh @ th) * th; self.d.xfrc_applied[b, :3] = -self.drag * (vt + self.ratio * (vh - vt))
+
+    def _wheels_cap(self):
+        """Director #9 fix (CAP=1): grip only from contacts with the GROUND (world-body geoms: platforms, floor); a sticky foot passes
+        its ground contact to its segment. The same anisotropic viscous force, clipped to a friction ellipse:
+        along-body <= MUT*N, sideways <= MUL*N, N = that segment's summed ground normal force (mj_contactForce)."""
+        self.d.xfrc_applied[:] = 0; N = {}; f6 = np.zeros(6); segset = getattr(self, "_segset", None)
+        if segset is None: segset = self._segset = set(self.allseg)
+        for i in range(self.d.ncon):
+            c_ = self.d.contact[i]; b1, b2 = int(self.m.geom_bodyid[c_.geom1]), int(self.m.geom_bodyid[c_.geom2])
+            if (b1 == 0) == (b2 == 0): continue
+            b_ = b2 if b1 == 0 else b1
+            if b_ not in segset: b_ = int(self.m.body_parentid[b_])
+            if b_ not in segset: continue
+            mujoco.mj_contactForce(self.m, self.d, i, f6); N[b_] = N.get(b_, 0.0) + abs(f6[0])
+        mut, mul = float(os.environ.get("MUT", 1.0)), float(os.environ.get("MUL", 1.0)); log = getattr(self, "caplog", None)
+        for b, n in N.items():
+            R = self.d.xmat[b].reshape(3, 3); t = R[:, 0]
+            v = np.zeros(6); mujoco.mj_objectVelocity(self.m, self.d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
+            vh = v[3:].copy(); vh[2] = 0; th = t.copy(); th[2] = 0; th /= np.linalg.norm(th) + 1e-9
+            vt = (vh @ th) * th; F = -self.drag * (vt + self.ratio * (vh - vt)); fa = F @ th; fl = np.linalg.norm(F - fa * th)
+            if log is not None and n > 1e-6: log.append((abs(fa) / n, fl / n))
+            sc = np.hypot(fa / (mut * n + 1e-12), fl / (mul * n + 1e-12))
+            if sc > 1: F = F / sc
+            self.d.xfrc_applied[b, :3] = F
 
     def act(self, k, j, sign):          # joint move for worm k
         self.angles[k][j] = np.clip(self.angles[k][j] + sign, -2, 2); self._run()

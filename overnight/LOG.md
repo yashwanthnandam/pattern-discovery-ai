@@ -1331,3 +1331,13 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - A round rod rolls off the wriggling backs and away (a physical, not a code, result); switched to a square beam.
 - Beam 50 g / 100 g: **1 worm carries it 8/8 (moved 31–78 cm); 2 worms 8/8.** The flat 16 cm-wide body is a stable platform. Not a cooperation task.
 - **Common cause of log / drag / carry, found:** propulsion is an applied "wheel" force proportional to slip velocity (drag × ratio), **not capped by friction × normal load**. So one worm can push any load, just slower, and load doesn't reduce its traction. Real crawlers are Coulomb-limited (push ≤ μ·N). Proposed fix: cap each segment's propulsive force at μ·(its contact normal force). Then a heavy log can't move until enough worms push (a real threshold). Director #9 asked to audit the fix.
+
+## Director #9 (08:40): fix the propulsion model. Audit: viscous force with no ceiling; grip from ANY contact (objects, other worms); a lifted segment borrows grip from its parent; grip anchored to the world.
+## Rounds 180–181: traction-capped physics (`mj_bridge._wheels_cap`, CAP=1; ground-only grip; friction ellipse MUT 0.3 / MUL 1.0)
+- Free crawl: ground-only grip halves crawl speed (0.32 → 0.16 m per 150 moves); the cap itself barely binds. Part of the old crawl came from lifted segments borrowing grip.
+- Log gate under CAP (4 controllers, 250 rounds; log friction × weight = 1.0 / 1.8 / 2.7 × one worm's max push):
+  - 1 worm moved it 3.0 / 0.8 / 0.5 cm;
+  - 3 worms moved it 6.3 / 2.9 / 1.2 cm.
+- **Still no threshold** (Director prediction "passes at 1.8×": MISS; hit rate 7/17). One worm creeps an over-heavy log by jiggling it (stick-slip), and 3 worms ≈ 2–3× one worm.
+- **Force tasks closed for today.**
+- **Back to the lift with a law-based learner:** each worm learns a REACH LAW (how each yaw move shifts its foot relative to its spoon end; additive, ridge) plus the best lift-part move from aligned practice tries. Per-worm laws should compose on the held-out combination.
