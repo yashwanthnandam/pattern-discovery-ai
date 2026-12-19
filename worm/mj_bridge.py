@@ -7,7 +7,7 @@ import os, numpy as np, mujoco
 L = 0.1; H = 0.12
 LOWF = 'friction="0.002 0.0001 0.00001"'
 
-def worm_xml(k, n, x0, y0, sticky, z0=None):
+def worm_xml(k, n, x0, y0, sticky, z0=None, yaw=0.0):
     body = ""; close = ""
     for i in range(n):
         joint = "" if i == 0 else f'<joint name="w{k}j{i-1}" type="hinge" axis="{"0 1 0" if i % 2 else "0 0 1"}" range="-60 60" damping="0.05"/>'
@@ -18,7 +18,7 @@ def worm_xml(k, n, x0, y0, sticky, z0=None):
             geom += f'<geom type="box" {LOWF} contype="1" conaffinity="1" pos="{L + 0.034} 0 -0.001" euler="0 12 0" size="0.036 0.07 0.002" mass="0.002"/>'
         if sticky and i in (0, n - 1):   # sticky foot: its own body (adhesion targets it alone), touches only platforms/floor
             geom += f'<body name="w{k}f{i}" pos="{L/2} 0 -0.004"><geom type="box" {LOWF} contype="2" conaffinity="2" size="0.03 0.05 0.006" mass="0.005"/></body>'
-        body += f'<body name="w{k}s{i}" pos="{x0 if i == 0 else L} {y0 if i == 0 else 0} {(H + 0.02 if z0 is None else z0) if i == 0 else 0}">'
+        body += f'<body name="w{k}s{i}" pos="{x0 if i == 0 else L} {y0 if i == 0 else 0} {(H + 0.02 if z0 is None else z0) if i == 0 else 0}"' + (f' euler="0 0 {yaw}"' if i == 0 and yaw else "") + '>'
         if i == 0: body += "<freejoint/>"
         body += f'{joint}{geom}<site name="w{k}m{i}" pos="0 0 0"/>' + (f'<site name="w{k}m{n}" pos="{L} 0 0"/>' if i == n - 1 else "")
         close += "</body>"
@@ -30,7 +30,7 @@ def world_xml(worms, gap, sticky):
     """worms: list of (n_segments, x0, y0). Left platform x in [-3, 0], right x in [gap, 3]."""
     bodies = acts = ""
     for k, wd in enumerate(worms):
-        n, x0, y0 = wd[:3]; b, a = worm_xml(k, n, x0, y0, sticky, wd[3] if len(wd) > 3 else None); bodies += b; acts += a
+        n, x0, y0 = wd[:3]; b, a = worm_xml(k, n, x0, y0, sticky, wd[3] if len(wd) > 3 else None, wd[4] if len(wd) > 4 else 0.0); bodies += b; acts += a
     if os.environ.get("FLUSH") == "1":       # a shallow slot (ledges 2 cm lower, 0.1 m wide) at each edge: a worm lying in it is flush
         D = float(os.environ.get("D", 0.02)); DR = float(os.environ.get("DR", D)); plat = (f'<geom name="pl" type="box" {LOWF} contype="3" conaffinity="3" size="1.45 1 {H/2}" pos="-1.55 0 {H/2}"/>'
             f'<geom name="ll" type="box" {LOWF} contype="3" conaffinity="3" size="0.05 1 {(H-D)/2}" pos="-0.05 0 {(H-D)/2}"/>'
