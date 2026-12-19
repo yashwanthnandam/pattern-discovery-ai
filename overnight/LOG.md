@@ -1549,3 +1549,8 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Reading:** removing cross-worm terms does NOT rescue pair-only composition at N=4. The shift is in the PHYSICS, not just the model: a full rear in a 2-of-4 session doesn't raise the worm's own rim the way it does in a full team (it depends on the partners).
   - **Honest conclusion:** per-worm laws learned by the group scale to 4 heterogeneous worms; pair-only practice composes to 3 but not to 4.
 - Next: laptop 2 tests a curriculum (pairs + triples → quad, CURR=23); this Mac runs the N=6 gate.
+
+## Round 208: N=6 heterogeneous tray (worms 1, 3, 5 inverted; worm 2 weaker), worms at 60°
+- Gate, 120 / 180 / 240 g: 6 lifting gives tilt 4.5–6.9° (level); 5 lifting gives 18.2–20.1° (fails). **PASS.**
+- Screen: 4 seeds, laws (all six practise) TD=1 vs fixed2. 100⁶ joint plans.
+- **Prediction: laws ≥8/16, fixed2 ≤2/16.**
