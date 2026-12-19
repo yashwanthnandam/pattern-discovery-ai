@@ -1571,3 +1571,7 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Predictions: up-to-4: ≤5/16; up-to-5: ≥8/16** (my guess, from N=4 where N−1 was needed).
 - **N=6, CURR=2,3,4 (never 5 or 6), seeds 0–3: comp 8/16 (2/4 seeds)**, vs all-six practice 10/16 and fixed2 0/16 (same seeds). Prediction ≤5: MISS. Hit rate 27/48.
   - Subgroups of N−2 suffice at N=6. Next: CURR=2,3 at N=6 to find where it breaks. Prediction: ≤4/16.
+- **N=6, CURR=2,3, seeds 0–3: comp 4/16 (1/4 seeds).** Prediction ≤4: HIT. Hit rate 28/49.
+- **Group-size curve, N=6, seeds 0–3 (level lifts /16):** up to 3: 4; up to 4: 8; all six: 10; search 0.
+  - At N=4: pairs only 6/32; up to 3 gives 43/64 pooled; all four 55/64.
+  - **Pattern: practice groups need to reach about two-thirds of the team for laws to compose.** 4 seeds, a screen; replication sent to laptop 2.
