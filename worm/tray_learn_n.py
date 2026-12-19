@@ -81,6 +81,11 @@ def run(a):
             XJ = np.array([np.concatenate([qf(r[1][0])] + [qf(r[1][k])[1:] for k in allw[1:]]) for r in R])
             WJ = np.linalg.solve(XJ.T @ XJ + np.eye(XJ.shape[1]), XJ.T @ YJ)
             C = [F @ WJ[:NF]] + [F[:, 1:] @ WJ[NF + (k - 1) * (NF - 1): NF + k * (NF - 1)] for k in allw[1:]]
+            if os.environ.get("LOCAL") == "1":   # laptop-2 hypothesis: rim k modelled only from worm k's own features (sessions where k acted); no cross-worm terms
+                C = []
+                for k in allw:
+                    Rk = [r for r in R if k in r[0]]; Xk = np.array([qf(r[1][k]) for r in Rk]); yk = np.array([r[4][k] for r in Rk])
+                    wk = np.linalg.solve(Xk.T @ Xk + np.eye(NF), Xk.T @ yk); Ck = np.zeros((len(PARTS), N + 1)); Ck[:, k] = F @ wk; C.append(Ck)
             idx = plan(C, rng)
         lift_p = {k: PARTS[idx[k]] for k in allw}
         if os.environ.get("DBG"): print("DBG", cond, seed, [PARTS[i] for i in idx], "pred", np.round(sum(C[j][idx[j]] for j in allw), 1) if cond != "pool" else "", flush=True)
@@ -106,4 +111,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"LOCAL{os.environ.get('LOCAL', 0)} TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)

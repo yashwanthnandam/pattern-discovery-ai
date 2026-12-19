@@ -1534,3 +1534,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Wall 8 min.
   - Group-trained per-worm laws with a short reality check now lift with four heterogeneous worms. Composition from pairs is improved but still weak at N=4. Waiting for laptop 2's top-5 coverage check.
 - **Video:** `render_tray4.py` films seed 0's learned plan (TD=1 laws, reproduces 28/32) on its first evaluation layout: level, rims 7.1–9.6 cm, 5.4°. Swapped laws (worms 0 and 1): rims 1.3–8.8, 16.3°. Both are on the page.
+- **Laptop 2 job 18, TD=1, N=4, seeds 100–107: laws 27/32 (7/8 seeds), comp 5/32.**
+  - Both sets: laws 55/64 vs fixed2 8/64 (earlier runs); comp 17/64.
+  - Predictions: laws HIT, comp MISS. Hit rate 23/42.
+  - **Top-5 diagnostic:** for comp, the right-way plan is in the top 5 on 0/8 seeds (any right-sign + grip plan on 2/8), so the drives choose among failures. For laws, a right-sign + grip plan is in the top 5 on 7/8 and kept on 6/8.
+  - Adding a per-worm greedy candidate: comp 9/32.
+  - **Root cause:** the pair-to-quad shift. In pair sessions only 2 of 4 rims rise, so the pooled cross-worm rim terms learn that a full rear makes a big spread, and comp picks partial rears even with the signs right.
+  - **Report:** with all four practising, N=4 works (27–28/32). Pair-only composition does NOT hold at N=4 yet.
+- **Next (laptop 2 hypothesis, LOCAL=1):** each rim is modelled only from its own worm's features, fitted on the sessions where that worm acted (no cross-worm terms). This is a model-structure choice, not a reward split: rims are shared observations and the objective is still min − 0.3·spread. Disclosed. **Prediction: comp ≥12/32.**
