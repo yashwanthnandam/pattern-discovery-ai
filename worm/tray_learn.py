@@ -36,6 +36,7 @@ def execute(w, tg, active):
         w._run(); w._run()
     lift, t = T.score(w); return o0, o1, lift, t
 def sc(lift, t): return float(lift.min() - 0.3 * t)
+def sc2(lift, t): return float(lift.min() - 0.3 * (lift.max() - lift.min()))   # laptop-2: rank search by the same spread objective (no zero floor trap)
 def lf(q):
     j0, j2, g0, g1 = q; e0, e2 = np.eye(5)[j0 + 2], np.eye(5)[j2 + 2]; return np.concatenate([[1], e0, e2, [g0, g1], g1 * e2, g0 * e0, g1 * e0, g0 * e2])
 def run(a):
@@ -55,9 +56,9 @@ def run(a):
     elif cond == "fixed2":                         # stronger search baseline: 150 random tries, then 50 test drives of the top 10 by mean
         tried = []
         for e in range(E - 50):
-            L, w, s = draw(rng, False); c = {k: rp() for k in range(3)}; o0, o1, lift, t = execute(w, c, active); tried.append((sc(lift, t), c))
+            L, w, s = draw(rng, False); c = {k: rp() for k in range(3)}; o0, o1, lift, t = execute(w, c, active); tried.append((sc2(lift, t), c))
         cands = [c for _, c in sorted(tried, key=lambda x: -x[0])[:10]]
-        means = [np.mean([sc(*execute(draw(rng, False)[1], c, active)[2:]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
+        means = [np.mean([sc2(*execute(draw(rng, False)[1], c, active)[2:]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
         res = [execute(draw(ev, True)[1], best, active)[2:] for _ in range(4)]
     elif cond == "fixed":
         best, bs = None, -1e9
@@ -66,12 +67,14 @@ def run(a):
             if sc(lift, t) > bs: best, bs = c, sc(lift, t)
         res = [execute(draw(ev, True)[1], best, active)[2:] for _ in range(4)]
     else:
-        R = []
+        R = []; PAIRS = [(0, 1), (1, 2), (0, 2)]; act_tr = {}
         for e in range(E):
-            L, w, s = draw(rng, False); tg = {k: (rp() if k in active else Z) for k in range(3)}; R.append((tg,) + execute(w, tg, active))
+            tr = list(PAIRS[e % 3]) if cond == "comp" else active   # comp: practice ONLY in 2-worm sessions; tested with all three
+            L, w, s = draw(rng, False); tg = {k: (rp() if k in tr else Z) for k in range(3)}; R.append((tg,) + execute(w, tg, tr)); act_tr[len(R) - 1] = tr
         law = {}
         for k in active:
-            X = np.array([np.concatenate([np.eye(5)[r[0][k][1] + 2], np.eye(5)[r[0][k][3] + 2]]) for r in R]); y = np.array([r[2][k] - r[1][k] for r in R])
+            Rk = [r for i, r in enumerate(R) if k in act_tr[i]]
+            X = np.array([np.concatenate([np.eye(5)[r[0][k][1] + 2], np.eye(5)[r[0][k][3] + 2]]) for r in Rk]); y = np.array([r[2][k] - r[1][k] for r in Rk])
             law[k] = np.linalg.solve(X.T @ X + 1e-3 * np.eye(10), X.T @ y)
         qf = lambda p: lf((p[0], p[2], p[4], p[5]))
         XJ = np.array([np.concatenate([qf(r[0][0])] + [qf(r[0][k])[1:] for k in (1, 2)]) for r in R]); YJ = np.array([np.concatenate([r[3], [r[4]]]) for r in R])
