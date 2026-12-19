@@ -1427,3 +1427,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Predictions: mine "laws ≥6/8 seeds": MISS; mine "search ≤2/8": HIT. Hit rate 9/22.
   - Laws ahead, but modestly; random search did better than the 1-in-1000 estimate implied.
   - Wall 8 min (near the cap).
+- Tray video (viz/tray_two.mp4, tray_three.mp4): filming with shorter steps first made one grip slip (3 worms ended at 12.6° tilt); filmed with identical step timing it is level (8.4/7.6/8.1 cm, 1.9°). The lift is timing-sensitive; disclosed on the page.
