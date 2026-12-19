@@ -1731,3 +1731,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
 ## Director #15 (15:05): FINAL audit
 - Fixes applied: hit rate 38/69; mixed denominators; 'seconds' changed to 'partway through a short hold'; laptop 2 repeated only the morning's tests; N=8 softened to 'clearly, in an early test'; headline caveats added (placement, momentary lift, seed variance, aiming, by-design controls); curriculum mixed commits; carry crawl time doubled; jargon ('Director', 'rhythm pairs') explained; page link moved to the end.
+- **N=8 fixed2 (blind search), seeds 0–7: 0/32.** N=8 table: laws 16/32, hill 0/32, blind 0/32.
