@@ -1468,3 +1468,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
 - Predictions (mine): comp ≥17: HIT; fixed2 ≤8: HIT. Hit rate 13/26.
 - **Laws learned in pairs compose into a working trio they never practised in (92% of trio-trained).** Replication sent to laptop 2.
+- **Laptop 2 job 15, seeds 100–107: comp 13/32 (3/8 seeds), fixed2 7/32.**
+  - Pooled over both sets: comp 36/64 (73% of trio-trained 49/64; about 3× search 13/64).
+  - My prediction comp ≥17: MISS on this set. Hit rate 13/27 (fixed2 ≤8: HIT, 14/28).
+- **Its ablation, which corrects my claim:**
+  - scramble (rim readings permuted per try, breaking worm-to-rim ownership) = 13/32, the same as comp; swap01 11/32; no aiming 9/32;
+  - because the tray and worms are symmetric, one generic "rearing lifts a rim" law reproduces the plan. So this shows a GENERIC law learned in pairs extrapolates to a trio, NOT that per-worm laws compose;
+  - distribution shift: pair sessions leave the third rim down, so the laws learn a big spread and pick partial rears (j2 = −1) on 6/8 seeds.
+- **Next (laptop 2's design):** break the symmetry. Worm 1's rearing joint is mounted inverted (actuator gear −1), so it must bend +2 to lift. Then scramble should collapse while true per-worm composition holds.
