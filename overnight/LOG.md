@@ -1622,3 +1622,11 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Extra tail grip g0 on 2 seeds; a dropped foot grip on 1; the wrong sign on 1 (seed 6, which still went level on that eval); j2 = −1 for worm 0 on 1.
   - j0 choices look random (they barely affect the lift).
 - Prediction (≥5/8 differ): literally HIT (5/8), but no consistent role, so **no evidence of emergent division of labour beyond body-forced roles.** Scored as a MISS on substance. Hit rate 31/55.
+
+## Round 214: sweep gate (`sweep_gate.py`; 60 cm broom bar on the floor ahead; 8 pre-screened steered crawl waves; 200 rounds)
+- Swept = bar ≥15 cm in +x with yaw <15°.
+- 50 g bar: 1 worm behind one END 0/8 (bar swings 20–51°); 2 worms behind both ends 7/8 (yaw about 1°).
+- 100 g, μ 0.5: 1 worm at an end 0/8; 2 worms 3/8.
+- **But 1 worm at the CENTRE: 6/8** (yaw 0–12°). So the end-vs-both contrast is about placement, not a task threshold.
+- **Sweep FAILS as a gate**, like the heavy log, drag and the first carry design: a well-placed single worm suffices for pushing tasks.
+- No learner. No prediction was logged before the centre check (I suspected it). Hit rate unchanged at 31/55.
