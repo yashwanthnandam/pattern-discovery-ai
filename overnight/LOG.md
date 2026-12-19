@@ -1669,3 +1669,7 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Caveat for all tray results (disclose in FINAL):** "level lift" is measured a few rounds after lifting. The lift is momentary, not a sustained hold. A sustained hold / carry would need stronger grip or bracing.
 - **Hold diagnosis:** at KP 1.5 (default) the lift holds about 36 rounds, then one grip fails (lowest rim 7.8 → 1.8 cm, tilt 17°). At KP 3 the lift holds level all 72 rounds (8.5 cm, 2.9°); ADH 20 doesn't help.
 - **Gate at KP 3:** hold-only level 96/96; all crawl: carried 0/96 (0 still level); axis crawl: 0/96 (1 still level). Crawling while holding breaks levelness. **Four-worm tray carry is NOT feasible with these bodies. Stopped.**
+- Laptop 2 shows OFFLINE (Remote Control); jobs 20–22 are unconfirmed. Running the same-commit N=4 table here.
+
+## Round 218: same-commit N=4 table (seeds 0–7, TD=1, current HEAD)
+- **Predictions: laws ≥24/32, fixed2 ≤8/32.**
