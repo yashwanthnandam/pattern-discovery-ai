@@ -1314,3 +1314,15 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
     - What failed: no learner beat search, and nothing learned transferred to the held-out combination.
     - Next time: pair-level laws with coordinate ascent; laptop 2's split-isolation test.
 - **Moving to goal 2b, drag a spoon.**
+- **Clock correction:** Director #8's "about 10:00" was my wrong estimate. Real time at Round 178 is 08:15.
+- **Round 177 on this Mac (seeds 0–7), V2:** laws 2/32, per-worm cell 4/32 (fixed 9/32). Agrees with laptop 2.
+
+## Round 178: goal 2b drag gate (`drag_gate.py`; spoon across the path; worms face away with sticky first segment on the handle; 4 straight crawl waves; 150 rounds)
+| Spoon | 1 worm | 2 worms |
+|---|---|---|
+| 50 g, friction 0.3 | 15.4 cm | 17.8 cm |
+| 150 g, friction 0.6 | 1.0 cm | 1.9 cm |
+| 300 g, friction 0.8 | -0.1 cm | 0.1 cm |
+- **No threshold, the same as the heavy log** (Director prediction "passes at 0.2 kg": MISS; hit rate 7/16).
+- **Lesson across today's gates:** with wheeled-traction bodies, FORCE tasks (push, drag) add roughly linearly and never give a clean "one fails, two succeed". SHAPE tasks that need two contact points at once (the spoon lift) do.
+- Next: goal 3, carry a long rod on two backs. It is a shape task: one worm can't balance a rod much longer than itself.
