@@ -1724,3 +1724,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - 24 cm tray (TRG 0.21), 160 g: 8 lifting gives level 2.2°; **7 lifting also gives level** (4.3°).
 - **GATE FAILS at N=8:** neighbours carry a missing worm's edge, so the team is redundant. No prediction was logged before the gate (slip).
 - Exploratory only (no gate): N=8 laws vs hill, 4 seeds, 24 cm tray. Prediction: laws ≥ 1.5× hill.
+- **N=8 exploratory (no gate), seeds 0–3: laws 8/16 (2/4 seeds), hill 0/16** (lowest rim 0.0, it never gets a full lift). Prediction (laws ≥1.5× hill): HIT. Hit rate 38/69. Wall 10.5 min (over the cap). Confirming on seeds 4–7.
