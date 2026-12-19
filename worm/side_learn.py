@@ -1,0 +1,65 @@
+"""Director #8 step 2: closed-loop lift on a HELD-OUT combination. Each worm senses where its spoon end lies relative to its foot
+(world y: L < -2.5 cm < C < 2.5 cm < R). Training layouts never have (A=R, B=L); evaluation uses only that combination.
+Arms (200 real tries each, the same target-posture format and execution order as side_lift):
+  laws: additive law of the SHARED score = sum over worms of [worm's own sense bin x its posture features], ridge, from 200 random
+        babble tries; each worm then picks its own posture to maximise its own term given what it senses.
+  fixed: random posture search, best single plan. cell: random posture search per sensed (A, B) cell; unseen cell -> best overall.
+  A_alone: the laws arm with only worm A acting."""
+import os, numpy as np
+from multiprocessing import Pool
+import lift_learn as LL, side_lift as SL, law_lift as LW
+POST = LW.POST; E = int(os.environ.get("E", 200))
+def senses(w): return tuple(int(np.digitize(SL.offset(w, k), [-0.025, 0.025])) for k in (0, 1))
+def held(s): return s == (2, 0)
+def draw(rng, want_held):
+    while True:
+        L = SL.layout(rng); w = SL.env(L); s = senses(w)
+        if held(s) == want_held: return L, s
+def pf(p):
+    oh = np.zeros((4, 5)); oh[np.arange(4), np.array(p[:4]) + 2] = 1; g = np.array(p[4:])
+    return np.concatenate([oh.ravel(), g, (g[:, None, None] * oh[None]).ravel()])
+NF = len(pf((0,) * 6))
+def feat(s, pos, active):
+    f = [np.ones(1)]
+    for k in (0, 1):
+        blk = np.zeros((3, NF))
+        if k in active: blk[s[k]] = pf(pos[k])
+        f.append(blk.ravel())
+    return np.concatenate(f)
+def run(a):
+    seed, cond = a
+    if cond == "scripted": pass
+    rng = np.random.default_rng(seed); active = [0] if cond == "A_alone" else [0, 1]
+    rp = lambda: POST[int(rng.integers(len(POST)))]
+    if cond == "scripted": pol = None
+    elif cond in ("laws", "A_alone"):
+        X, Y = [], []
+        for e in range(E):
+            L, s = draw(rng, False); tg = {0: rp(), 1: rp()}; sc = SL.execute(L, tg, active); X.append(feat(s, tg, active)); Y.append(sc[0])
+        X, Y = np.array(X), np.array(Y); W = np.linalg.solve(X.T @ X + np.eye(X.shape[1]), X.T @ Y)
+        def pol(s):
+            tg = {0: (0,) * 6, 1: (0,) * 6}
+            for k in active:
+                base = {0: (0,) * 6, 1: (0,) * 6}
+                tg[k] = max(POST, key=lambda p: feat(s, {**base, k: p}, [k]) @ W)
+            return tg
+    elif True:
+        best = {}
+        for e in range(E):
+            L, s = draw(rng, False); c = {0: rp(), 1: rp()}; v = SL.execute(L, c, active)[0]; key = s if cond == "cell" else None
+            if key not in best or v > best[key][1]: best[key] = (c, v)
+            if cond == "cell" and (None not in best or v > best[None][1]): best[None] = (c, v)
+        pol = lambda s: best.get(s if cond == "cell" else None, best[None])[0]
+    if cond == "scripted":                        # reference: side-aware probing plan (not learned), shows the held-out cell is solvable
+        ev = np.random.default_rng(10_000 + seed); r = [SL.scripted((draw(ev, True)[0], [0, 1])) for _ in range(4)]
+        return cond, sum(x[0] for x in r), round(float(np.mean([x[1] for x in r])), 1), round(float(np.mean([x[2] for x in r])), 1)
+    ev = np.random.default_rng(10_000 + seed); res = []
+    for _ in range(4):
+        L, s = draw(ev, True); res.append(SL.execute(L, pol(s), active))
+    return cond, sum(LL.ok(r) for r in res), round(float(np.mean([r[1] for r in res])), 1), round(float(np.mean([r[2] for r in res])), 1)
+if __name__ == "__main__":
+    conds = os.environ.get("CONDS", "laws,fixed,cell,A_alone,scripted").split(","); S0 = int(os.environ.get("SEED0", 0)); NS = int(os.environ.get("NS", 8))
+    with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
+    for c in conds:
+        r = [o for o in out if o[0] == c]
+        print(f"held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
