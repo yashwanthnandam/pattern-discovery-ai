@@ -1575,3 +1575,18 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Group-size curve, N=6, seeds 0–3 (level lifts /16):** up to 3: 4; up to 4: 8; all six: 10; search 0.
   - At N=4: pairs only 6/32; up to 3 gives 43/64 pooled; all four 55/64.
   - **Pattern: practice groups need to reach about two-thirds of the team for laws to compose.** 4 seeds, a screen; replication sent to laptop 2.
+
+## Director #12 (12:05)
+- **Audit:** "about two-thirds of the team" is suggestive, not established.
+  - Group size is CONFOUNDED with data per worm: at N=6, up to 3 gives about 77 sessions per worm, up to 4 about 90, all six 180.
+  - 4 vs 8 out of 16 is 1/4 vs 2/4 seeds (p ≈ 0.27); "more than half" fits the data equally well.
+- **Plan:**
+  1. data-matched control;
+  2. carry gate (groove / ≥6 cm under 10°);
+  3. carry learner;
+  4. division-of-labour readout;
+  5. video; FINAL. Sweep not attempted.
+
+## Round 210: data-matched group-size control (N=6, seeds 0–3)
+- CURR=2,3 at E=230 (about 90 sessions per worm, matching up to 4); laws at E=110 (about 90 per worm).
+- **Predictions (Director): CURR=2,3 at E=230 ≤6/16; laws at E=110 ≥8/16.**
