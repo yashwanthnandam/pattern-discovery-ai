@@ -19,7 +19,7 @@ if __name__ == "__main__":
     with Pool(8) as p:
         sc = p.map(S.fwd, range(300)); good = [s for s, dx, dy in sorted(sc, key=lambda x: -x[1]) if dx > 0.15 and dy < 0.1][:8]
         good = good[:4]
-        for logm, logf in ((0.4, 0.35), (0.5, 0.4)):
-            for n in (1, 5):
+        for logm, logf in ((0.3, 0.3), (0.5, 0.4)):
+            for n in (1, 3):
                 r = p.map(run, [(s, n, logm, logf) for s in good])
-                print(f"log {logm} kg friction {logf}, {n} worm(s): log moved {np.mean([x[0] for x in r]):.3f} m; first worm head moved {[x[1] for x in r]}", flush=True)
+                print(f"NOSLIP log {logm} kg friction {logf}, {n} worm(s): log moved {np.mean([x[0] for x in r]):.3f} m, each {[x[0] for x in r]}; first worm head moved {[x[1] for x in r]}", flush=True)

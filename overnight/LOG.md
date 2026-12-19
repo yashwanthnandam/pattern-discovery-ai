@@ -1231,3 +1231,7 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 | 0.5 kg / 0.4 | 0.4 cm | | 2.7 cm |
 | 1.0 kg / 0.5 | 0.0 | 0.1 cm | |
 - More worms push further (about 4–5× for 5 worms vs 1 at heavier logs), but **no sharp threshold**: one wheeled crawler always nudges a little, and all pushing is slow (the crawlers are weak pushers). Wall times 4–7 min per gate (cap respected). Director #7 called to plan the 4 approved goals given this.
+
+## Director #7 (08:10): plan for today (log re-gate → learned log push → corner → spoon drag gate → learned drag → lift gate → learned lift → sweep → carry → videos). Audit: no threshold may come from soft contact; settings not recorded (fixed: LOGW default 0.45, NOSLIP=10, ROUNDS logged).
+## Round 165: log re-gate with no-slip contacts (Director prediction: "passes at 0.5 kg": MISS)
+- 0.3 kg: 1 worm 2.5 cm, 3 worms 6.3 cm. 0.5 kg: 1 worm 0.3 cm, 3 worms 1.2 cm. Identical to soft contacts, so contact softness wasn't the cause. The worms' pushes add roughly linearly and are weak. **The log is not a clean cooperation task with these bodies** (no level where 1 fails and 3 succeed). Parked; moving to the spoon (Director: most learnable). Hit rate 6/10. Wall 3.6 min.
