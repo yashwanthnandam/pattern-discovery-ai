@@ -5,7 +5,7 @@ import os, numpy as np
 os.environ["FLUSH"] = "0"; os.environ.setdefault("ADH", "10"); os.environ.setdefault("KP", "1.5")
 from multiprocessing import Pool
 import mj_spoon as S, mj_bridge as B
-X = -1.2; SIGN = int(os.environ.get("SIGN", 1)); ROUNDS = int(os.environ.get("ROUNDS", 36))
+X = -1.2; SIGN = int(os.environ.get("SIGN", 1)); ROUNDS = int(os.environ.get("ROUNDS", 72))   # 72 after the library survey (36 rounds: 0/576 pairs reach 6 cm)
 def world():
     worms = [(5, X - 0.13 - 0.45, 0.0, B.H + 0.035), (5, X + 0.19 + 0.45, 0.0, B.H + 0.035, 180)]
     return S.make(worms, spm=float(os.environ.get("SPM", 0.05)), x=X, y=0.0, yaw=0.0, sticky=True)

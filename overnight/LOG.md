@@ -1603,3 +1603,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - Predictions: CURR=2,3 ≤6 HIT; laws ≥8 MISS. Hit rate 30/52.
   - **Reading: data per worm matters strongly** (all-six drops from 10 to 4 when its data is halved). At matched data, up to 3 vs up to 4 is 5 vs 8, but all-six is 4, so 4 seeds cannot separate group size from noise. **The "about two-thirds of the team" claim is WITHDRAWN as unestablished.**
   - What stands: at N=4, pairs-only fails (6/32) and pairs + triples works (43/64) with the try count controlled (laptop 2's ablation).
+
+## Round 212: carry learner (`carry_learn.py`)
+- **Library survey:** 24 waves per worm, 576 pairs.
+  - At 36 rounds of crawling: 0/576 carry ≥6 cm toward +x (best 4.3 cm). Note the gate's 3/64 counted |dx|; only 1 of those went toward +x.
+  - **Design change (disclosed): crawl time 72 rounds, same 6 cm bar.** Then 4/576 carry level; all 4 are robust on varied layouts (3–4/4). They share worm B's wave 14 or 10, structure additive per-worm laws could find.
+- Running laws vs fixed2, seeds 0–3 (ROUNDS=72).
+- **Predictions: laws ≥8/16, fixed2 ≤4/16** (Director: laws 4/8 seeds, fixed2 1/8).
