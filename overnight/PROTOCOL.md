@@ -70,6 +70,12 @@ Finish and log the current 40%-failure cross test first.
 - **Vision line.** Every review ends with one line on how the work moves toward the user's vision (many worm organisms that attach, form shapes and
   help each other emergently), and, if it doesn't, the cheapest step that would.
 
+## Speed rules, tightened 19 Dec ~07:10 (user: "director is taking care of a quick iteration")
+- **Hard cap: about 10 minutes per run.** Anything longer must be split, or justified in the LOG before it starts. Last night several runs took 30–40 min where a 5–10 min screen would have said the same.
+- The Director gives an **expected wall time** for every step, and each review lists the actual wall times and flags any over 10 min.
+- A 1-minute gate before any new world or learner. Screen on 4 tries; scale up only when the screen is promising or decisive.
+- Use the second laptop for parallel screens once charged.
+
 ## Speed rules (the user, 05:40: "iterations should be quick and efficient")
 - Gate first: a ≤1-minute check that the idea can work at all, before any full run.
 - Screen on 4 seeds with ≤5-minute runs. Go to 8 fresh seeds only when the screen looks promising or decisive.
