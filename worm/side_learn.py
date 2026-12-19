@@ -68,7 +68,8 @@ def run(a):
                 p = lift_[k]; tg[k] = (p[0], j1, p[2], j3, p[4], p[5])
             return tg
         def trial(c):
-            L, s = draw(rng, False); w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; return SL.execute(L, pol(s, o0, c), active)[0]
+            L, s = draw(rng, False); w0 = SL.env(L); o0 = [SL.offset(w0, k) for k in (0, 1)]; sc = SL.execute(L, pol(s, o0, c), active)
+            return sc[0] if os.environ.get("SEL") != "sum" else (sc[1] + sc[2]) / 2 - 0.3 * abs(sc[3])   # SEL=sum: laptop-2 zero-score-trap fix
         tried = []
         for e in range(N2):
             c = {0: rp(), 1: rp()}; tried.append((trial(c), c))
@@ -141,4 +142,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"SEL{os.environ.get('SEL', 'min')} V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
