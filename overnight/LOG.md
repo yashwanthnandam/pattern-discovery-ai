@@ -1554,3 +1554,4 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - Gate, 120 / 180 / 240 g: 6 lifting gives tilt 4.5–6.9° (level); 5 lifting gives 18.2–20.1° (fails). **PASS.**
 - Screen: 4 seeds, laws (all six practise) TD=1 vs fixed2. 100⁶ joint plans.
 - **Prediction: laws ≥8/16, fixed2 ≤2/16.**
+- **N=6 screen (seeds 0–3), 7 min: laws 10/16 (2/4 seeds), lowest rim 5.7 cm; fixed2 0/16.** Predictions laws ≥8 HIT, fixed2 ≤2 HIT. Hit rate 25/45. Confirming on seeds 4–7.
