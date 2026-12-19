@@ -70,8 +70,13 @@ def run(a):
             WJ = np.linalg.solve(XJ.T @ XJ + np.eye(XJ.shape[1]), XJ.T @ YJ)
             fq = lambda q: lf((q[0], 0, q[1], 0, q[2], q[3]))
             def val(qa, qb): la, lb, t = np.concatenate([fq(qa), fq(qb)[1:]]) @ WJ; return min(la, lb) - 0.3 * abs(t)
-            qa, qb = parts[0], parts[0]
-            for _ in range(4): qa = max(parts, key=lambda q: val(q, qb)); qb = max(parts, key=lambda q: val(qa, q))
+            if os.environ.get("JOINT") == "exh":     # laptop-2 fix: exhaustive joint argmax over all part pairs (coordinate ascent stalls on the min plateau)
+                FA = np.array([fq(q) for q in parts]); FB = FA[:, 1:]; nA = FA.shape[1]
+                P = (FA @ WJ[:nA])[:, None, :] + (FB @ WJ[nA:])[None, :, :]
+                V = np.minimum(P[..., 0], P[..., 1]) - 0.3 * np.abs(P[..., 2]); ia, ib = np.unravel_index(np.argmax(V), V.shape); qa, qb = parts[ia], parts[ib]
+            else:
+                qa, qb = parts[0], parts[0]
+                for _ in range(4): qa = max(parts, key=lambda q: val(q, qb)); qb = max(parts, key=lambda q: val(qa, q))
             lift = {0: qa, 1: qb}
         else: lift = {k: max(parts, key=lambda q: lf((q[0], 0, q[1], 0, q[2], q[3])) @ lw[k]) for k in (0, 1)}
         def pol(s, o0):
@@ -172,4 +177,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"SEL{os.environ.get('SEL', 'min')} V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"JOINT{os.environ.get('JOINT', 'coord')} SEL{os.environ.get('SEL', 'min')} V{V} LTD{os.environ.get('LTD', 0)} LIFTFIX{os.environ.get('LIFTFIX', 0)} held-out (A right, B left) {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; handle {np.mean([o[2] for o in r]):.1f} bowl {np.mean([o[3] for o in r]):.1f}", flush=True)

@@ -1372,3 +1372,9 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **So the per-worm credit split does much of the work.** Under strictly shared reward, the learned reach law plus joint lift laws give a modest gain only.
   - Laptop 2 replicating.
 - Video (viz/side_learned.mp4 vs side_fixed.mp4, held-out layout seed 0): learned reach3 lifts handle 10.9 / bowl 9.1 cm level; the fixed plan misses (pink rears without the spoon). Added to the visual page.
+- **Laptop 2, reach4 (coordinate ascent), seeds 100–107: 9/32.** Its diagnostic:
+  - the joint SHARED-reward model is fine; coordinate ascent stalls on the flat plateau of min() (each worm raises its end only to the other's level);
+  - an exhaustive joint argmax over all 100 × 100 part pairs, with the same laws and objective, gives **25/32**, equal to reach3;
+  - it revised its earlier ruling: the credit split was not doing the work.
+- **Round 190, JOINT=exh on seeds 0–7: 19/32 (3/8 seeds), handle 5.6 / bowl 7.8** (reach3 21, scripted 19, fixed 9, A alone 0).
+- **Conclusion:** under STRICTLY SHARED reward, per-worm reach laws plus joint lift laws with an exhaustive joint choice give 19/32 and 25/32 on the unseen combination, against 9 and 14 for the best fixed plan. The earlier reach4 failure was the planner, not the reward.
