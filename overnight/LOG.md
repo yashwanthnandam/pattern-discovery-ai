@@ -1686,3 +1686,5 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 
 ## Round 220: curriculum on fresh seeds (N=4, seeds 8–15, TD=1)
 - CURR=23 (pairs + triples) vs CURR=2 (pairs only), comp arm. **Predictions: CURR=23 ≥16/32, CURR=2 ≤8/32.**
+- **Round 220 results (seeds 8–15): CURR=23 26/32 (6/8 seeds); CURR=2 16/32 (4/8 seeds).** Predictions: CURR=23 HIT; CURR=2 ≤8 MISS. Hit rate 36/64.
+  - Pairs-only is NOT a clean failure: 6/32 on seeds 100–107 (laptop 2), 16/32 here. Running CURR=2 on seeds 0–7 at the same commit for a matched table.
