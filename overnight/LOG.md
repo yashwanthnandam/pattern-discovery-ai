@@ -1610,3 +1610,7 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - **Design change (disclosed): crawl time 72 rounds, same 6 cm bar.** Then 4/576 carry level; all 4 are robust on varied layouts (3–4/4). They share worm B's wave 14 or 10, structure additive per-worm laws could find.
 - Running laws vs fixed2, seeds 0–3 (ROUNDS=72).
 - **Predictions: laws ≥8/16, fixed2 ≤4/16** (Director: laws 4/8 seeds, fixed2 1/8).
+- **Round 212 results, seeds 0–3: laws 10/16 (2/4 seeds), fixed2 14/16 (4/4 seeds).** Predictions: laws ≥8 HIT; fixed2 ≤4 MISS. Hit rate 31/54.
+  - **Reading:** carry is learnable from shared reward (both arms find the robust wave pairs, mostly A=5 with B=14 or 10), but laws do NOT beat search here.
+  - The reward is graded (cm of progress), so ranking 150 random tries and test-driving the top 10 reliably reaches the good region of a 576-pair space. Unlike the N≥3 tray, the winning combination isn't astronomically rare.
+  - Laws help when joint plans are combinatorially rare (tray N=3–6); they don't when the space is small and the reward graded.
