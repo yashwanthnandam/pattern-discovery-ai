@@ -1667,3 +1667,5 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **Hold only (no crawling): still level 0/96.** The four-worm lift does NOT persist: within 72 rounds the tray always loses levelness.
 - **GATE FAILS. Step 3 is stopped.** Prediction (gate passes 60%): MISS. Hit rate 32/58.
 - **Caveat for all tray results (disclose in FINAL):** "level lift" is measured a few rounds after lifting. The lift is momentary, not a sustained hold. A sustained hold / carry would need stronger grip or bracing.
+- **Hold diagnosis:** at KP 1.5 (default) the lift holds about 36 rounds, then one grip fails (lowest rim 7.8 → 1.8 cm, tilt 17°). At KP 3 the lift holds level all 72 rounds (8.5 cm, 2.9°); ADH 20 doesn't help.
+- **Gate at KP 3:** hold-only level 96/96; all crawl: carried 0/96 (0 still level); axis crawl: 0/96 (1 still level). Crawling while holding breaks levelness. **Four-worm tray carry is NOT feasible with these bodies. Stopped.**
