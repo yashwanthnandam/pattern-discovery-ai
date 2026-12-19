@@ -35,6 +35,7 @@ def execute(w, tg, active):
         for k in active:
             for j in (0, 2): w.angles[k][j] = int(np.clip(tg[k][j], -st - 1, st + 1))
         w._run(); w._run()
+    for _ in range(int(os.environ.get("HOLD", 0))): w._run()   # HOLD: extra rounds of holding before scoring (sustained-lift test)
     lift, t = T.score(w); return o0, o1, lift, t
 def obj(S): r = S[..., :N]; return r.min(-1) - 0.3 * (r.max(-1) - r.min(-1))
 def plan(C, rng):
