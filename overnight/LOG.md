@@ -1630,3 +1630,21 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - **But 1 worm at the CENTRE: 6/8** (yaw 0–12°). So the end-vs-both contrast is about placement, not a task threshold.
 - **Sweep FAILS as a gate**, like the heavy log, drag and the first carry design: a well-placed single worm suffices for pushing tasks.
 - No learner. No prediction was logged before the centre check (I suspected it). Hit rate unchanged at 31/55.
+
+## Director #13 (13:02)
+- **Audit:** the most at-risk claim is the core lesson "laws beat search only where joint plans are rare". It rests on one post-hoc contrast (tray vs carry), which also differs in reward shape, N and physics. Carry 10 vs 14 out of 16 is thin. FINAL calls it a hypothesis unless the falsifier holds.
+- **Plan:**
+  1. low-choice tray (625 plans);
+  2. **FALSIFIER: rare carry** (100 waves per worm, 10,000 pairs, 200 tries). If fixed2 ≥ laws, the rarity lesson is falsified;
+  3. four worms carry the tray;
+  4. laptop 2 replicates.
+
+## Round 215: rare carry (falsifier)
+- Survey: 1,000 random pairs from the NWV=100 library. Proceed only if fewer than 0.5% carry.
+- **Survey result: 12/1000 = 1.2% carry** (top 15.5 cm), MORE than with 24 waves (0.7%). Fails the <0.5% precondition, so the falsifier is NOT run in this form. A bigger wave library doesn't make carrying rarer: about 1% of random wave pairs work regardless. (Raising the bar to 10 cm would give about 0.5%, but that is a post-hoc bar change, not done.)
+
+## Round 216: low-choice tray, N=4 (Director step 1, the mirror test)
+- Each worm may use only 5 lift parts (j0, j2, g0, g1): (0,−2,0,1), (0,2,0,1), (1,−2,1,1), (−1,2,1,1), (0,0,1,1). 625 joint plans; 2 of 5 parts are right-way for each body.
+- **Predictions (Director): laws 12/16, fixed2 11/16, i.e. search catches up when plans aren't rare.**
+- Gate: random joint plans level 1/160 (0.6%), just under the 1–5% target. The random plans also draw the yaw aim (j1, j3) at random.
+- **Audit note (mine):** in ALL tray comparisons fixed2 uses a fixed random aim, while the laws arms aim per layout with the learned reach law. Closed-loop aiming is a built-in advantage for laws. Laptop 2 measured it at N=3: no-aim 9/32 vs 13/32. The shifts are only ±1 cm, so the effect is modest but real; disclose it in FINAL.

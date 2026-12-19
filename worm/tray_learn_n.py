@@ -10,6 +10,8 @@ os.environ.setdefault("TRR", "0.18"); os.environ.setdefault("TRG", "0.15")
 import tray_gate as T, tray_gate_n as TN, law_lift as LW
 N = T.NW; POST = LW.POST; E = int(os.environ.get("E", 200)); SH = float(os.environ.get("SH", 0.01)); RST = int(os.environ.get("RST", 20))
 PARTS = sorted({(p[0], p[2], p[4], p[5]) for p in POST}); Z = (0,) * 6
+if os.environ.get("PSUB") == "5":   # low-choice mirror test: only 5 lift parts per worm (625 joint plans)
+    PARTS = [(0, -2, 0, 1), (0, 2, 0, 1), (1, -2, 1, 1), (-1, 2, 1, 1), (0, 0, 1, 1)]; POST = [p for p in POST if (p[0], p[2], p[4], p[5]) in PARTS]
 def lf(q):
     j0, j2, g0, g1 = q; e0, e2 = np.eye(5)[j0 + 2], np.eye(5)[j2 + 2]; return np.concatenate([[1], e0, e2, [g0, g1], g1 * e2, g0 * e0, g1 * e0, g0 * e2])
 F = np.array([lf(q) for q in PARTS]); NF = F.shape[1]
@@ -112,4 +114,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"CURR{os.environ.get('CURR', 2)} LOCAL{os.environ.get('LOCAL', 0)} TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"PSUB{os.environ.get('PSUB', 'all')} CURR{os.environ.get('CURR', 2)} LOCAL{os.environ.get('LOCAL', 0)} TD{os.environ.get('TD', 0)} N={N} PLAN={os.environ.get('PLAN', 'coord')} E={E} {c:7s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
