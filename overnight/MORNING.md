@@ -32,6 +32,12 @@ You can watch it on your visual page. It's the last section, "A bridge made of w
 - **What didn't work:** two joined worms in 3D lost to a tuned wave, and reading the body from camera stickers alone is still only about half as good.
 - **The Director's new rules paid off.** It caught two real mistakes of mine overnight: sticky feet grabbing the wrong worm, and a wrong conclusion about why the learner failed. Its predictions were right 6 times out of 9.
 
+## After your feedback this morning
+
+You were right that the slot bridge isn't a real-world challenge. Two things are new:
+- The page now shows the bridge as real 3D video from the physics engine, flaws included.
+- CHALLENGES.md lists nine realistic tasks that only groups can do, from a heavy log to a self-assembling bridge, a rescue and a hanging chain, with rules that stop me hand-fitting the world.
+
 ## Next, in order
 
 1. Fix the learner's planning so it can learn to steer, and get it to learn the crossing itself.
