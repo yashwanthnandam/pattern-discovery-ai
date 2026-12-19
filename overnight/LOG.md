@@ -1688,3 +1688,13 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 - CURR=23 (pairs + triples) vs CURR=2 (pairs only), comp arm. **Predictions: CURR=23 ≥16/32, CURR=2 ≤8/32.**
 - **Round 220 results (seeds 8–15): CURR=23 26/32 (6/8 seeds); CURR=2 16/32 (4/8 seeds).** Predictions: CURR=23 HIT; CURR=2 ≤8 MISS. Hit rate 36/64.
   - Pairs-only is NOT a clean failure: 6/32 on seeds 100–107 (laptop 2), 16/32 here. Running CURR=2 on seeds 0–7 at the same commit for a matched table.
+- **CURR=2 seeds 0–7: 14/32.**
+- **Matched curriculum table, N=4, TD=1, 24 seeds per arm** (seeds 0–7, 8–15 here; 100–107 laptop 2):
+
+| Arm | 0–7 | 100–107 | 8–15 | Total |
+|---|---|---|---|---|
+| pairs + triples (never all four) | 18 | 25 | 26 | **69/96 (72%)** |
+| pairs only | 14 | 6 | 16 | **36/96 (38%)** |
+
+  - Reference, all four practising: 28/32 (0–7), 27/32 (100–107). Search: 1/32, 7/32.
+  - **Corrected claim:** triples roughly DOUBLE success over pairs-only. Pairs-only is weak but not a failure (the earlier "pairs fail" came from the 6/32 seed set).
