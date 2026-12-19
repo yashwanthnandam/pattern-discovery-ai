@@ -1349,3 +1349,20 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
   - the lift part is a winner's-curse pick from 13–21 aligned tries, and 3 of 8 seeds don't even grip with both worms;
   - also, the law under-predicts large corrections (needs an o0 × yaw term).
 - Running: LTD=50 (lift-part test drives) on both Macs; LIFTFIX on laptop 2.
+
+## Rounds 185–188: making the lift part learned
+- Laptop 2, seeds 100–107: LIFTFIX 25/32 (reach law transfers; scripted 17, fixed 14); LTD50 2/32.
+- **Laptop 2 diagnosis, the zero-score trap:** doing nothing scores exactly 0, while real attempts that tilt score slightly negative. So best-of selection picks no-ops, and the aligned filter throws away most data.
+- Here: LTD50 2/32; staged reach2 (60 reach babble, 100 aimed random lift parts, 40 test drives) 10/32; SEL=sum 8/32. Random lift search is too sparse: a working joint lift part is about 1 in 100.
+- **reach3, all learned, per worm:** a reach law (yaw → own offset) plus a LIFT law (own j0, j2, grips → own end's lift; ridge), both from the same 200 babble tries.
+
+| Held-out combination, seeds 0–7 | Level lifts |
+|---|---|
+| reach3 (learned) | **21/32, 5/8 seeds ≥3/4, handle 8.4 / bowl 8.7 cm** |
+| scripted (probes 5× per evaluation) | 19/32 |
+| fixed | 9/32 |
+| A alone | 0/32 |
+
+  - Every seed discovered the key move: rear with j2 = −2 and grip foot 2.
+- **Disclosure:** the lift law's target is each worm's OWN end height (seen locally), not the shared score. Both ends are part of the group outcome, but this is a per-worm credit signal, a deviation from "shared reward only". The reach law uses continuous own-offset sensing.
+- Replication on laptop 2 sent (job 10).
