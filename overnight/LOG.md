@@ -1590,3 +1590,10 @@ Freeze at 06:30; no new experiments after this. MORNING.md, FINAL.md and the vis
 ## Round 210: data-matched group-size control (N=6, seeds 0–3)
 - CURR=2,3 at E=230 (about 90 sessions per worm, matching up to 4); laws at E=110 (about 90 per worm).
 - **Predictions (Director): CURR=2,3 at E=230 ≤6/16; laws at E=110 ≥8/16.**
+
+## Round 211: carry gate (`carry_spoon.py`)
+- Two worms lift the spoon level (lift-gate placement, ADH=10, rear sign −1), keep the rear, then each runs a crawl wave on j0/j1/j3.
+- SIGN=+1 lifts nothing (0/64), the wrong rear direction. SIGN=−1: lifted level 64/64.
+- **Carried ≥6 cm level: 3/64** random wave pairs (10–13 cm, ends 7–12 cm up, tilt 3–8°). One worm can't lift it level (lift gate), so carry is a two-worm task.
+- **PASS. Prediction (55%): HIT.** Hit rate 29/50.
+- Random waves rarely work (about 5%), so there is room for learning. Next: the carry learner.
