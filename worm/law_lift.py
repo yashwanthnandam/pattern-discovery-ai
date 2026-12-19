@@ -17,14 +17,14 @@ POST = [p for p in itertools.product(range(-2, 3), repeat=4) for g in [(0, 0)]]
 POST = [tuple(a) + g for a in itertools.product(range(-2, 3), repeat=4) for g in itertools.product((0, 1), repeat=2) if sum(map(abs, a)) + sum(g) <= T]
 def run(a):
     seed, cond = a; rng = np.random.default_rng(seed); active = [0] if cond == "A_alone" else [0, 1]; X, Y = [], []
-    TD = int(os.environ.get('TD', 0)); NB = E - TD
+    TD = int(os.environ.get('TD', 0)); NB = 0 if cond == 'randpost' else E - TD
     for e in range(NB):
         w = LL.env(rng)
         for t in range(T):
             for k in active: LL.apply(w, k, int(rng.integers(10)))
             w._run(); w._run(); sc = LL.score(w)
             X.append(feat([LL.st(w, k) for k in (0, 1)])); Y.append(sc[1:])
-    X, Y = np.array(X), np.array(Y); W = np.linalg.solve(X.T @ X + 1.0 * np.eye(X.shape[1]), X.T @ Y)
+    X, Y = (np.array(X), np.array(Y)) if X else (np.zeros((1, len(feat([(0,)*6]*2)))), np.zeros((1, 3))); W = np.linalg.solve(X.T @ X + 1.0 * np.eye(X.shape[1]), X.T @ Y)
     def val(pa, pb): la, lb, t = feat([pa, pb]) @ W; return min(la, lb) - 0.3 * abs(t)
     def ascend(pb):
         pa = (0,) * 6
@@ -41,7 +41,13 @@ def run(a):
                 for j in range(4): w.angles[k][j] = int(np.clip(tg[k][j], -step - 1, step + 1))
             w._run(); w._run()
         return LL.score(w)
-    if TD == 0: pa, pb = ascend((0,) * 6)
+    if cond == "randpost":                         # fair baseline (laptop-2 critique): random search over the SAME target-posture format, E tries
+        best, bs = ((0,) * 6, (0,) * 6), -1e9
+        for e in range(E):
+            c = (POST[int(rng.integers(len(POST)))], POST[int(rng.integers(len(POST)))]); v = execute({0: c[0], 1: c[1]})[0]
+            if v > bs: best, bs = c, v
+        pa, pb = best
+    elif TD == 0: pa, pb = ascend((0,) * 6)
     else:                                         # test drives: try the laws' top distinct plans for real, keep the best
         cands = list(dict.fromkeys([ascend((0,) * 6)] + [ascend(POST[int(rng.integers(len(POST)))] if 1 in active else (0,) * 6) for _ in range(9)]))
         per = max(1, TD // len(cands)); scores = [np.mean([execute({0: c[0], 1: c[1]})[0] for _ in range(per)]) for c in cands]
