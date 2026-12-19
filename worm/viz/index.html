@@ -45,6 +45,12 @@ input[type=range]{flex:1 1 220px;accent-color:var(--acc);min-height:44px}
 <p>Here the worm has gravity, a real floor, and passive wheels that roll forward but resist sliding sideways. The side view shows height. Allowed only up-down bending, the worm discovered an inchworm-like crawl by itself, lifting parts of its body off the floor. Nobody showed it this.</p>
 <div class="lanes" id="lanes3"></div>
 
+<h2>New today: lifting a spoon together</h2>
+<p>Real 3D physics. The pale blue spoon weighs about 50 grams, like a real one, and most of its weight is in the bowl. Each worm's end can grip, and a worm lifts by rearing up. On the left, one worm alone can only raise the handle, so the spoon tilts and the bowl stays on the floor. On the right, two worms grip both ends and lift together, and the spoon rises level. The moves in these clips are scripted, to show the task. When the worms had to work it out themselves, discovering simple laws from 150 tries of babbling and then test-driving their best plans, they made level lifts 15 times out of 32, against 9 for random trial and error and 0 for one worm alone. Honest limits: I placed the worms on the spoon and strengthened their grip.</p>
+<div class="lanes" style="grid-template-columns:1fr 1fr">
+<figure><video src="lift_one.mp4" autoplay loop muted playsinline style="display:block;width:100%"></video><figcaption><b>One worm</b><span class="small">Only the handle rises, and the spoon tilts</span></figcaption></figure>
+<figure class="win"><video src="lift_two.mp4" autoplay loop muted playsinline style="display:block;width:100%"></video><figcaption><b>Two worms together</b><span class="small">Both ends rise, and the spoon stays level</span></figcaption></figure>
+</div>
 <h2>The bridge, as the physics engine really sees it</h2>
 <p>These are real 3D videos rendered straight from the simulation, with gravity and contact. Grey: the two platforms. Black: the gap. Amber: the worms lying across it, holding stiff. Pink: the worm crossing. Look closely and you can see the flaws too. The bridge worms sit in a shallow slot I cut to fit them exactly, and the crawler's movement pattern was found by search, not learned. A real-world version would have rough ground, no slot, and worms that build the bridge themselves.</p>
 <div class="lanes">
