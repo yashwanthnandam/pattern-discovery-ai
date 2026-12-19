@@ -52,6 +52,13 @@ def run(a):
                     if best is None or d < best[0]: best = (d, j1)
                 tg[k] = (0, best[1], -2, 0, 0, 1)
             res.append(execute(make(L), tg, active)[2:])
+    elif cond == "fixed2":                         # stronger search baseline: 150 random tries, then 50 test drives of the top 10 by mean
+        tried = []
+        for e in range(E - 50):
+            L, w, s = draw(rng, False); c = {k: rp() for k in range(3)}; o0, o1, lift, t = execute(w, c, active); tried.append((sc(lift, t), c))
+        cands = [c for _, c in sorted(tried, key=lambda x: -x[0])[:10]]
+        means = [np.mean([sc(*execute(draw(rng, False)[1], c, active)[2:]) for _ in range(5)]) for c in cands]; best = cands[int(np.argmax(means))]
+        res = [execute(draw(ev, True)[1], best, active)[2:] for _ in range(4)]
     elif cond == "fixed":
         best, bs = None, -1e9
         for e in range(E):
@@ -71,9 +78,9 @@ def run(a):
         WJ = np.linalg.solve(XJ.T @ XJ + np.eye(XJ.shape[1]), XJ.T @ YJ)
         parts = sorted({(p[0], p[2], p[4], p[5]) for p in POST}); F = np.array([lf(q) for q in parts]); nf = F.shape[1]
         PA, PB, PC = F @ WJ[:nf], F[:, 1:] @ WJ[nf:2 * nf - 1], F[:, 1:] @ WJ[2 * nf - 1:]
-        if cond == "two": PC = PC[:1] * 0 + (np.zeros((1, nf - 1)) @ WJ[2 * nf - 1:])
+        if cond == "two": PC = lf((0, 0, 0, 0))[None, 1:] @ WJ[2 * nf - 1:]   # laptop-2 fix: worm 2 idles at Z, whose features include the angle-0 one-hots
         P = PA[:, None, None, :] + PB[None, :, None, :] + PC[None, None, :, :]
-        VV = P[..., :3].min(-1) - 0.3 * np.abs(P[..., 3]); ia, ib, ic = np.unravel_index(np.argmax(VV), VV.shape); lift_p = {0: parts[ia], 1: parts[ib], 2: parts[ic]}
+        VV = (P[..., :3].min(-1) - 0.3 * (P[..., :3].max(-1) - P[..., :3].min(-1))) if os.environ.get('OBJ') == 'spread' else (P[..., :3].min(-1) - 0.3 * np.abs(P[..., 3])); ia, ib, ic = np.unravel_index(np.argmax(VV), VV.shape); lift_p = {0: parts[ia], 1: parts[ib], 2: parts[ic]}
         res = []
         for _ in range(4):
             L, w, s = draw(ev, True); tg = {}
@@ -88,4 +95,4 @@ if __name__ == "__main__":
     with Pool(8) as p: out = p.map(run, [(s, c) for c in conds for s in range(S0, S0 + NS)])
     for c in conds:
         r = [o for o in out if o[0] == c]
-        print(f"TRAY {'no-holdout SH=' + str(SH) if NOHELD else 'held-out (R, L, C)'} {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
+        print(f"OBJ{os.environ.get('OBJ', 'tilt')} TRAY {'no-holdout SH=' + str(SH) if NOHELD else 'held-out (R, L, C)'} {c:8s}: level lifts {sum(o[1] for o in r)}/{4*len(r)}; seeds >=3/4: {sum(o[1] >= 3 for o in r)}/{len(r)}; lowest rim {np.mean([o[2] for o in r]):.1f} cm, tilt {np.mean([o[3] for o in r]):.1f}", flush=True)
